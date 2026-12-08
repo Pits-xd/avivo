@@ -1,0 +1,40 @@
+node_modules/
+dist/
+dist-ota/
+# Claves de firma de las actualizaciones: la privada vive FUERA del repo (~/.avivo-release); nunca subirla.
+.avivo-release/
+ota-private*.pem
+*-private.pem
+release/
+data/
+.superpowers/
+*.tmp
+.DS_Store
+.claude/worktrees/
+graphify-out/cache/
+graphify-out/.graphify_*
+dist-site/
+
+# Archivos de Biblias de Holyrics (cifrados, con licencia de terceros): nunca subir al repo.
+biblia/
+*.bib
+
+capturas-palco/
+banco-subir/
+
+web/updates/site/video/
+
+# No va en el repositorio público
+/resources/banco
+/docs/holyrics-estudio
+/reports
+/research_notes
+/docs/permisos
+/docs/pedidos-camilo.md
+/docs/superpowers
+/docs/video-lanzamiento-guion.md
+/docs/video-lanzamiento-notas.md
+/design/logo/referencias.md
+/CLAUDE.md
+/.claude
+/graphify-out

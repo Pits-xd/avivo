@@ -1,0 +1,63 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0e16; font-family: 'Montserrat'; color: #fff; }
+    #mu-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #mu-vid { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    .mu-box { position: absolute; border: 3px solid #6fb4ff; border-radius: 8px; box-shadow: 0 0 18px rgba(111,180,255,.7); }
+    .mu-box.spot { box-shadow: 0 0 18px rgba(111,180,255,.7), 0 0 0 4000px rgba(5,10,20,.42); }
+    .mu-tag { position: absolute; padding: 7px 14px; border-radius: 10px; background: #2f7fe0; color: #fff; font-size: 21px; font-weight: 700;
+      white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+    .mu-tag kbd { font-family: 'Montserrat'; font-size: 17px; font-weight: 700; background: #fff; color: #0a2a5c; border-radius: 6px; padding: 2px 8px; margin-left: 10px; }
+    .mu-tag small { display: block; font-size: 16px; font-weight: 600; margin-top: 2px; }
+    #mu-card { position: absolute; inset: 0; background: radial-gradient(110% 90% at 30% 40%, #13305e 0%, #0a0e16 65%); }
+    #mu-num { position: absolute; left: 180px; top: 380px; font-size: 180px; font-weight: 900; color: #2f7fe0; letter-spacing: -0.05em; }
+    #mu-title { position: absolute; left: 190px; top: 600px; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; }
+    #mu-chip { position: absolute; right: 48px; top: 70px; padding: 10px 20px; border-radius: 12px; background: rgba(10,14,22,.82); border: 1px solid rgba(111,180,255,.5);
+      font-size: 28px; font-weight: 700; }
+    #mu-chip i { font-style: normal; color: #6fb4ff; margin-right: 10px; }
+    #mu-cap { position: absolute; left: 0; right: 0; bottom: 90px; text-align: center; }
+    #mu-cap span { display: inline-block; padding: 16px 30px; border-radius: 14px; background: rgba(10,14,22,.9); border: 2px solid #2f7fe0; font-size: 36px; font-weight: 700; }
+    #mu-cap b { color: #6fb4ff; }
+  </style>
+  <div id="root" data-composition-id="musicas" data-width="1920" data-height="1080">
+    <div id="mu-cam">
+      <video id="mu-vid" class="clip" src="assets/04-operador.mp4" muted data-start="1.6" data-duration="39.4"></video>
+      <div id="mu-b1" class="mu-box spot clip" style="left:2px;top:218px;width:256px;height:420px" data-start="2.6" data-duration="7.9"></div>
+      <div id="mu-t1" class="mu-tag clip" style="left:280px;top:240px" data-start="2.6" data-duration="7.9">Mais de 1000 letras<small>todas com o mesmo formato</small></div>
+      <div id="mu-b2" class="mu-box spot clip" style="left:26px;top:131px;width:166px;height:32px" data-start="10.8" data-duration="8.2"></div>
+      <div id="mu-t2" class="mu-tag clip" style="left:210px;top:118px" data-start="10.8" data-duration="8.2">Título ou pedaço da letra<kbd>Ctrl+F</kbd></div>
+      <div id="mu-b3" class="mu-box clip" style="left:4px;top:162px;width:160px;height:24px" data-start="14.0" data-duration="4.4"></div>
+      <div id="mu-t3" class="mu-tag clip" style="left:210px;top:176px;background:#00338d" data-start="14.0" data-duration="4.4">buscar também na letra</div>
+      <div id="mu-b4" class="mu-box spot clip" style="left:14px;top:36px;width:300px;height:30px" data-start="20.8" data-duration="8.1"></div>
+      <div id="mu-t4" class="mu-tag clip" style="left:336px;top:30px" data-start="20.8" data-duration="8.1">Arquivo → Importar músicas<small>Holyrics · OpenLP · ProPresenter</small></div>
+      <div id="mu-b6" class="mu-box spot clip" style="left:198px;top:142px;width:150px;height:30px" data-start="34.4" data-duration="5.0"></div>
+      <div id="mu-t6" class="mu-tag clip" style="left:364px;top:138px" data-start="34.4" data-duration="5.0">Música → Remover duplicadas</div>
+    </div>
+    <div id="mu-chipw" class="clip" data-start="1.6" data-duration="39.4"><div id="mu-chip"><i>04</i>Músicas e banco de letras</div></div>
+    <div id="mu-capw" class="clip" data-start="29.2" data-duration="5.0"><div id="mu-cap"><span>Já existe? <b>Salvar como cópia</b> ou <b>Substituir</b></span></div></div>
+    <div id="mu-cardw" class="clip" data-start="0" data-duration="1.9">
+      <div id="mu-card"><div id="mu-num">04</div><div id="mu-title">Músicas e banco de letras</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#mu-num', { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#mu-title', { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 0.18);
+    tl.to('#mu-card', { yPercent: -100, duration: 0.35, ease: 'power3.in' }, 1.5);
+    // Cámara: zoom a la columna de canciones mientras habla de ella; se abre al final.
+    tl.fromTo('#mu-cam', { scale: 1 }, { scale: 1.7, duration: 1.0, ease: 'power2.inOut' }, 2.0);
+    tl.to('#mu-cam', { scale: 1, duration: 0.9, ease: 'power2.inOut' }, 39.6);
+    // Recuadros: aparecen con un pequeño pulso.
+    ['#mu-b1', '#mu-b2', '#mu-b3', '#mu-b4', '#mu-b6'].forEach((b, i) => {
+      const t = [2.6, 10.8, 14.0, 20.8, 34.4][i];
+      tl.fromTo(b, { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, t);
+    });
+    ['#mu-t1', '#mu-t2', '#mu-t3', '#mu-t4', '#mu-t6'].forEach((b, i) => {
+      const t = [2.75, 10.95, 14.15, 20.95, 34.55][i];
+      tl.fromTo(b, { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, t);
+    });
+    tl.fromTo('#mu-chip', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4 }, 1.9);
+    tl.fromTo('#mu-cap span', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 29.25);
+    window.__timelines['musicas'] = tl;
+  </script>
+</template>

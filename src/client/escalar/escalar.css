@@ -1,0 +1,28 @@
+/* Escalar: ventana de vínculo y cultos, aviso de cambios y marcas en la lista. */
+.esc { display: flex; flex-direction: column; gap: 10px; }
+.esc-form { display: grid; grid-template-columns: 150px 1fr; gap: 6px 10px; align-items: center; }
+.esc-form label { font-size: 12px; color: var(--dim); }
+.esc-code { width: 130px; font-size: 20px; letter-spacing: .25em; font-weight: 800; text-align: center; }
+.esc .row { flex-wrap: wrap; }
+.esc .row b { white-space: nowrap; }
+.esc-base { font-size: 11px; word-break: break-all; }
+.esc-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.esc-row { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.esc-row:last-child { border-bottom: 0; }
+.esc-when { flex: none; width: 96px; white-space: nowrap; }
+.esc-when b { color: var(--gold); }
+.esc-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.esc-meta { flex: none; font-size: 11.5px; white-space: nowrap; }
+.esc-tag { flex: none; font-size: 10.5px; padding: 1px 6px; border-radius: 9px; background: rgba(61, 220, 132, .15); color: var(--green); }
+.esc-tag.old { background: rgba(253, 185, 19, .16); color: var(--gold); }
+
+/* Aviso sobre la lista del culto: pequeño, sin tapar nada. */
+.esc-banner { display: flex; align-items: center; gap: 6px; padding: 4px 8px; font-size: 11.5px; background: rgba(253, 185, 19, .13); border-bottom: 1px solid rgba(253, 185, 19, .35); }
+.esc-banner .grow { min-width: 0; }
+.esc-banner.warn { background: rgba(229, 72, 77, .12); border-bottom-color: #6b2a2d; }
+
+/* Entradas que vienen de Escalar dentro de la lista del culto. */
+.lib-row.pl-header { background: rgba(255, 255, 255, .05); font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); cursor: default; border-left: 3px solid var(--esc-color, var(--line)); }
+.lib-row.pl-marker { font-style: italic; color: var(--dim); }
+.pl-key { flex: none; font-size: 10.5px; font-weight: 800; padding: 0 5px; border-radius: 4px; background: rgba(253, 185, 19, .18); color: var(--gold); }
+.pl-meta { flex: none; font-size: 10.5px; color: var(--dim); white-space: nowrap; }

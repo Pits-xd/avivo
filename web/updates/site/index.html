@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avivo · programa de projeção grátis para igrejas</title>
+<meta name="description" content="Avivo é um programa de projeção gratuito para igrejas: letras, Bíblia, vídeos, fundos animados, telão, palco e transmissão. Feito pela Igreja do Nome de Jesus.">
+<meta property="og:title" content="Avivo · projeção grátis para igrejas">
+<meta property="og:description" content="Letras, Bíblia, vídeos e fundos animados no telão, no palco e na transmissão. Grátis, leve, em português e espanhol.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://avivo.igrejadonomedejesus.com/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Avivo">
+<meta property="og:image" content="https://avivo.igrejadonomedejesus.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avivo: o operador e o telão com João 3:16">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://avivo.igrejadonomedejesus.com/">
+<meta name="theme-color" content="#071530">
+<link rel="icon" type="image/svg+xml" href="/avivo-mark.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/Montserrat-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/SourceSans3-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Avivo","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, macOS","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"inLanguage":["pt-BR","es"],"description":"Programa de projeção gratuito para igrejas: letras, Bíblia, vídeos, fundos animados, telão, palco e transmissão.","url":"https://avivo.igrejadonomedejesus.com/","downloadUrl":"https://avivo.igrejadonomedejesus.com/#baixar","publisher":{"@type":"Church","name":"Igreja do Nome de Jesus","url":"https://igrejadonomedejesus.com","address":{"@type":"PostalAddress","streetAddress":"R. Trevo do Mato, 199","addressLocality":"São Paulo","addressRegion":"SP","addressCountry":"BR"}}}
+</script>
+<style>
+:root {
+  --night: #071530;      /* a sala escura do hero */
+  --ink: #0a1f44;        /* texto principal */
+  --blue: #2f7fe0;       /* azul Avivo */
+  --deep: #00338d;       /* azul profundo do logo */
+  --gold: #ffc94a;       /* destaque (o mesmo do vídeo) */
+  --paper: #f3f6fb;      /* fundo claro, frio */
+  --line: #d6deeb;
+  --muted: #55657f;
+  --display: 'Montserrat', system-ui, sans-serif;
+  --text: 'Source Sans 3', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 var(--text); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.w { width: min(1180px, 100% - 48px); margin-inline: auto; }
+
+/* Barra de cima */
+.top { position: absolute; inset: 0 0 auto; z-index: 3; color: #fff; }
+.top .w { display: flex; align-items: center; gap: 14px; height: 72px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 22px/1 var(--display); letter-spacing: -.01em; }
+.brand svg { width: 30px; height: 30px; }
+.by { font: 600 14px/1.2 var(--text); color: #aebcd6; border-left: 1px solid #2a3f66; padding-left: 14px; }
+.top nav { margin-left: auto; display: flex; gap: 26px; font: 600 15px/1 var(--text); }
+.top nav a { text-decoration: none; color: #d7e1f2; }
+.top nav a:hover { color: #fff; }
+
+/* Hero: a sala e o telão */
+.hero { position: relative; background: radial-gradient(1200px 600px at 78% 30%, #123b7d 0%, transparent 60%), radial-gradient(900px 500px at 10% 110%, #0b2a63 0%, transparent 60%), var(--night); color: #fff; padding: 128px 0 0; overflow: hidden; }
+.hero .w { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+h1 { font: 900 clamp(40px, 5.4vw, 70px)/1.02 var(--display); letter-spacing: -.025em; margin: 0 0 22px; }
+.lead { font-size: 20px; color: #c9d6ec; max-width: 34ch; margin: 0 0 32px; }
+.dl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 14px; text-decoration: none; font: 800 17px/1.1 var(--display); border: 2px solid transparent; transition: transform .12s ease, background .12s ease; }
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn small { display: block; font: 600 13px/1.2 var(--text); opacity: .75; margin-top: 3px; }
+.btn.main { background: var(--gold); color: var(--ink); box-shadow: 0 8px 0 #c7942a; }
+.btn.main:hover { background: #ffd56e; }
+.btn.alt { color: #fff; border-color: #33507f; }
+.btn.alt:hover { background: #10264d; }
+.fine { margin: 22px 0 0; font-size: 15px; color: #8fa2c4; }
+.fine a { color: #c9d6ec; }
+
+/* O telão com o operador digitando */
+.stage { position: relative; padding-bottom: 92px; }
+.screen { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; background: #050c1c; overflow: hidden; box-shadow: 0 0 0 10px #0d1d3b, 0 0 0 11px #22385f, 0 40px 120px rgba(47,127,224,.35); }
+.screen .bg { position: absolute; inset: -20%; background: radial-gradient(40% 50% at 30% 40%, #2f7fe0 0%, transparent 70%), radial-gradient(35% 45% at 75% 65%, #f0a23a 0%, transparent 70%), radial-gradient(30% 40% at 60% 20%, #8b94a8 0%, transparent 70%); filter: blur(30px); opacity: .55; animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(6%, -4%) scale(1.08); } }
+.slide { position: absolute; inset: 0; display: grid; place-items: center; padding: 7% 9%; text-align: center; opacity: 0; transition: opacity .6s ease; }
+.slide.on { opacity: 1; }
+.slide p { margin: 0; font: 800 clamp(17px, 2.2vw, 28px)/1.3 var(--display); text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+.slide cite { display: block; margin-top: .7em; font: 700 .62em/1 var(--display); font-style: normal; color: var(--gold); letter-spacing: .02em; }
+.slide.hymn p { font-size: clamp(19px, 2.5vw, 32px); }
+.slide.notice p { font-size: clamp(24px, 3.4vw, 44px); line-height: 1.1; }
+.slide.notice p span { display: block; font: 700 .45em/1.4 var(--text); color: #ffe2a0; margin-top: .4em; }
+.live { position: absolute; top: 14px; right: 16px; display: flex; align-items: center; gap: 7px; font: 800 12px/1 var(--display); background: rgba(0,0,0,.45); padding: 6px 10px; border-radius: 999px; }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: #ff4d4d; box-shadow: 0 0 10px #ff4d4d; }
+.op { position: absolute; left: -28px; bottom: 0; width: min(330px, 70%); background: #141b29; border: 1px solid #2d3a52; border-radius: 12px; padding: 12px 14px; box-shadow: 0 24px 60px rgba(0,0,0,.55); font: 600 14px/1.3 var(--text); color: #9fb0cc; }
+.op b { display: block; font: 800 12px/1 var(--display); color: #6f82a3; margin-bottom: 8px; }
+.op .field { display: flex; align-items: center; gap: 8px; background: #0b111d; border: 1px solid #3a4a66; border-radius: 8px; padding: 10px 12px; font: 700 18px/1 var(--display); color: #fff; min-height: 42px; }
+.op .caret { width: 2px; height: 20px; background: var(--gold); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.op kbd { margin-left: auto; font: 800 11px/1 var(--display); color: var(--ink); background: var(--gold); border-radius: 6px; padding: 5px 7px; opacity: .25; transition: opacity .15s, transform .15s; }
+.op kbd.hit { opacity: 1; transform: scale(1.12); }
+.op .hint { margin-top: 8px; font-size: 13px; }
+
+/* Faixa de números honestos sob o hero */
+.facts { border-top: 1px solid #1b3361; margin-top: 8px; }
+.facts .w { display: grid; grid-template-columns: repeat(4, 1fr); }
+.facts div { padding: 22px 0 26px; border-right: 1px solid #1b3361; padding-left: 22px; }
+.facts div:first-child { padding-left: 0; }
+.facts div:last-child { border-right: 0; }
+.facts b { display: block; font: 800 20px/1.2 var(--display); }
+.facts span { font-size: 15px; color: #94a7c8; }
+
+/* Seções claras */
+section.band { padding: 96px 0; }
+h2 { font: 900 clamp(30px, 3.6vw, 44px)/1.08 var(--display); letter-spacing: -.02em; margin: 0 0 14px; }
+.sub { color: var(--muted); max-width: 60ch; margin: 0 0 40px; font-size: 19px; }
+
+/* Tutorial com capítulos */
+.tut { display: grid; grid-template-columns: 1.65fr 1fr; gap: 28px; align-items: start; }
+.player { border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 30px 70px rgba(10,31,68,.25); }
+.player video { width: 100%; aspect-ratio: 16 / 9; }
+.chapters { list-style: none; margin: 0; padding: 0; max-height: calc((min(1180px, 100vw - 48px) - 28px) * 1.65 / 2.65 * 9 / 16); overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: #fff; counter-reset: c; }
+.chapters li + li { border-top: 1px solid #e8edf5; }
+.chapters button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: baseline; width: 100%; padding: 11px 16px; font: 600 16px/1.3 var(--text); }
+.chapters button::before { counter-increment: c; content: counter(c); font: 800 13px/1 var(--display); color: #8a99b3; }
+.chapters button:hover, .chapters button[aria-current="true"] { background: #eaf2fe; }
+.chapters button[aria-current="true"]::before { color: var(--blue); }
+.chapters time { font: 700 13px/1 var(--display); color: #8a99b3; }
+
+/* O que tem dentro: lista densa em colunas */
+.feat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+.feat div { padding: 20px 0; border-top: 2px solid var(--ink); }
+.feat h3 { font: 800 19px/1.2 var(--display); margin: 0 0 6px; }
+.feat p { margin: 0; color: var(--muted); font-size: 17px; }
+
+/* Avivo Connect */
+.connect { background: #fff; border-block: 1px solid var(--line); }
+.connect .w { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.connect img { border-radius: 14px; box-shadow: 0 30px 70px rgba(10,31,68,.22); }
+.connect ul { margin: 0 0 30px; padding: 0; list-style: none; }
+.connect li { padding: 9px 0 9px 28px; position: relative; border-bottom: 1px solid #e8edf5; }
+.connect li::before { content: ''; position: absolute; left: 4px; top: 18px; width: 10px; height: 10px; border-radius: 3px; background: var(--blue); }
+.btn.dark { background: var(--ink); color: #fff; box-shadow: 0 8px 0 #000d24; }
+.btn.dark:hover { background: #13305f; }
+.req { margin-top: 20px; font-size: 15px; color: var(--muted); }
+
+/* A igreja */
+.church { background: linear-gradient(180deg, var(--deep), #001f5a); color: #fff; }
+.church .w { display: grid; grid-template-columns: 220px 1fr; gap: 56px; align-items: center; }
+.church img { width: 220px; height: auto; }
+.church h2 { color: #fff; }
+.church p { color: #c9d6ec; max-width: 62ch; margin: 0 0 14px; font-size: 19px; }
+.church a { color: var(--gold); font-weight: 700; }
+
+/* Baixar (repetido no fim, com as duas versões do Mac) */
+.get .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.get .card { border: 2px solid var(--ink); border-radius: 16px; padding: 24px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.get .card h3 { margin: 0; font: 900 22px/1.15 var(--display); }
+.get .card p { margin: 0 0 14px; color: var(--muted); font-size: 16px; }
+.get .card .btn { margin-top: auto; justify-content: center; }
+.get .card .links { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
+.get .note { margin-top: 26px; color: var(--muted); font-size: 16px; max-width: 75ch; }
+
+footer { background: var(--night); color: #8fa2c4; font-size: 15px; }
+footer .w { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; padding: 30px 0; }
+footer a { color: #c9d6ec; }
+footer .brand { color: #fff; font-size: 18px; }
+footer .brand svg { width: 22px; height: 22px; }
+
+@media (max-width: 960px) {
+  .hero .w, .tut, .connect .w, .church .w { grid-template-columns: 1fr; }
+  .stage { padding-bottom: 80px; }
+  .op { left: 10px; bottom: 10px; }
+  .feat, .get .grid { grid-template-columns: 1fr 1fr; }
+  .facts .w { grid-template-columns: 1fr 1fr; }
+  .facts div:nth-child(2) { border-right: 0; }
+  .facts div:nth-child(3) { padding-left: 0; }
+  .church img { width: 160px; }
+  .top nav { display: none; }
+}
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .hero { padding-top: 104px; }
+  .by { display: none; }
+  .feat, .get .grid { grid-template-columns: 1fr; }
+  .btn { width: 100%; justify-content: center; }
+  section.band { padding: 68px 0; }
+  .stage { padding-bottom: 36px; }
+  .op { position: relative; left: auto; bottom: auto; width: auto; margin: -18px 14px 0; }
+  .slide { padding: 12% 7% 6%; }
+  .slide p { font-size: 15px; }
+  .slide.hymn p { font-size: 16px; }
+  .slide.notice p { font-size: 24px; }
+  .facts b { font-size: 16px; }
+  .facts span { font-size: 14px; }
+  .facts div { padding: 16px 0 18px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .screen .bg, .op .caret { animation: none; }
+  .slide { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="w">
+    <a class="brand" href="/" aria-label="Avivo, início">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><polygon points="32,474 156,474 318,52 194,52" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="22" stroke-linejoin="round"/><polygon points="480,474 356,474 194,52 318,52" fill="#5fa4ff" stroke="#5fa4ff" stroke-width="22" stroke-linejoin="round"/></svg>
+      Avivo
+    </a>
+    <span class="by">da Igreja do Nome de Jesus</span>
+    <nav aria-label="Seções">
+      <a href="#tutorial">Tutorial</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#connect">Avivo Connect</a>
+      <a href="#baixar">Baixar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="w">
+    <div>
+      <h1>Digite jo&nbsp;3&nbsp;16 e o versículo já está no telão.</h1>
+      <p class="lead">Avivo é o programa de projeção da sua igreja: letras, Bíblia, vídeos e fundos animados no telão, no palco e na transmissão. Grátis, leve e em português.</p>
+      <div class="dl" id="hero-dl">
+        <a class="btn main" data-os="win" href="/baixar/windows">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.2H3zm0 13.8 7.4 1.1v-7.1H3zm8.3 1.2L21 21.5v-8.6h-9.7zm0-16.2v7.3H21V2.5z"/></svg>
+          <span>Baixar para Windows<small>Windows 10 e 11 · 64 bits</small></span>
+        </a>
+        <a class="btn alt" data-os="mac" href="/baixar/mac">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+          <span>Baixar para Mac<small>Apple Silicon e Intel</small></span>
+        </a>
+      </div>
+      <p class="fine">Versão 2.2.2 · atualiza sozinho pela internet · <a href="#baixar">outras opções</a></p>
+    </div>
+
+    <div class="stage" aria-label="Exemplo: o operador digita jo 3 16 e o versículo aparece no telão">
+      <div class="screen">
+        <div class="bg"></div>
+        <div class="slide bible on" id="s-bible"><p>Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito; para que todo aquele que nele crê não pereça, mas tenha a vida eterna.<cite>João 3:16</cite></p></div>
+        <div class="slide hymn" id="s-hymn"><p>Chuvas de graça,<br>chuvas pedimos, Senhor;<br>manda-nos chuvas constantes,<br>chuvas do Consolador.</p></div>
+        <div class="slide notice" id="s-notice"><p>Culto de oração<span>Quarta-feira · 19h30</span></p></div>
+        <div class="live"><i></i>AO VIVO</div>
+      </div>
+      <div class="op" aria-hidden="true">
+        <b>Bíblia</b>
+        <div class="field"><span id="typed">jo 3 16</span><span class="caret"></span><kbd id="enter">Enter</kbd></div>
+        <div class="hint" id="hint">Livro, capítulo e versículo, do jeito que você fala.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div class="w">
+      <div><b>Grátis</b><span>sem anúncios e sem assinatura</span></div>
+      <div><b>Leve</b><span>roda em computadores simples</span></div>
+      <div><b>Funciona sem internet</b><span>tudo instalado no computador</span></div>
+      <div><b>Português e espanhol</b><span>na tela e na voz</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="tutorial">
+  <div class="w">
+    <h2>Aprenda tudo em dez minutos</h2>
+    <p class="sub">O tutorial mostra cada ferramenta do começo ao fim. Clique num capítulo para ir direto ao que você precisa.</p>
+    <div class="tut">
+      <div class="player">
+        <video id="video" controls preload="metadata" poster="/img/tutorial.jpg" playsinline>
+          <source src="/video/tutorial-avivo.mp4" type="video/mp4">
+          <track kind="subtitles" src="/video/tutorial-avivo.pt.vtt" srclang="pt" label="Português" default>
+        </video>
+      </div>
+      <ol class="chapters" id="chapters" aria-label="Capítulos do tutorial"></ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recursos" style="padding-top:0">
+  <div class="w">
+    <h2>O que vem dentro</h2>
+    <p class="sub">Tudo o que o culto precisa, num programa só.</p>
+    <div class="feat">
+      <div><h3>Bíblia</h3><p>Digite a referência e Enter. Duas versões juntas, histórico e busca. Catorze Bíblias livres incluídas.</p></div>
+      <div><h3>Letras</h3><p>Banco de músicas com editor, lista do culto e importação do Holyrics, OpenLP e ProPresenter.</p></div>
+      <div><h3>Voz</h3><p>Ligue o microfone: o Avivo acompanha a leitura e projeta sozinho os versículos que o pregador cita.</p></div>
+      <div><h3>Fundos animados</h3><p>Noventa e cinco visuais com cores e acabamentos para combinar com cada louvor.</p></div>
+      <div><h3>Telão, palco e transmissão</h3><p>Palco com a próxima parte e relógio, saídas NDI e fonte com fundo transparente para o OBS.</p></div>
+      <div><h3>Controle pelo celular</h3><p>Passe slides, escolha músicas e versículos pelo celular, de qualquer rede.</p></div>
+      <div><h3>Temas e estilos</h3><p>Editor de temas e 43 estilos animados para a letra.</p></div>
+      <div><h3>Mídias e avisos</h3><p>Vídeos, imagens, apresentações e avisos que passam sozinhos antes do culto.</p></div>
+      <div><h3>Cópia de segurança</h3><p>Guarde tudo num arquivo e leve para outro computador em um clique.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band connect" id="connect">
+  <div class="w">
+    <img src="/img/connect.jpg" alt="O painel Avivo Connect dentro do OBS Studio, ao lado da cena com a letra" width="960" height="540" loading="lazy">
+    <div>
+      <h2>Avivo Connect para o OBS</h2>
+      <p class="sub" style="margin-bottom:22px">Um painel dentro do OBS Studio que liga a transmissão ao Avivo.</p>
+      <ul>
+        <li>Conecta sozinho no mesmo computador; na rede, pede o PIN uma vez.</li>
+        <li>Coloca a letra e a Bíblia como fontes do OBS.</li>
+        <li>Troca de cena sozinho: louvor, Bíblia e pregação.</li>
+        <li>Controla a câmera PTZ com posições salvas.</li>
+      </ul>
+      <a class="btn dark" href="/baixar/connect">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.1 10.4 4v7.2H3zm0 13.8 7.4 1.1v-7.1H3zm8.3 1.2L21 21.5v-8.6h-9.7zm0-16.2v7.3H21V2.5z"/></svg>
+        <span>Baixar Avivo Connect<small>Windows · OBS Studio 32</small></span>
+      </a>
+      <p class="req">Instale o OBS Studio 32 antes. O Avivo Connect aparece como um painel no menu Docas do OBS.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band church" id="igreja">
+  <div class="w">
+    <img src="/img/logo-inj-blanco.png" alt="Igreja do Nome de Jesus" width="220" height="220" loading="lazy">
+    <div>
+      <h2>Feito pela Igreja do Nome de Jesus</h2>
+      <p>O Avivo nasceu na equipe de mídia da Igreja do Nome de Jesus, em São Paulo, para servir os nossos cultos. Hoje ele é de graça para qualquer igreja, de qualquer tamanho.</p>
+      <p>Sem anúncios e sem assinatura. Se ele abençoar o seu ministério, ore por nós e conheça a igreja em <a href="https://igrejadonomedejesus.com">igrejadonomedejesus.com</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band get" id="baixar">
+  <div class="w">
+    <h2>Baixar o Avivo</h2>
+    <p class="sub">Escolha o seu computador. Depois de instalado, o Avivo se atualiza sozinho.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Windows</h3>
+        <p>Windows 10 e 11, 64 bits. Cerca de 330 MB.</p>
+        <a class="btn main" href="/baixar/windows">Baixar para Windows</a>
+      </div>
+      <div class="card">
+        <h3>Mac</h3>
+        <p>Macs com Apple Silicon ou Intel. Cerca de 335 MB.</p>
+        <div class="links">
+          <a class="btn dark" href="/baixar/mac">Apple Silicon (M1 em diante)</a>
+          <a class="btn dark" href="/baixar/mac-intel" style="background:#fff;color:var(--ink);box-shadow:none;border-color:var(--ink)">Mac com Intel</a>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Avivo Connect</h3>
+        <p>Plugin para o OBS Studio 32 no Windows. Cerca de 175 MB.</p>
+        <a class="btn dark" href="/baixar/connect">Baixar Avivo Connect</a>
+      </div>
+    </div>
+    <p class="note">No primeiro uso, o Windows pode mostrar o aviso “O Windows protegeu o computador”: clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. No Mac, abra com o botão direito e escolha <b>Abrir</b>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="w">
+    <a class="brand" href="/"><svg viewBox="0 0 512 512" aria-hidden="true"><polygon points="32,474 156,474 318,52 194,52" fill="#2f7fe0"/><polygon points="480,474 356,474 194,52 318,52" fill="#5fa4ff"/></svg>Avivo</a>
+    <span>© 2026 Igreja do Nome de Jesus · R. Trevo do Mato, 199, Vila Ramos, São Paulo, SP</span>
+    <a href="https://igrejadonomedejesus.com">igrejadonomedejesus.com</a>
+    <a href="/privacidade">Privacidade</a>
+    <a href="/termos">Termos de uso</a>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+</body>
+</html>

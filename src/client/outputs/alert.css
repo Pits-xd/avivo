@@ -1,0 +1,6 @@
+/* Alerta del proyector: barra de una línea que corre si el texto es largo, y mensaje a pantalla completa. */
+.alert-bar { position: relative; overflow: hidden; white-space: nowrap; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: Montserrat, sans-serif; line-height: 1.5; box-sizing: border-box; }
+.alert-bar > span { display: inline-block; will-change: transform; }
+.alert-bar > span.alert-run { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; animation-name: alert-scroll; animation-timing-function: linear; animation-iteration-count: infinite; }
+@keyframes alert-scroll { from { transform: translateX(var(--from)); } to { transform: translateX(var(--to)); } }
+.msg-full { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6% 8%; box-sizing: border-box; font-family: Montserrat, sans-serif; font-weight: 800; line-height: 1.18; word-break: break-word; }

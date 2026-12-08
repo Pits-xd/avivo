@@ -1,0 +1,69 @@
+/* Diálogos: avisos, mensaje personalizado, cuenta regresiva */
+.ann-dlg .ann-list { border: 1px solid var(--line); border-radius: 8px; max-height: 260px; overflow: auto; }
+.ann-dlg .ann-row { display: flex; align-items: center; gap: 8px; padding: 6px 10px; cursor: pointer; border-bottom: 1px solid var(--line); font-size: 13px; }
+.ann-dlg .ann-row:last-child { border-bottom: 0; }
+.ann-dlg .ann-row.all { background: rgba(255,255,255,.03); position: sticky; top: 0; }
+.ann-dlg .ann-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ann-dlg .ann-thumb { width: 44px; height: 25px; object-fit: cover; border-radius: 3px; background: #000; display: grid; place-items: center; font-size: 11px; }
+.ann-dlg .ann-opts { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
+
+/* Mensaje personalizado */
+.cm { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 14px; min-height: 340px; }
+.cm .cm-list { border: 1px solid var(--line); border-radius: 8px; overflow: auto; max-height: 420px; display: flex; flex-direction: column; }
+.cm .cm-item { padding: 8px 10px; border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13px; }
+.cm .cm-item:last-child { border-bottom: 0; }
+.cm .cm-item:hover { background: rgba(255,255,255,.04); }
+.cm .cm-item.sel { background: rgba(0,141,208,.18); }
+.cm .cm-item small { display: block; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm .cm-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cm-main .cm-preview { border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 16px; line-height: 1.45; background: rgba(0,0,0,.25); min-height: 60px; }
+.cm-main .cm-preview mark { background: transparent; color: var(--gold); font-weight: 700; }
+.cm-main .cm-preview mark.blank { color: var(--muted); font-weight: 400; border-bottom: 1px dashed var(--muted); }
+.cm-main .cm-field { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px; align-items: center; font-size: 13px; }
+.cm-main .cm-field > span:first-child { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.cm-main .cm-seg { display: inline-flex; border: 1px solid var(--line-2, var(--line)); border-radius: 6px; overflow: hidden; }
+.cm-main .cm-seg button { border: 0; background: transparent; color: inherit; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.cm-main .cm-seg button.on { background: var(--blue-deep, #0b5cad); color: #fff; }
+
+/* Editor con variables como chips */
+.chip-ed { min-height: 64px; padding: 10px; border: 1px solid var(--line-2, var(--line)); border-radius: 8px; background: var(--bg, rgba(0,0,0,.25)); font-size: 15px; line-height: 2; outline: none; white-space: pre-wrap; word-break: break-word; }
+.chip-ed:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0,141,208,.18); }
+.chip-ed .var-chip { display: inline-block; padding: 0 9px; margin: 0 2px; border-radius: 11px; background: rgba(253,185,19,.18); color: var(--gold); border: 1px solid rgba(253,185,19,.55); font-size: 12.5px; font-weight: 700; line-height: 22px; user-select: all; cursor: default; }
+
+/* Cuenta regresiva: ventanita flotante del operador */
+.cd-float { position: fixed; right: 16px; bottom: 56px; z-index: 40; width: 250px; padding: 10px 12px; border-radius: 10px; background: var(--panel); border: 1px solid var(--line-2, var(--line)); box-shadow: 0 12px 36px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 7px; }
+.cd-float .cd-time { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.cd-float .cd-head { display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+/* Diseñador de la cuenta regresiva */
+.cd-cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(250px, 1fr); gap: 14px; }
+.cd-left, .cd-right { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cd-prev { width: 100%; aspect-ratio: 16/9; border-radius: 6px; overflow: hidden; background: radial-gradient(circle at 30% 20%, #1d3557, #0b1220 70%); }
+.cd-styles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.cd-style { padding: 0; border: 2px solid var(--line); border-radius: 6px; background: var(--panel-2); color: var(--text); cursor: pointer; overflow: hidden; }
+.cd-style.on { border-color: var(--gold); }
+.cd-style span { display: block; font-size: 11px; padding: 2px 4px; }
+.cd-mini { width: 100%; aspect-ratio: 16/9; background: #0b1220; }
+.cd-dlg .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; align-self: flex-start; }
+.cd-dlg .seg button { border: 0; background: none; color: var(--muted); padding: 4px 12px; cursor: pointer; font-size: 12px; }
+.cd-dlg .seg button.on { background: var(--blue); color: #fff; }
+.cd-auto { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+.cd-days { display: flex; gap: 3px; flex-wrap: wrap; }
+.cd-days button { border: 1px solid var(--line-2); background: none; color: var(--muted); border-radius: 4px; padding: 2px 6px; font-size: 11px; cursor: pointer; }
+.cd-days button.on { border-color: var(--gold); color: var(--text); background: var(--raise); }
+
+/* Stream Deck / Companion */
+.sd-panel { display: flex; flex-direction: column; gap: 8px; }
+.sd-list { display: flex; flex-direction: column; gap: 2px; overflow: auto; max-height: 56vh; border: 1px solid var(--line); border-radius: 6px; }
+.sd-row { display: grid; grid-template-columns: 210px minmax(0, 1fr) auto auto; gap: 6px; align-items: center; padding: 3px 6px; font-size: 12px; }
+.sd-row:nth-child(odd) { background: var(--panel-2); }
+.sd-url { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: all; }
+.cd-float .cd-head { cursor: grab; user-select: none; touch-action: none; margin: -4px -4px 0; padding: 2px 2px 2px 4px; border-radius: 6px; }
+.cd-float .cd-head:active { cursor: grabbing; }
+.cd-float .cd-grip { opacity: .5; font-size: 12px; letter-spacing: 0; }
+.cd-float .cd-x { flex: none; width: 22px; height: 20px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); font: 700 12px var(--font); cursor: pointer; line-height: 1; }
+.cd-float .cd-x:hover { background: rgba(255,255,255,.08); color: #fff; }
+.cd-float .cd-x.danger { color: var(--danger, #e5484d); }
+.cd-float.mini { width: auto; min-width: 150px; padding: 6px 8px; gap: 0; }
+.cd-float.mini .cd-head { margin: 0; text-transform: none; letter-spacing: 0; }
+.cd-float.mini .cd-time { font-size: 18px; }

@@ -1,0 +1,137 @@
+{
+  "name": "avivo",
+  "version": "2.2.2",
+  "description": "Avivo - proyección para la Igreja do Nome de Jesus",
+  "main": "dist/electron/main.cjs",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "concurrently -k -n server,client \"tsx watch src/server/index.ts\" \"vite\"",
+    "build": "vite build && node scripts/build-node.mjs",
+    "start": "node dist/server/index.mjs",
+    "typecheck": "tsc -p .",
+    "electron:dev": "npm run build && electron .",
+    "dist": "npm run build && electron-builder",
+    "web": "node scripts/build-web.mjs",
+    "ota": "node --import tsx scripts/ota-publish.mjs",
+    "publish:updates": "node scripts/publish-updates.mjs",
+    "bank": "tsx scripts/build-bank.ts"
+  },
+  "author": "Igreja do Nome de Jesus",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/montserrat": "^5.3.0",
+    "@stagetimerio/grandiose": "^0.2.1",
+    "express": "^5.3.0",
+    "fast-xml-parser": "^5.12.1",
+    "fflate": "^0.8.3",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "multer": "^2.5.0",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vosk-browser": "^0.0.8",
+    "ws": "^8.23.0",
+    "yauzl": "^3.4.0",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^26.6.6",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@types/yauzl": "^3.4.0",
+    "@types/yazl": "^3.3.1",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "electron": "^45.4.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "pngjs": "^7.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "build": {
+    "appId": "br.inj.luz",
+    "productName": "Avivo",
+    "copyright": "Igreja do Nome de Jesus",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json",
+      "!dist/web/**",
+      "!dist/ota-server/**",
+      "!**/node_modules/@stagetimerio/grandiose/{ndi,build,src,scripts}/**",
+      "!**/node_modules/@fontsource/**",
+      "!**/node_modules/vosk-browser/**"
+    ],
+    "extraResources": [
+      {
+        "from": "resources",
+        "to": "resources"
+      }
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon-mac.png",
+      "identity": null,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Avivo usa el micrófono para la Lectura por voz: pasa los versículos escuchando a quien lee."
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "Avivo Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Avivo",
+      "artifactName": "Avivo Setup.${ext}",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/installerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "installerLanguages": [
+        "pt_BR"
+      ],
+      "language": "1046",
+      "uninstallDisplayName": "Avivo",
+      "include": "build/installer.nsh"
+    },
+    "asarUnpack": [
+      "**/node_modules/@stagetimerio/grandiose/dist/**",
+      "**/node_modules/ffmpeg-static/**",
+      "**/node_modules/ffprobe-static/**"
+    ]
+  },
+  "productName": "Avivo"
+}

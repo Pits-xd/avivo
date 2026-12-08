@@ -1,0 +1,680 @@
+{
+ "pt": {
+  "families": {
+   "organic": "Orgânicos",
+   "geo": "Geométricos",
+   "field": "Partículas",
+   "gradient": "Gradientes",
+   "lines": "Linhas"
+  },
+  "audioTargets": {
+   "0": "Desligado",
+   "1": "Velocidade",
+   "2": "Escala",
+   "3": "Intensidade",
+   "4": "1º parâmetro",
+   "5": "2º parâmetro"
+  },
+  "items": {
+   "organic": {
+    "plasma": {
+     "label": "Plasma",
+     "hint": "Ondas suaves que se cruzam — o fundo clássico de movimento contínuo",
+     "params": {
+      "warp": "Distorção",
+      "contrast": "Contraste",
+      "driftX": "Deriva X",
+      "driftY": "Deriva Y"
+     }
+    },
+    "clouds": {
+     "label": "Nuvens",
+     "hint": "Ruído fBm arrastando devagar — discreto, bom atrás de letra",
+     "params": {
+      "octaves": "Detalhe",
+      "lacunarity": "Espaçamento",
+      "gain": "Persistência",
+      "contrast": "Contraste"
+     }
+    },
+    "aurora": {
+     "label": "Aurora",
+     "hint": "Cortinas de luz ondulando no alto do quadro",
+     "params": {
+      "contrast": "Contraste",
+      "driftX": "Deriva X"
+     }
+    },
+    "fluid": {
+     "label": "Fluido",
+     "hint": "Veios de mármore em movimento lento (ruído de domínio deformado)",
+     "params": {
+      "octaves": "Detalhe",
+      "lacunarity": "Espaçamento",
+      "gain": "Persistência",
+      "contrast": "Contraste"
+     }
+    },
+    "metaballs": {
+     "label": "Metaballs",
+     "hint": "Bolhas que se fundem quando se aproximam",
+     "params": {
+      "count": "Quantidade",
+      "radius": "Raio",
+      "threshold": "Limiar"
+     }
+    }
+   },
+   "geo": {
+    "tunnel": {
+     "label": "Túnel",
+     "hint": "Anéis fugindo para o centro, com perspectiva",
+     "params": {
+      "repeat": "Anéis",
+      "twist": "Torção",
+      "thickness": "Espessura",
+      "rotate": "Rotação"
+     }
+    },
+    "kaleido": {
+     "label": "Caleidoscópio",
+     "hint": "Padrão espelhado em N setores",
+     "params": {
+      "sides": "Setores",
+      "repeat": "Detalhe",
+      "rotate": "Rotação"
+     }
+    },
+    "grid": {
+     "label": "Grade pulsante",
+     "hint": "Malha de linhas com um pulso saindo do centro",
+     "params": {
+      "cells": "Células",
+      "thickness": "Espessura",
+      "feather": "Suavidade",
+      "rotate": "Rotação"
+     }
+    },
+    "rays": {
+     "label": "Raios",
+     "hint": "Feixes radiais girando a partir do centro",
+     "params": {
+      "count": "Feixes",
+      "sharpness": "Nitidez",
+      "rotate": "Rotação"
+     }
+    },
+    "border": {
+     "label": "Borda",
+     "hint": "Contorna as slices escolhidas da Saída Avançada — enxergar onde cada projetor começa e termina, com o conteúdo no ar",
+     "params": {
+      "thickness": "Espessura",
+      "inset": "Recuo",
+      "corner": "Marcas de canto",
+      "dash": "Tracejado",
+      "radius": "Arredondamento",
+      "fill": "Preenchimento",
+      "feather": "Suavidade"
+     }
+    }
+   },
+   "field": {
+    "starfield": {
+     "label": "Estrelas",
+     "hint": "Campo de pontos cintilando; o fundo é transparente por padrão",
+     "params": {
+      "density": "Densidade",
+      "size": "Tamanho",
+      "sizeVar": "Variação",
+      "driftX": "Deriva X",
+      "driftY": "Deriva Y"
+     }
+    },
+    "bokeh": {
+     "label": "Bokeh",
+     "hint": "Discos de luz fora de foco, à deriva",
+     "params": {
+      "density": "Densidade",
+      "size": "Tamanho",
+      "sizeVar": "Variação",
+      "blur": "Desfoque",
+      "driftX": "Deriva X"
+     }
+    },
+    "rain": {
+     "label": "Chuva",
+     "hint": "Riscos caindo; o fundo é transparente por padrão",
+     "params": {
+      "density": "Densidade",
+      "size": "Espessura",
+      "trail": "Comprimento",
+      "angle": "Inclinação"
+     }
+    }
+   },
+   "gradient": {
+    "mesh": {
+     "label": "Degradê mesh",
+     "hint": "Dois núcleos de cor passeando — o degradê que respira",
+     "params": {
+      "softness": "Suavidade",
+      "waveAmp": "Onda",
+      "waveFreq": "Freq. da onda"
+     }
+    },
+    "waves": {
+     "label": "Ondas",
+     "hint": "Faixas senoidais; com \"Faixas\" acima de 1 vira degradê em degraus",
+     "params": {
+      "waveAmp": "Ondulação",
+      "waveFreq": "Frequência",
+      "bands": "Faixas",
+      "phase": "Fase"
+     }
+    },
+    "breathe": {
+     "label": "Respiração",
+     "hint": "Degradê linear que desliza devagar — o mais discreto do catálogo",
+     "params": {
+      "angle": "Ângulo",
+      "phase": "Fase"
+     }
+    }
+   },
+   "lines": {
+    "wave": {
+     "label": "Ondas",
+     "hint": "Pilha de linhas ondulando; a fase varia de linha em linha",
+     "params": {
+      "count": "Linhas",
+      "thickness": "Espessura",
+      "amplitude": "Amplitude",
+      "frequency": "Frequência",
+      "spread": "Defasagem",
+      "angle": "Ângulo"
+     }
+    },
+    "straight": {
+     "label": "Retas",
+     "hint": "Linhas paralelas deslizando — persiana",
+     "params": {
+      "count": "Linhas",
+      "thickness": "Espessura",
+      "angle": "Ângulo"
+     }
+    },
+    "perspective": {
+     "label": "Perspectiva",
+     "hint": "Grade de chão fugindo para o horizonte",
+     "params": {
+      "count": "Colunas",
+      "thickness": "Espessura",
+      "depth": "Profundidade",
+      "feather": "Suavidade"
+     }
+    },
+    "contour": {
+     "label": "Contorno",
+     "hint": "Curvas de nível de um ruído — mapa topográfico em movimento",
+     "params": {
+      "count": "Níveis",
+      "thickness": "Espessura",
+      "feather": "Suavidade"
+     }
+    }
+   }
+  }
+ },
+ "es": {
+  "families": {
+   "organic": "Orgánicos",
+   "geo": "Geométricos",
+   "field": "Partículas",
+   "gradient": "Degradados",
+   "lines": "Líneas"
+  },
+  "audioTargets": {
+   "0": "Apagado",
+   "1": "Velocidad",
+   "2": "Escala",
+   "3": "Intensidad",
+   "4": "1er parámetro",
+   "5": "2º parámetro"
+  },
+  "items": {
+   "organic": {
+    "plasma": {
+     "label": "Plasma",
+     "hint": "Ondas suaves que se cruzan — el fondo clásico de movimiento continuo",
+     "params": {
+      "warp": "Distorsión",
+      "contrast": "Contraste",
+      "driftX": "Deriva X",
+      "driftY": "Deriva Y"
+     }
+    },
+    "clouds": {
+     "label": "Nubes",
+     "hint": "Ruido fBm que se desplaza lento — discreto, bueno detrás de la letra",
+     "params": {
+      "octaves": "Detalle",
+      "lacunarity": "Espaciado",
+      "gain": "Persistencia",
+      "contrast": "Contraste"
+     }
+    },
+    "aurora": {
+     "label": "Aurora",
+     "hint": "Cortinas de luz ondulando en lo alto del cuadro",
+     "params": {
+      "contrast": "Contraste",
+      "driftX": "Deriva X"
+     }
+    },
+    "fluid": {
+     "label": "Fluido",
+     "hint": "Vetas de mármol en movimiento lento (ruido de dominio deformado)",
+     "params": {
+      "octaves": "Detalle",
+      "lacunarity": "Espaciado",
+      "gain": "Persistencia",
+      "contrast": "Contraste"
+     }
+    },
+    "metaballs": {
+     "label": "Metaballs",
+     "hint": "Burbujas que se funden al acercarse",
+     "params": {
+      "count": "Cantidad",
+      "radius": "Radio",
+      "threshold": "Umbral"
+     }
+    }
+   },
+   "geo": {
+    "tunnel": {
+     "label": "Túnel",
+     "hint": "Anillos que huyen hacia el centro, con perspectiva",
+     "params": {
+      "repeat": "Anillos",
+      "twist": "Torsión",
+      "thickness": "Grosor",
+      "rotate": "Rotación"
+     }
+    },
+    "kaleido": {
+     "label": "Caleidoscopio",
+     "hint": "Patrón reflejado en N sectores",
+     "params": {
+      "sides": "Sectores",
+      "repeat": "Detalle",
+      "rotate": "Rotación"
+     }
+    },
+    "grid": {
+     "label": "Rejilla pulsante",
+     "hint": "Malla de líneas con un pulso que sale del centro",
+     "params": {
+      "cells": "Celdas",
+      "thickness": "Grosor",
+      "feather": "Suavidad",
+      "rotate": "Rotación"
+     }
+    },
+    "rays": {
+     "label": "Rayos",
+     "hint": "Haces radiales girando desde el centro",
+     "params": {
+      "count": "Haces",
+      "sharpness": "Nitidez",
+      "rotate": "Rotación"
+     }
+    },
+    "border": {
+     "label": "Borde",
+     "hint": "Contornea las slices elegidas de la Salida Avanzada — ver dónde empieza y termina cada proyector con el contenido al aire",
+     "params": {
+      "thickness": "Grosor",
+      "inset": "Margen",
+      "corner": "Marcas de esquina",
+      "dash": "Discontinuo",
+      "radius": "Redondeo",
+      "fill": "Relleno",
+      "feather": "Suavidad"
+     }
+    }
+   },
+   "field": {
+    "starfield": {
+     "label": "Estrellas",
+     "hint": "Campo de puntos parpadeando; el fondo es transparente por defecto",
+     "params": {
+      "density": "Densidad",
+      "size": "Tamaño",
+      "sizeVar": "Variación",
+      "driftX": "Deriva X",
+      "driftY": "Deriva Y"
+     }
+    },
+    "bokeh": {
+     "label": "Bokeh",
+     "hint": "Discos de luz desenfocados, a la deriva",
+     "params": {
+      "density": "Densidad",
+      "size": "Tamaño",
+      "sizeVar": "Variación",
+      "blur": "Desenfoque",
+      "driftX": "Deriva X"
+     }
+    },
+    "rain": {
+     "label": "Lluvia",
+     "hint": "Rayas cayendo; el fondo es transparente por defecto",
+     "params": {
+      "density": "Densidad",
+      "size": "Grosor",
+      "trail": "Longitud",
+      "angle": "Inclinación"
+     }
+    }
+   },
+   "gradient": {
+    "mesh": {
+     "label": "Degradado mesh",
+     "hint": "Dos núcleos de color paseando — el degradado que respira",
+     "params": {
+      "softness": "Suavidad",
+      "waveAmp": "Onda",
+      "waveFreq": "Frec. de onda"
+     }
+    },
+    "waves": {
+     "label": "Ondas",
+     "hint": "Bandas senoidales; con \"Bandas\" por encima de 1 se vuelve un degradado escalonado",
+     "params": {
+      "waveAmp": "Ondulación",
+      "waveFreq": "Frecuencia",
+      "bands": "Bandas",
+      "phase": "Fase"
+     }
+    },
+    "breathe": {
+     "label": "Respiración",
+     "hint": "Degradado lineal que se desliza lento — el más discreto del catálogo",
+     "params": {
+      "angle": "Ángulo",
+      "phase": "Fase"
+     }
+    }
+   },
+   "lines": {
+    "wave": {
+     "label": "Ondas",
+     "hint": "Pila de líneas ondulando; la fase varía de línea en línea",
+     "params": {
+      "count": "Líneas",
+      "thickness": "Grosor",
+      "amplitude": "Amplitud",
+      "frequency": "Frecuencia",
+      "spread": "Desfase",
+      "angle": "Ángulo"
+     }
+    },
+    "straight": {
+     "label": "Rectas",
+     "hint": "Líneas paralelas deslizándose — persiana",
+     "params": {
+      "count": "Líneas",
+      "thickness": "Grosor",
+      "angle": "Ángulo"
+     }
+    },
+    "perspective": {
+     "label": "Perspectiva",
+     "hint": "Rejilla de suelo que huye hacia el horizonte",
+     "params": {
+      "count": "Columnas",
+      "thickness": "Grosor",
+      "depth": "Profundidad",
+      "feather": "Suavidad"
+     }
+    },
+    "contour": {
+     "label": "Contorno",
+     "hint": "Curvas de nivel de un ruido — mapa topográfico en movimiento",
+     "params": {
+      "count": "Niveles",
+      "thickness": "Grosor",
+      "feather": "Suavidad"
+     }
+    }
+   }
+  }
+ },
+ "en": {
+  "families": {
+   "organic": "Organic",
+   "geo": "Geometric",
+   "field": "Particles",
+   "gradient": "Gradients",
+   "lines": "Lines"
+  },
+  "audioTargets": {
+   "0": "Off",
+   "1": "Speed",
+   "2": "Scale",
+   "3": "Intensity",
+   "4": "1st parameter",
+   "5": "2nd parameter"
+  },
+  "items": {
+   "organic": {
+    "plasma": {
+     "label": "Plasma",
+     "hint": "Soft crossing waves — the classic continuous-motion background",
+     "params": {
+      "warp": "Warp",
+      "contrast": "Contrast",
+      "driftX": "Drift X",
+      "driftY": "Drift Y"
+     }
+    },
+    "clouds": {
+     "label": "Clouds",
+     "hint": "Slow-drifting fBm noise — subtle, good behind lyrics",
+     "params": {
+      "octaves": "Detail",
+      "lacunarity": "Spacing",
+      "gain": "Persistence",
+      "contrast": "Contrast"
+     }
+    },
+    "aurora": {
+     "label": "Aurora",
+     "hint": "Curtains of light rippling across the top of the frame",
+     "params": {
+      "contrast": "Contrast",
+      "driftX": "Drift X"
+     }
+    },
+    "fluid": {
+     "label": "Fluid",
+     "hint": "Slow-moving marble veins (domain-warped noise)",
+     "params": {
+      "octaves": "Detail",
+      "lacunarity": "Spacing",
+      "gain": "Persistence",
+      "contrast": "Contrast"
+     }
+    },
+    "metaballs": {
+     "label": "Metaballs",
+     "hint": "Blobs that merge as they approach each other",
+     "params": {
+      "count": "Count",
+      "radius": "Radius",
+      "threshold": "Threshold"
+     }
+    }
+   },
+   "geo": {
+    "tunnel": {
+     "label": "Tunnel",
+     "hint": "Rings receding toward the centre, with perspective",
+     "params": {
+      "repeat": "Rings",
+      "twist": "Twist",
+      "thickness": "Thickness",
+      "rotate": "Rotation"
+     }
+    },
+    "kaleido": {
+     "label": "Kaleidoscope",
+     "hint": "A pattern mirrored across N segments",
+     "params": {
+      "sides": "Segments",
+      "repeat": "Detail",
+      "rotate": "Rotation"
+     }
+    },
+    "grid": {
+     "label": "Pulsing grid",
+     "hint": "A mesh of lines with a pulse radiating from the centre",
+     "params": {
+      "cells": "Cells",
+      "thickness": "Thickness",
+      "feather": "Softness",
+      "rotate": "Rotation"
+     }
+    },
+    "rays": {
+     "label": "Rays",
+     "hint": "Radial beams rotating out from the centre",
+     "params": {
+      "count": "Beams",
+      "sharpness": "Sharpness",
+      "rotate": "Rotation"
+     }
+    },
+    "border": {
+     "label": "Border",
+     "hint": "Outlines the chosen Advanced Output slices — see where each projector starts and ends with content live",
+     "params": {
+      "thickness": "Thickness",
+      "inset": "Inset",
+      "corner": "Corner marks",
+      "dash": "Dashes",
+      "radius": "Rounding",
+      "fill": "Fill",
+      "feather": "Softness"
+     }
+    }
+   },
+   "field": {
+    "starfield": {
+     "label": "Starfield",
+     "hint": "A twinkling field of points; the background is transparent by default",
+     "params": {
+      "density": "Density",
+      "size": "Size",
+      "sizeVar": "Variation",
+      "driftX": "Drift X",
+      "driftY": "Drift Y"
+     }
+    },
+    "bokeh": {
+     "label": "Bokeh",
+     "hint": "Out-of-focus discs of light, drifting",
+     "params": {
+      "density": "Density",
+      "size": "Size",
+      "sizeVar": "Variation",
+      "blur": "Blur",
+      "driftX": "Drift X"
+     }
+    },
+    "rain": {
+     "label": "Rain",
+     "hint": "Falling streaks; the background is transparent by default",
+     "params": {
+      "density": "Density",
+      "size": "Thickness",
+      "trail": "Length",
+      "angle": "Slant"
+     }
+    }
+   },
+   "gradient": {
+    "mesh": {
+     "label": "Mesh gradient",
+     "hint": "Two colour cores drifting — the breathing gradient",
+     "params": {
+      "softness": "Softness",
+      "waveAmp": "Wave",
+      "waveFreq": "Wave freq."
+     }
+    },
+    "waves": {
+     "label": "Waves",
+     "hint": "Sine bands; with \"Bands\" above 1 it becomes a stepped gradient",
+     "params": {
+      "waveAmp": "Ripple",
+      "waveFreq": "Frequency",
+      "bands": "Bands",
+      "phase": "Phase"
+     }
+    },
+    "breathe": {
+     "label": "Breathing",
+     "hint": "A linear gradient sliding slowly — the subtlest in the catalogue",
+     "params": {
+      "angle": "Angle",
+      "phase": "Phase"
+     }
+    }
+   },
+   "lines": {
+    "wave": {
+     "label": "Waves",
+     "hint": "A stack of rippling lines; the phase varies line to line",
+     "params": {
+      "count": "Lines",
+      "thickness": "Thickness",
+      "amplitude": "Amplitude",
+      "frequency": "Frequency",
+      "spread": "Phase spread",
+      "angle": "Angle"
+     }
+    },
+    "straight": {
+     "label": "Straight",
+     "hint": "Parallel lines sliding — a venetian blind",
+     "params": {
+      "count": "Lines",
+      "thickness": "Thickness",
+      "angle": "Angle"
+     }
+    },
+    "perspective": {
+     "label": "Perspective",
+     "hint": "A floor grid receding to the horizon",
+     "params": {
+      "count": "Columns",
+      "thickness": "Thickness",
+      "depth": "Depth",
+      "feather": "Softness"
+     }
+    },
+    "contour": {
+     "label": "Contour",
+     "hint": "Contour lines of a noise field — a moving topographic map",
+     "params": {
+      "count": "Levels",
+      "thickness": "Thickness",
+      "feather": "Softness"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --ground: #0a0e16; --ink: #ffffff; --blue: #2f7fe0; --navy: #00338d; --sky: #6fb4ff; --font-display: 'Montserrat'; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-display); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="112" data-width="1920" data-height="1080">
+      <div id="abertura" data-composition-id="abertura" data-composition-src="compositions/abertura.html"
+        data-start="0" data-duration="29" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="musicas" data-composition-id="musicas" data-composition-src="compositions/musicas.html"
+        data-start="29" data-duration="41" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="biblia" data-composition-id="biblia" data-composition-src="compositions/biblia.html"
+        data-start="70" data-duration="42" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <audio id="voz01" class="clip" src="assets/01.mp3" data-start="4.8" data-duration="23.2" data-track-index="5" data-audio-group="voiceover"></audio>
+      <audio id="voz04" class="clip" src="assets/04.mp3" data-start="30.6" data-duration="37.6" data-track-index="5" data-audio-group="voiceover"></audio>
+      <audio id="voz07" class="clip" src="assets/07.mp3" data-start="71.6" data-duration="38.6" data-track-index="5" data-audio-group="voiceover"></audio>
+
+      <audio id="musica1" class="clip" src="assets/musica-previa.mp3" data-start="0" data-duration="88" data-fade-out="2" data-track-index="6" data-audio-group="music"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.95},{"t":4.4,"v":0.95},{"t":5,"v":0.2},{"t":27.9,"v":0.2},{"t":28.3,"v":0.6},{"t":30.3,"v":0.6},{"t":30.8,"v":0.17},{"t":68.2,"v":0.17},{"t":68.6,"v":0.55},{"t":71.3,"v":0.55},{"t":71.8,"v":0.17},{"t":88,"v":0.17}]}]}'></audio>
+      <audio id="musica2" class="clip" src="assets/musica-previa.mp3" data-start="86" data-duration="26" data-media-start="20" data-fade-in="2" data-fade-out="1.5" data-track-index="6" data-audio-group="music"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0.17},{"t":24.1,"v":0.17},{"t":24.5,"v":0.6},{"t":26,"v":0.6}]}]}'></audio>
+
+      <audio id="fx01" class="clip" src="assets/clique.mp3" data-start="0.25" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx02" class="clip" src="assets/clique.mp3" data-start="0.49" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx03" class="clip" src="assets/clique.mp3" data-start="0.73" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx04" class="clip" src="assets/clique.mp3" data-start="0.97" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx05" class="clip" src="assets/subida.mp3" data-start="1" data-duration="2.04" data-volume="0.55" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx06" class="clip" src="assets/clique.mp3" data-start="1.21" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx07" class="clip" src="assets/clique.mp3" data-start="1.45" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx08" class="clip" src="assets/whoosh.mp3" data-start="2.45" data-duration="1.04" data-volume="0.55" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx09" class="clip" src="assets/golpe.mp3" data-start="2.95" data-duration="2.04" data-volume="0.85" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx10" class="clip" src="assets/clique.mp3" data-start="3.5" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx11" class="clip" src="assets/clique.mp3" data-start="3.68" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx12" class="clip" src="assets/clique.mp3" data-start="3.86" data-duration="0.52" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx13" class="clip" src="assets/brilho.mp3" data-start="6.15" data-duration="1.23" data-volume="0.3" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx14" class="clip" src="assets/whoosh-grave.mp3" data-start="8.15" data-duration="1.41" data-volume="0.6" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx15" class="clip" src="assets/whoosh.mp3" data-start="8.6" data-duration="1.04" data-volume="0.45" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx16" class="clip" src="assets/pop.mp3" data-start="8.9" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx17" class="clip" src="assets/pop.mp3" data-start="9.46" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx18" class="clip" src="assets/pop.mp3" data-start="10.14" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx19" class="clip" src="assets/pop.mp3" data-start="10.66" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx20" class="clip" src="assets/pop.mp3" data-start="11.54" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx21" class="clip" src="assets/pop.mp3" data-start="12.26" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx22" class="clip" src="assets/pop.mp3" data-start="12.58" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx23" class="clip" src="assets/pop.mp3" data-start="13.54" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx24" class="clip" src="assets/whoosh.mp3" data-start="14.5" data-duration="1.04" data-volume="0.55" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx25" class="clip" src="assets/golpe.mp3" data-start="15.15" data-duration="2.04" data-volume="0.6" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx26" class="clip" src="assets/brilho.mp3" data-start="16.1" data-duration="1.23" data-volume="0.35" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx27" class="clip" src="assets/pop.mp3" data-start="18.8" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx28" class="clip" src="assets/pop.mp3" data-start="19.53" data-duration="0.52" data-volume="0.32" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx29" class="clip" src="assets/whoosh.mp3" data-start="20" data-duration="1.04" data-volume="0.55" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx30" class="clip" src="assets/clique.mp3" data-start="22.66" data-duration="0.52" data-volume="0.4" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx31" class="clip" src="assets/clique.mp3" data-start="22.96" data-duration="0.52" data-volume="0.4" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx32" class="clip" src="assets/pop.mp3" data-start="24.3" data-duration="0.52" data-volume="0.3" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx33" class="clip" src="assets/clique.mp3" data-start="25.15" data-duration="0.52" data-volume="0.25" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx34" class="clip" src="assets/clique.mp3" data-start="25.5" data-duration="0.52" data-volume="0.25" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx35" class="clip" src="assets/clique.mp3" data-start="25.85" data-duration="0.52" data-volume="0.25" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx36" class="clip" src="assets/clique.mp3" data-start="26.2" data-duration="0.52" data-volume="0.25" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx37" class="clip" src="assets/whoosh-grave.mp3" data-start="28.3" data-duration="1.41" data-volume="0.6" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx38" class="clip" src="assets/whoosh.mp3" data-start="30.45" data-duration="1.04" data-volume="0.45" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx39" class="clip" src="assets/pop.mp3" data-start="31.6" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx40" class="clip" src="assets/pop.mp3" data-start="39.8" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx41" class="clip" src="assets/pop.mp3" data-start="43" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx42" class="clip" src="assets/pop.mp3" data-start="49.8" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx43" class="clip" src="assets/pop.mp3" data-start="58.25" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx44" class="clip" src="assets/pop.mp3" data-start="63.4" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx45" class="clip" src="assets/whoosh.mp3" data-start="71.45" data-duration="1.04" data-volume="0.45" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx46" class="clip" src="assets/pop.mp3" data-start="75.05" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx47" class="clip" src="assets/brilho.mp3" data-start="78.1" data-duration="1.23" data-volume="0.28" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx48" class="clip" src="assets/pop.mp3" data-start="86.2" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx49" class="clip" src="assets/pop.mp3" data-start="91.4" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx50" class="clip" src="assets/pop.mp3" data-start="93.9" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx51" class="clip" src="assets/pop.mp3" data-start="96.8" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx52" class="clip" src="assets/pop.mp3" data-start="101.6" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+      <audio id="fx53" class="clip" src="assets/pop.mp3" data-start="105.65" data-duration="0.52" data-volume="0.22" data-track-index="7" data-audio-group="sfx"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+resources/bibles/
+docs/permisos/pdf/
+docs/permisos/capturas/
+public/*.png
+tests/fixtures/
+.claude/
+graphify-out/

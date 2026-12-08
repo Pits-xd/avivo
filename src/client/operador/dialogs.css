@@ -1,0 +1,7 @@
+/* Ventanas de Avivo para confirmar y escribir. */
+.dlg-bg { z-index: 1100; }
+.dlg { width: min(420px, 92vw); padding: 18px; display: flex; flex-direction: column; gap: 14px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.dlg-msg { font-size: 14px; line-height: 1.5; white-space: pre-wrap; color: var(--text); }
+.dlg-foot { display: flex; justify-content: flex-end; gap: 8px; }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn.danger:hover { filter: brightness(1.1); }

@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #070b14; font-family: 'Montserrat'; color: #fff; }
+    .blob { position: absolute; border-radius: 50%; }
+    #bm-b1 { left: -400px; top: -350px; width: 1400px; height: 1400px; background: radial-gradient(circle, rgba(47,127,224,.5) 0%, rgba(47,127,224,0) 65%); }
+    #bm-b2 { left: 900px; top: 250px; width: 1500px; height: 1500px; background: radial-gradient(circle, rgba(255,122,89,.22) 0%, rgba(255,122,89,0) 62%); }
+    #bm-b3 { left: 700px; top: -600px; width: 1100px; height: 1100px; background: radial-gradient(circle, rgba(111,180,255,.25) 0%, rgba(111,180,255,0) 65%); }
+    /* Título */
+    #bm-title { position: absolute; left: 150px; top: 330px; }
+    .mask { overflow: hidden; display: block; }
+    #bm-kick { font-size: 34px; font-weight: 700; letter-spacing: .3em; color: #6fb4ff; text-transform: uppercase; }
+    #bm-num { font-size: 260px; font-weight: 900; line-height: .9; letter-spacing: -0.06em; color: #2f7fe0; }
+    #bm-name { font-size: 150px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+    /* Pantalla 3D */
+    #bm-stage { position: absolute; inset: 0; perspective: 2400px; }
+    #bm-sc { position: absolute; left: 240px; top: 20px; width: 1920px; height: 1080px; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 70px 140px rgba(0,0,0,.6), 0 0 0 3px rgba(255,255,255,.14); }
+    #bm-v1 { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #bm-dim1 { position: absolute; inset: 0; background: #050a14; opacity: 0; }
+    #bm-say { position: absolute; left: 110px; top: 360px; width: 700px; }
+    #bm-say div { font-size: 92px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.02; }
+    #bm-say span { display: inline-block; }
+    #bm-say .y { color: #ffc94a; }
+    /* Teclas */
+    #bm-esc { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font-size: 52px; font-weight: 800; color: #cfe0f7; }
+    .key { position: absolute; top: 330px; width: 150px; height: 150px; border-radius: 28px; background: linear-gradient(180deg, #ffffff 0%, #e3eaf5 100%);
+      box-shadow: 0 16px 0 #8e9cb4, 0 30px 50px rgba(0,0,0,.5); color: #0a1f44; font-size: 86px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .key.enter { width: 300px; background: linear-gradient(180deg, #ffd96e 0%, #ffbf2e 100%); box-shadow: 0 16px 0 #b9831a, 0 30px 50px rgba(0,0,0,.5); font-size: 54px; letter-spacing: -0.01em; }
+    #bm-rip { position: absolute; left: 1308px; top: 255px; width: 300px; height: 300px; border-radius: 50%; border: 8px solid #ffc94a; opacity: 0; }
+    /* Lista ampliada y versículo que se despega */
+    #bm-s3 { position: absolute; inset: 0; background: #070b14; clip-path: circle(0% at 1458px 405px); }
+    #bm-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #bm-v2 { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    #bm-dim3 { position: absolute; inset: 0; background: #050a14; opacity: 0; }
+    #bm-lift { position: absolute; left: 436px; top: 691px; width: 528px; height: 221px; overflow: hidden; border-radius: 14px; opacity: 0;
+      box-shadow: 0 40px 90px rgba(0,0,0,.7), 0 0 0 4px #ffc94a; }
+    #bm-v3 { position: absolute; left: 0; top: -1339px; width: 3072px; height: 1728px; }
+    .ref { position: absolute; left: 1080px; padding: 16px 30px; border-radius: 18px; font-size: 54px; font-weight: 900; color: #0a1f44; box-shadow: 0 12px 0 rgba(0,0,0,.3); }
+    .ref small { display: block; font-size: 26px; font-weight: 700; opacity: .75; margin-bottom: -4px; }
+    /* Operador → telão */
+    #bm-s4 { position: absolute; inset: 0; clip-path: inset(0 0 0 100%); background: #070b14; }
+    #bm-s4 .blob { opacity: .9; }
+    #bm-st4 { position: absolute; inset: 0; perspective: 2200px; }
+    .win { position: absolute; top: 270px; width: 800px; height: 450px; border-radius: 20px; overflow: hidden; box-shadow: 0 50px 110px rgba(0,0,0,.65), 0 0 0 3px rgba(255,255,255,.15); }
+    .win video { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .tag { position: absolute; left: 18px; top: 16px; padding: 6px 16px; border-radius: 10px; font-size: 30px; font-weight: 900; letter-spacing: .06em; }
+    #bm-live { position: absolute; right: 18px; top: 18px; display: flex; align-items: center; gap: 10px; padding: 6px 14px; border-radius: 10px; background: rgba(0,0,0,.6); font-size: 28px; font-weight: 800; }
+    #bm-live i { width: 16px; height: 16px; border-radius: 50%; background: #ff4d4d; display: inline-block; }
+    #bm-path { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+    #bm-dot { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #ffc94a; box-shadow: 0 0 30px 10px rgba(255,201,74,.6); opacity: 0; }
+    #bm-end { position: absolute; left: 0; right: 0; top: 820px; text-align: center; font-size: 66px; font-weight: 900; letter-spacing: -0.03em; }
+    #bm-end span { display: inline-block; }
+    #bm-end b { color: #ffc94a; }
+  </style>
+  <div id="root" data-composition-id="biblia" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="bm-b1" class="blob"></div><div id="bm-b2" class="blob"></div><div id="bm-b3" class="blob"></div>
+
+    <div id="bm-title">
+      <span class="mask"><span id="bm-kick" style="display:block">Capítulo</span></span>
+      <span class="mask"><span id="bm-num" style="display:block">07</span></span>
+      <span class="mask"><span id="bm-name" style="display:block">Bíblia</span></span>
+    </div>
+
+    <!-- 1-2. Pantalla en 3D, frase y teclas -->
+    <div id="bm-stage">
+      <div id="bm-sc">
+        <video id="bm-v1" class="clip" src="assets/07-operador.mp4" muted data-start="1.0" data-duration="6.3" data-media-start="1.5"></video>
+        <div id="bm-dim1"></div>
+      </div>
+    </div>
+    <div id="bm-say">
+      <div><span>O</span> <span>jeito</span></div>
+      <div><span>mais</span> <span>rápido</span></div>
+      <div><span class="y">é</span> <span class="y">digitar</span></div>
+    </div>
+    <div id="bm-esc">Escreva a referência</div>
+    <div id="bm-kJ" class="key" style="left:312px">J</div>
+    <div id="bm-kO" class="key" style="left:480px">O</div>
+    <div id="bm-k3" class="key" style="left:700px">3</div>
+    <div id="bm-k1" class="key" style="left:920px">1</div>
+    <div id="bm-k6" class="key" style="left:1088px">6</div>
+    <div id="bm-kE" class="key enter" style="left:1308px">Enter</div>
+    <div id="bm-rip"></div>
+
+    <!-- 3. Lista ampliada: el versículo se despega -->
+    <div id="bm-s3">
+      <div id="bm-cam">
+        <video id="bm-v2" class="clip" src="assets/07-operador.mp4" muted data-start="7.2" data-duration="3.2" data-media-start="6.2"></video>
+      </div>
+      <div id="bm-dim3"></div>
+      <div id="bm-lift"><video id="bm-v3" class="clip" src="assets/07-operador.mp4" muted data-start="7.2" data-duration="3.2" data-media-start="6.2"></video></div>
+      <div id="bm-r1" class="ref" style="top:560px;background:#ffffff"><small>livro</small>João</div>
+      <div id="bm-r2" class="ref" style="top:700px;background:#6fb4ff"><small>capítulo</small>3</div>
+      <div id="bm-r3" class="ref" style="top:840px;background:#ffc94a"><small>versículo</small>16</div>
+    </div>
+
+    <!-- 4. Operador → telão -->
+    <div id="bm-s4">
+      <div class="blob" style="left:-300px;top:200px;width:1300px;height:1300px;background:radial-gradient(circle, rgba(47,127,224,.45) 0%, rgba(47,127,224,0) 65%)"></div>
+      <div class="blob" style="left:1000px;top:-300px;width:1300px;height:1300px;background:radial-gradient(circle, rgba(184,34,29,.35) 0%, rgba(184,34,29,0) 65%)"></div>
+      <div id="bm-st4">
+        <div id="bm-w1" class="win" style="left:120px"><video id="bm-v4" class="clip" src="assets/07-operador.mp4" muted data-start="10.2" data-duration="3.8" data-media-start="9.2"></video><div class="tag" style="background:#2f7fe0">OPERADOR</div></div>
+        <div id="bm-w2" class="win" style="left:1000px"><video id="bm-v5" class="clip" src="assets/07-telao.mp4" muted data-start="10.2" data-duration="3.8" data-media-start="9.2"></video><div class="tag" style="background:#b8221d">TELÃO</div><div id="bm-live"><i></i>AO VIVO</div></div>
+      </div>
+      <svg id="bm-path" viewBox="0 0 1920 1080"><path id="bm-arc" d="M 560 500 C 820 300, 1100 300, 1360 500" fill="none" stroke="#ffc94a" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 16"/></svg>
+      <div id="bm-dot"></div>
+      <div id="bm-end"><span>Do</span> <span>operador</span> <span>direto</span> <span>pro</span> <span><b>telão</b></span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Fondo vivo
+    tl.fromTo('#bm-b1', { x: 0, y: 0 }, { x: 300, y: 160, duration: 14, ease: 'sine.inOut' }, 0);
+    tl.fromTo('#bm-b2', { x: 0, y: 0 }, { x: -260, y: -200, duration: 14, ease: 'sine.inOut' }, 0);
+    tl.fromTo('#bm-b3', { scale: 1 }, { scale: 1.35, duration: 14, ease: 'sine.inOut' }, 0);
+
+    // 0. Título con máscaras
+    tl.fromTo('#bm-kick', { yPercent: 110 }, { yPercent: 0, duration: 0.45, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#bm-num', { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: 'expo.out' }, 0.12);
+    tl.fromTo('#bm-name', { yPercent: 105 }, { yPercent: 0, duration: 0.55, ease: 'expo.out' }, 0.24);
+    tl.to('#bm-title', { x: -900, duration: 0.45, ease: 'power3.in' }, 1.1);
+
+    // 1. Pantalla entra girando en 3D y flota
+    tl.fromTo('#bm-sc', { x: 1500, rotationY: -55, rotationX: 10, scale: 0.6, transformOrigin: '50% 50%' },
+      { x: 0, rotationY: -18, rotationX: 7, scale: 0.6, duration: 0.8, ease: 'expo.out' }, 1.15);
+    tl.to('#bm-sc', { rotationY: -12, rotationX: 4, y: -14, duration: 2.6, ease: 'sine.inOut' }, 1.95);
+    // Palabras al ritmo de la voz (la voz empieza en 1,0 s).
+    const words = gsap.utils.toArray('#bm-say span');
+    [1.8, 1.88, 2.2, 2.52, 2.92, 3.08].forEach((t, i) =>
+      tl.fromTo(words[i], { yPercent: 120, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: 'expo.out' }, t));
+    tl.to('#bm-say', { x: -700, opacity: 0, duration: 0.4, ease: 'power3.in' }, 4.05);
+
+    // 2. La pantalla se acuesta atrás, entran las teclas
+    tl.to('#bm-sc', { x: -240, y: 340, rotationY: 0, rotationX: 38, scale: 0.62, duration: 0.7, ease: 'power3.inOut' }, 4.1);
+    tl.to('#bm-dim1', { opacity: 0.55, duration: 0.5 }, 4.3);
+    tl.fromTo('#bm-esc', { yPercent: 80, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: 'expo.out' }, 4.36);
+    const key = (id, t) => {
+      tl.fromTo(id, { y: -120, scale: 0.4, opacity: 0, rotation: -8 }, { y: 0, scale: 1, opacity: 1, rotation: 0, duration: 0.3, ease: 'back.out(2.6)' }, t - 0.28);
+      tl.to(id, { y: 12, boxShadow: '0 4px 0 #8e9cb4, 0 12px 24px rgba(0,0,0,.5)', duration: 0.07, ease: 'power2.out' }, t);
+      tl.to(id, { y: 0, boxShadow: '0 16px 0 #8e9cb4, 0 30px 50px rgba(0,0,0,.5)', duration: 0.18, ease: 'back.out(3)' }, t + 0.08);
+    };
+    key('#bm-kJ', 5.16); key('#bm-kO', 5.32); key('#bm-k3', 5.56); key('#bm-k1', 5.88); key('#bm-k6', 6.02);
+    tl.fromTo('#bm-kE', { y: -120, scale: 0.4, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(2.6)' }, 6.6);
+    tl.to('#bm-kE', { y: 14, boxShadow: '0 2px 0 #b9831a, 0 10px 20px rgba(0,0,0,.5)', duration: 0.07 }, 7.14);
+    tl.fromTo('#bm-rip', { scale: 0.5, opacity: 1 }, { scale: 2.4, opacity: 0, duration: 0.6, ease: 'expo.out', immediateRender: false }, 7.14);
+
+    // 3. Revelado circular desde Enter: la lista ampliada
+    tl.set(['.key', '#bm-esc'], { opacity: 0 }, 7.85);
+    tl.to('#bm-s3', { clipPath: 'circle(160% at 1458px 405px)', duration: 0.6, ease: 'power4.inOut' }, 7.2);
+    tl.fromTo('#bm-cam', { x: 0, y: 0, scale: 1 }, { x: 436, y: -648, scale: 1.6, duration: 0.6, ease: 'power3.inOut' }, 7.2);
+    tl.to('#bm-dim3', { opacity: 0.62, duration: 0.3 }, 7.75);
+    tl.set('#bm-lift', { opacity: 1 }, 7.8);
+    tl.to('#bm-lift', { scale: 1.1, y: -24, rotation: -2, duration: 0.45, ease: 'back.out(2)' }, 7.82);
+    tl.to('#bm-lift', { y: -34, rotation: -1, duration: 1.8, ease: 'sine.inOut' }, 8.3);
+    [['#bm-r1', 7.96], ['#bm-r2', 8.44], ['#bm-r3', 9.36]].forEach(([id, t]) =>
+      tl.fromTo(id, { x: 120, opacity: 0, rotation: 6 }, { x: 0, opacity: 1, rotation: 0, duration: 0.4, ease: 'back.out(2.4)' }, t - 0.05));
+
+    // 4. Barrido al operador y el telão, el versículo viaja
+    tl.to('#bm-s4', { clipPath: 'inset(0 0 0 0%)', duration: 0.5, ease: 'power4.inOut' }, 10.15);
+    tl.fromTo('#bm-w1', { rotationY: 40, x: -300, opacity: 0 }, { rotationY: 16, x: 0, opacity: 1, duration: 0.7, ease: 'expo.out' }, 10.3);
+    tl.fromTo('#bm-w2', { rotationY: -40, x: 300, opacity: 0 }, { rotationY: -16, x: 0, opacity: 1, duration: 0.7, ease: 'expo.out' }, 10.4);
+    tl.fromTo('#bm-arc', { strokeDashoffset: 300, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.6, ease: 'none' }, 10.55);
+    tl.to('#bm-arc', { strokeDashoffset: -300, duration: 2.0, ease: 'none' }, 11.15);
+    tl.fromTo('#bm-dot', { x: 560, y: 500, opacity: 0 }, { opacity: 1, duration: 0.1 }, 10.6);
+    tl.to('#bm-dot', { keyframes: [{ x: 760, y: 375, duration: 0.15 }, { x: 960, y: 345, duration: 0.15 }, { x: 1160, y: 375, duration: 0.15 }, { x: 1360, y: 500, duration: 0.15 }], ease: 'none' }, 10.7);
+    tl.to('#bm-dot', { scale: 3, opacity: 0, duration: 0.35, ease: 'expo.out' }, 11.3);
+    tl.to('#bm-w2', { scale: 1.06, duration: 0.15, ease: 'power2.out' }, 11.3);
+    tl.to('#bm-w2', { scale: 1, duration: 0.4, ease: 'back.out(3)' }, 11.45);
+    tl.to(['#bm-w1', '#bm-w2'], { y: -10, duration: 2.4, ease: 'sine.inOut' }, 11.5);
+    tl.fromTo('#bm-end span', { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.4, ease: 'expo.out', stagger: 0.08 }, 11.2);
+    window.__timelines['biblia'] = tl;
+  </script>
+</template>

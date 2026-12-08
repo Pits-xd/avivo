@@ -1,0 +1,20 @@
+/* Menú de clic derecho: compacto, como el de un programa de escritorio. */
+.rcm {
+  position: fixed; z-index: 1000; min-width: 210px; max-width: 320px; padding: 4px;
+  background: var(--k-1a1f2c, #1a1f2c); border: 1px solid var(--line-2); border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .55); font-size: 12.5px; color: var(--text); user-select: none;
+}
+.rcm-item { position: relative; display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px 0 4px; border-radius: 4px; cursor: default; white-space: nowrap; }
+.rcm-item.hi { background: var(--k-2b3f55, #2b3f55); }
+.rcm-item.off { opacity: .38; pointer-events: none; }
+.rcm-item.danger .rcm-label { color: #ff8a8a; }
+.rcm-check { width: 14px; text-align: center; color: var(--blue); flex: none; }
+.rcm-label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+.rcm-item kbd { font: 11px var(--font); color: var(--dim); background: none; border: 0; padding: 0 0 0 16px; }
+.rcm-arrow { color: var(--dim); font-size: 14px; }
+.rcm-sep { height: 1px; margin: 4px 6px; background: var(--line); }
+.rcm-title { padding: 5px 8px 3px 24px; font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rcm-sub { position: absolute; left: 100%; top: -5px; margin-left: 2px; }
+
+/* Cerca del borde derecho el submenú se abre hacia la izquierda (si no, queda fuera de la pantalla). */
+.rcm.flip .rcm-sub { left: auto; right: 100%; margin-left: 0; margin-right: 2px; }

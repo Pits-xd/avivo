@@ -1,0 +1,39 @@
+# Actualizaciones de Avivo (OTA): archivos estáticos servidos por Cloudflare Workers en la cuenta de la iglesia,
+# igual que VS Multitracks. La app los busca en https://avivo.igrejadonomedejesus.com/ota (electron/main.ts).
+# Se publica con: npm run publish:updates  (arma dist-site/ y hace wrangler deploy)
+name = "avivo-updates"
+account_id = "9888e04a4f20f627277a79fc2d2e1d8b"
+compatibility_date = "2025-06-01"
+# La raíz (/) muestra la página de Avivo; el resto son los archivos estáticos.
+main = "worker.js"
+workers_dev = true
+routes = [{ pattern = "avivo.igrejadonomedejesus.com", custom_domain = true }]
+
+[assets]
+directory = "../../dist-site"
+binding = "ASSETS"
+# El navegador (navegación) recibía la página 404 sin pasar por worker.js: así la raíz pasa primero por el worker.
+run_worker_first = true
+not_found_handling = "404-page"
+# Servir cada archivo tal cual (sin redirigir index.html a la carpeta): la app verifica el sha de cada uno.
+html_handling = "none"
+
+# Instaladores y video del tutorial (archivos grandes: los estáticos no aceptan más de 25 MiB). /baixar/* y /video/* en worker.js
+[[r2_buckets]]
+binding = "DESCARGAS"
+bucket_name = "avivo-descargas"
+
+# Whisper (voz a texto) para la Lectura por voz: /stt/v1 en worker.js
+[ai]
+binding = "AI"
+
+# Límite por IP para que nadie use la voz (Whisper) ni la Biblia como API gratis: /stt/v1 y /bible/v1 en worker.js
+[[ratelimits]]
+name = "LIMITE_STT"
+namespace_id = "2201"
+simple = { limit = 40, period = 60 }
+
+[[ratelimits]]
+name = "LIMITE_BIBLIA"
+namespace_id = "2202"
+simple = { limit = 120, period = 60 }

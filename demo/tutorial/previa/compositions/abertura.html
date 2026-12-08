@@ -1,0 +1,260 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: 'Montserrat'; color: #fff; background: #0a0e16; }
+    #ab-cam { position: absolute; inset: 0; }
+    /* Fondo vivo: manchas de luz que se mueven despacio */
+    .ab-blob { position: absolute; border-radius: 50%; }
+    #ab-b1 { left: -300px; top: -300px; width: 1300px; height: 1300px; background: radial-gradient(circle, rgba(47,127,224,.55) 0%, rgba(47,127,224,0) 65%); }
+    #ab-b2 { left: 900px; top: 300px; width: 1400px; height: 1400px; background: radial-gradient(circle, rgba(0,51,141,.7) 0%, rgba(0,51,141,0) 65%); }
+    #ab-b3 { left: 500px; top: -500px; width: 1000px; height: 1000px; background: radial-gradient(circle, rgba(111,180,255,.28) 0%, rgba(111,180,255,0) 65%); }
+    /* Formas de papel (stop motion) */
+    .sh { position: absolute; }
+    .sh svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 0 rgba(0,0,0,.28)); }
+    #ab-mark { position: absolute; left: 830px; top: 300px; width: 260px; height: 260px; }
+    #ab-mark svg { width: 100%; height: 100%; overflow: visible; }
+    #ab-ring { position: absolute; left: 760px; top: 230px; width: 400px; height: 400px; border-radius: 50%; border: 10px solid #6fb4ff; opacity: 0; }
+    .pt { position: absolute; left: 950px; top: 420px; width: 20px; height: 20px; border-radius: 50%; opacity: 0; }
+    #ab-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+    #ab-word { position: absolute; left: 0; right: 0; top: 590px; text-align: center; font-size: 140px; font-weight: 900; letter-spacing: -0.04em; }
+    #ab-word span, #ab-word i { display: inline-block; font-style: normal; }
+    #ab-sub { position: absolute; left: 0; right: 0; top: 775px; text-align: center; font-size: 40px; font-weight: 600; color: #cfe0f7; }
+    #ab-sub b { color: #ffc94a; font-weight: 800; }
+    #ab-inj { position: absolute; left: 0; right: 0; top: 850px; display: flex; justify-content: center; align-items: center; gap: 16px; font-size: 30px; font-weight: 700; color: #aebcd6; opacity: 0; }
+    #ab-inj img { width: 64px; height: auto; }
+    #ab-inj b { color: #fff; font-weight: 800; }
+    /* Lo que hace */
+    #ab-s2 { position: absolute; inset: 0; }
+    .ab-card { position: absolute; width: 680px; height: 383px; border-radius: 24px; overflow: hidden; box-shadow: 0 34px 90px rgba(0,0,0,.65); border: 3px solid rgba(255,255,255,.18); }
+    .ab-card video { width: 100%; height: 100%; object-fit: cover; }
+    .ab-card .lbl { position: absolute; left: 16px; top: 14px; padding: 5px 14px; border-radius: 9px; font-size: 28px; font-weight: 800; letter-spacing: .06em; }
+    .ab-row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; gap: 26px; }
+    .ab-chip { position: relative; padding: 14px 30px; border-radius: 999px; font-size: 36px; font-weight: 800; white-space: nowrap; color: #0a0e16; box-shadow: 0 10px 0 rgba(0,0,0,.25); }
+    /* Grátis y leve */
+    #ab-burst { position: absolute; left: 460px; top: 40px; width: 1000px; height: 1000px; border-radius: 50%; background: radial-gradient(circle, #2f7fe0 0%, #1a56b0 60%, #0f3b85 100%); }
+    #ab-big { position: absolute; left: 0; right: 0; top: 350px; text-align: center; font-size: 190px; font-weight: 900; letter-spacing: -0.05em; color: #fff; }
+    #ab-leve { position: absolute; left: 0; right: 0; top: 570px; text-align: center; font-size: 120px; font-weight: 300; letter-spacing: .02em; color: #ffe39a; }
+    #ab-leve span { display: inline-block; }
+    #ab-small { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-size: 38px; font-weight: 600; color: #e6efff; }
+    .ab-lang { position: absolute; top: 850px; padding: 12px 30px; border-radius: 14px; font-size: 38px; font-weight: 800; background: #fff; color: #0f3b85; }
+    .bub { position: absolute; border-radius: 50%; border: 4px solid rgba(255,255,255,.6); }
+    /* Cada ferramenta */
+    #ab-kin { position: absolute; left: 0; right: 0; top: 300px; text-align: center; }
+    #ab-kl { font-size: 40px; font-weight: 700; color: #6fb4ff; letter-spacing: .2em; text-transform: uppercase; }
+    #ab-k1 { margin-top: 30px; font-size: 150px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+    #ab-k1 span, #ab-k2 span { display: inline-block; }
+    #ab-k2 { margin-top: 26px; font-size: 84px; font-weight: 800; color: #ffc94a; letter-spacing: -0.02em; }
+    #ab-line { position: absolute; left: 560px; top: 760px; width: 800px; height: 12px; border-radius: 6px; background: #ff7a59; transform-origin: 0 50%; }
+    /* Capítulos */
+    #ab-caps { position: absolute; left: 130px; right: 130px; top: 180px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 34px; }
+    .ab-cap { display: flex; align-items: center; gap: 18px; padding: 12px 18px; border-radius: 14px; background: rgba(255,255,255,.07); font-size: 30px; font-weight: 700; color: #eef4ff; }
+    .ab-cap i { font-style: normal; display: inline-block; min-width: 64px; padding: 4px 0; text-align: center; border-radius: 10px; background: #2f7fe0; font-weight: 900; color: #fff; }
+    .ab-cap:nth-child(3n+2) i { background: #ff7a59; }
+    .ab-cap:nth-child(3n) i { background: #ffc94a; color: #0a0e16; }
+    #ab-capt { position: absolute; left: 0; right: 0; top: 70px; text-align: center; font-size: 54px; font-weight: 900; letter-spacing: -0.02em; }
+    #ab-capt b { color: #6fb4ff; }
+    /* Barridos de transición */
+    .wipe { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="abertura" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="ab-cam">
+      <div id="ab-b1" class="ab-blob"></div><div id="ab-b2" class="ab-blob"></div><div id="ab-b3" class="ab-blob"></div>
+
+      <!-- 1. Formas de papel, golpe y logo -->
+      <div id="ab-s1" class="clip" data-start="0" data-duration="8.9">
+        <div id="ab-shapes">
+          <div class="sh" style="left:180px;top:140px;width:120px;height:120px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ffc94a"/></svg></div>
+          <div class="sh" style="left:1580px;top:120px;width:150px;height:150px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#6fb4ff" stroke-width="14"/></svg></div>
+          <div class="sh" style="left:420px;top:760px;width:130px;height:130px"><svg viewBox="0 0 100 100"><polygon points="50,6 94,90 6,90" fill="#ff7a59" stroke="#ff7a59" stroke-width="8" stroke-linejoin="round"/></svg></div>
+          <div class="sh" style="left:1320px;top:820px;width:210px;height:90px"><svg viewBox="0 0 100 40"><path d="M5,20 Q17,2 30,20 T55,20 T80,20 T95,14" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/></svg></div>
+          <div class="sh" style="left:760px;top:110px;width:140px;height:80px"><svg viewBox="0 0 100 56"><path d="M4,52 A46,46 0 0 1 96,52 Z" fill="#2f7fe0"/></svg></div>
+          <div class="sh" style="left:1700px;top:600px;width:120px;height:120px"><svg viewBox="0 0 100 100"><g fill="#6fb4ff"><circle cx="15" cy="15" r="9"/><circle cx="50" cy="15" r="9"/><circle cx="85" cy="15" r="9"/><circle cx="15" cy="50" r="9"/><circle cx="50" cy="50" r="9"/><circle cx="85" cy="50" r="9"/><circle cx="15" cy="85" r="9"/><circle cx="50" cy="85" r="9"/><circle cx="85" cy="85" r="9"/></g></svg></div>
+          <div class="sh" style="left:1180px;top:240px;width:110px;height:110px"><svg viewBox="0 0 100 100"><polygon points="50,4 62,36 96,38 69,59 79,93 50,73 21,93 31,59 4,38 38,36" fill="#ffc94a" stroke="#ffc94a" stroke-width="5" stroke-linejoin="round"/></svg></div>
+          <div class="sh" style="left:200px;top:500px;width:170px;height:72px"><svg viewBox="0 0 100 42"><rect x="2" y="2" width="96" height="38" rx="19" fill="#ff7a59"/></svg></div>
+          <div class="sh" style="left:1460px;top:420px;width:90px;height:90px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2f7fe0"/></svg></div>
+          <div class="sh" style="left:600px;top:420px;width:100px;height:100px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="#ffc94a" stroke-width="16"/></svg></div>
+          <div class="sh" style="left:1000px;top:850px;width:110px;height:110px"><svg viewBox="0 0 100 100"><polygon points="50,6 94,90 6,90" fill="#6fb4ff" stroke="#6fb4ff" stroke-width="8" stroke-linejoin="round"/></svg></div>
+          <div class="sh" style="left:90px;top:880px;width:190px;height:80px"><svg viewBox="0 0 100 40"><path d="M5,20 Q17,2 30,20 T55,20 T80,20 T95,14" fill="none" stroke="#ffc94a" stroke-width="7" stroke-linecap="round"/></svg></div>
+          <div class="sh" style="left:420px;top:180px;width:80px;height:80px"><svg viewBox="0 0 100 100"><polygon points="50,4 62,36 96,38 69,59 79,93 50,73 21,93 31,59 4,38 38,36" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/></svg></div>
+          <div class="sh" style="left:1640px;top:880px;width:130px;height:74px"><svg viewBox="0 0 100 56"><path d="M4,52 A46,46 0 0 1 96,52 Z" fill="#ff7a59"/></svg></div>
+          <div class="sh" style="left:520px;top:600px;width:100px;height:100px"><svg viewBox="0 0 100 100"><g fill="#ffffff"><circle cx="20" cy="20" r="10"/><circle cx="80" cy="20" r="10"/><circle cx="50" cy="50" r="10"/><circle cx="20" cy="80" r="10"/><circle cx="80" cy="80" r="10"/></g></svg></div>
+          <div class="sh" style="left:1250px;top:620px;width:70px;height:70px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#ff7a59"/></svg></div>
+        </div>
+        <div id="ab-ring"></div>
+        <div class="pt" style="background:#ffc94a"></div><div class="pt" style="background:#6fb4ff"></div><div class="pt" style="background:#ff7a59"></div><div class="pt" style="background:#fff"></div>
+        <div class="pt" style="background:#ffc94a"></div><div class="pt" style="background:#6fb4ff"></div><div class="pt" style="background:#ff7a59"></div><div class="pt" style="background:#fff"></div>
+        <div class="pt" style="background:#ffc94a"></div><div class="pt" style="background:#6fb4ff"></div><div class="pt" style="background:#ff7a59"></div><div class="pt" style="background:#fff"></div>
+        <div class="pt" style="background:#ffc94a"></div><div class="pt" style="background:#6fb4ff"></div>
+        <div id="ab-mark"><svg viewBox="0 0 512 512">
+          <polygon id="ab-p1" points="32,474 156,474 318,52 194,52" fill="#2f7fe0" stroke="#2f7fe0" stroke-width="22" stroke-linejoin="round"/>
+          <polygon id="ab-p2" points="480,474 356,474 194,52 318,52" fill="#6fb4ff" stroke="#6fb4ff" stroke-width="22" stroke-linejoin="round"/>
+        </svg></div>
+        <div id="ab-word"><span><i>A</i></span><span><i>v</i></span><span><i>i</i></span><span><i>v</i></span><span><i>o</i></span></div>
+        <div id="ab-sub">O programa de projeção feito <b>para a igreja</b></div>
+        <div id="ab-inj"><img src="assets/logo-inj-blanco.png" alt="">Um projeto da <b>Igreja do Nome de Jesus</b></div>
+        <div id="ab-flash"></div>
+      </div>
+
+      <!-- 2. Lo que hace: pantallas reales y palabras -->
+      <div id="ab-s2">
+        <div id="ab-c1" class="ab-card" style="left:140px;top:120px"><video id="ab-v1" class="clip" src="assets/04-operador.mp4" muted data-start="8.6" data-duration="6.4" data-media-start="9"></video><div class="lbl" style="background:#2f7fe0">OPERADOR</div></div>
+        <div id="ab-c2" class="ab-card" style="left:1100px;top:120px"><video id="ab-v2" class="clip" src="assets/07-telao.mp4" muted data-start="8.6" data-duration="6.4" data-media-start="8"></video><div class="lbl" style="background:#b8221d">TELÃO</div></div>
+        <div class="ab-row" style="top:610px"><div id="ab-q1" class="ab-chip" style="background:#ffc94a">Letras</div><div id="ab-q2" class="ab-chip" style="background:#6fb4ff">Bíblia</div><div id="ab-q3" class="ab-chip" style="background:#ff7a59">Vídeos</div><div id="ab-q4" class="ab-chip" style="background:#ffffff">Fundos animados</div><div id="ab-q5" class="ab-chip" style="background:#ffc94a">Telão</div></div>
+        <div class="ab-row" style="top:740px"><div id="ab-q6" class="ab-chip" style="background:#6fb4ff">Palco</div><div id="ab-q7" class="ab-chip" style="background:#ff7a59">Transmissão</div><div id="ab-q8" class="ab-chip" style="background:#2f7fe0;color:#fff">Tudo num lugar só</div></div>
+      </div>
+
+      <!-- 3. Grátis y leve -->
+      <div id="ab-s3" class="clip" data-start="14.9" data-duration="5.6">
+        <div id="ab-burst"></div>
+        <div class="bub" style="left:300px;top:900px;width:40px;height:40px"></div><div class="bub" style="left:520px;top:960px;width:24px;height:24px"></div>
+        <div class="bub" style="left:760px;top:930px;width:56px;height:56px"></div><div class="bub" style="left:1100px;top:980px;width:30px;height:30px"></div>
+        <div class="bub" style="left:1340px;top:920px;width:46px;height:46px"></div><div class="bub" style="left:1560px;top:970px;width:28px;height:28px"></div>
+        <div class="bub" style="left:420px;top:1000px;width:34px;height:34px"></div><div class="bub" style="left:1460px;top:1010px;width:60px;height:60px"></div>
+        <div id="ab-big">Grátis</div>
+        <div id="ab-leve"><span>l</span><span>e</span><span>v</span><span>e</span></div>
+        <div id="ab-small">Roda até em computador simples</div>
+        <div id="ab-l1" class="ab-lang" style="left:700px">Português</div>
+        <div id="ab-l2" class="ab-lang" style="left:1010px">Español</div>
+      </div>
+
+      <!-- 4a. Cada ferramenta -->
+      <div id="ab-s4" class="clip" data-start="20.5" data-duration="4.6">
+        <div id="ab-kin">
+          <div id="ab-kl">Neste tutorial</div>
+          <div id="ab-k1"><span>Cada</span> <span>ferramenta</span></div>
+          <div id="ab-k2"><span>do</span> <span>começo</span> <span>ao</span> <span>fim</span></div>
+        </div>
+        <div id="ab-line"></div>
+      </div>
+
+      <!-- 4b. Capítulos -->
+      <div id="ab-s5" class="clip" data-start="25.0" data-duration="4.0">
+        <div id="ab-capt">Use os <b>capítulos</b> e vá direto ao ponto</div>
+        <div id="ab-caps">
+          <div class="ab-cap"><i>01</i>Abertura</div><div class="ab-cap"><i>08</i>Voz</div><div class="ab-cap"><i>15</i>Telão e palco</div>
+          <div class="ab-cap"><i>02</i>Instalar e configurar</div><div class="ab-cap"><i>09</i>Temas</div><div class="ab-cap"><i>16</i>Links e conexões</div>
+          <div class="ab-cap"><i>03</i>Tela do operador</div><div class="ab-cap"><i>10</i>Estilos da letra</div><div class="ab-cap"><i>17</i>NDI</div>
+          <div class="ab-cap"><i>04</i>Músicas</div><div class="ab-cap"><i>11</i>Estúdio de fundos</div><div class="ab-cap"><i>18</i>OBS e Avivo Connect</div>
+          <div class="ab-cap"><i>05</i>Editor de músicas</div><div class="ab-cap"><i>12</i>Mídias</div><div class="ab-cap"><i>19</i>Sala (celular)</div>
+          <div class="ab-cap"><i>06</i>Projetar</div><div class="ab-cap"><i>13</i>O culto</div><div class="ab-cap"><i>20</i>Backup e atualizações</div>
+          <div class="ab-cap"><i>07</i>Bíblia</div><div class="ab-cap"><i>14</i>Rótulos</div><div class="ab-cap"><i>21</i>Encerramento</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barridos (fuera de cuadro hasta su momento) -->
+    <div id="ab-w1b" class="wipe" style="background:#ffc94a"></div>
+    <div id="ab-w1" class="wipe" style="background:#2f7fe0"></div>
+    <div id="ab-w2b" class="wipe" style="background:#ff7a59"></div>
+    <div id="ab-w2" class="wipe" style="background:#6fb4ff"></div>
+    <div id="ab-w3b" class="wipe" style="background:#2f7fe0"></div>
+    <div id="ab-w3" class="wipe" style="background:radial-gradient(110% 90% at 30% 40%, #13305e 0%, #0a0e16 65%)"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Azar con semilla: el mismo video en cada render.
+    let seed = 7;
+    const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const F = 1 / 12; // stop motion a 12 cuadros por segundo
+    /** "Hervor" de stop motion: pequeños saltos de giro y escala, cuadro a cuadro. */
+    const boil = (targets, from, to, rot = 5, sc = 0.04) => {
+      const els = gsap.utils.toArray(targets);
+      for (let t = from; t < to; t += F) els.forEach(el => tl.set(el, { rotation: (rnd() - 0.5) * 2 * rot, scale: 1 + (rnd() - 0.5) * 2 * sc }, t));
+      els.forEach(el => tl.set(el, { rotation: 0, scale: 1 }, to));
+    };
+    const shake = (from, dur, amp) => {
+      for (let t = from; t < from + dur; t += 1 / 24) tl.set('#ab-cam', { x: (rnd() - 0.5) * 2 * amp, y: (rnd() - 0.5) * 2 * amp }, t);
+      tl.set('#ab-cam', { x: 0, y: 0 }, from + dur);
+    };
+
+    // Fondo: manchas que respiran durante toda la apertura.
+    tl.fromTo('#ab-b1', { x: 0, y: 0 }, { x: 260, y: 140, duration: 29, ease: 'sine.inOut' }, 0);
+    tl.fromTo('#ab-b2', { x: 0, y: 0 }, { x: -320, y: -180, duration: 29, ease: 'sine.inOut' }, 0);
+    tl.fromTo('#ab-b3', { x: 0, scale: 1 }, { x: -200, scale: 1.3, duration: 29, ease: 'sine.inOut' }, 0);
+
+    // 1. Formas de papel entran cuadro a cuadro, hierven y se las traga el centro.
+    const shapes = gsap.utils.toArray('#ab-shapes .sh');
+    shapes.forEach((el, i) => {
+      tl.fromTo(el, { scale: 0, rotation: -40 + rnd() * 80 }, { scale: 1, rotation: 0, duration: 0.25, ease: 'steps(3)' }, 0.25 + i * 0.08);
+      const cx = parseFloat(el.style.left) + parseFloat(el.style.width) / 2, cy = parseFloat(el.style.top) + parseFloat(el.style.height) / 2;
+      tl.to(el, { x: 960 - cx, y: 430 - cy, scale: 0.05, rotation: 200, duration: 0.45, ease: 'power3.in' }, 2.5 + rnd() * 0.08);
+    });
+    boil('#ab-shapes svg', 0.3, 2.5, 6, 0.05);
+    // Golpe: destello, onda y chispas.
+    tl.to('#ab-flash', { opacity: 0.95, duration: 0.05 }, 2.95);
+    tl.to('#ab-flash', { opacity: 0, duration: 0.4, ease: 'power2.out' }, 3.0);
+    tl.fromTo('#ab-ring', { scale: 0.2, opacity: 1 }, { scale: 2.6, opacity: 0, duration: 0.8, ease: 'expo.out', immediateRender: false }, 2.97);
+    gsap.utils.toArray('#ab-s1 .pt').forEach((el, i) => {
+      const a = (i / 14) * Math.PI * 2 + 0.2, d = 330 + (i % 3) * 90;
+      tl.fromTo(el, { x: 0, y: 0, scale: 1.4, opacity: 1 }, { x: Math.cos(a) * d, y: Math.sin(a) * d, scale: 0.3, opacity: 0, duration: 0.9, ease: 'expo.out', immediateRender: false }, 2.97);
+    });
+    shake(2.97, 0.35, 16);
+    tl.fromTo('#ab-mark', { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'back.out(2.4)' }, 2.97);
+    tl.fromTo('#ab-p1', { x: -60 }, { x: 0, duration: 0.5, ease: 'steps(5)' }, 3.0);
+    tl.fromTo('#ab-p2', { x: 60 }, { x: 0, duration: 0.5, ease: 'steps(5)' }, 3.0);
+    // Letras de "Avivo", una por una, estilo recorte de papel.
+    tl.fromTo('#ab-word span', { y: 90, rotation: i => [-14, 9, -6, 13, -10][i], opacity: 0 }, { y: 0, rotation: 0, opacity: 1, duration: 0.25, ease: 'steps(3)', stagger: 0.09 }, 3.5);
+    boil('#ab-word i', 3.95, 8.4, 3, 0.03);
+    boil('#ab-mark svg', 3.6, 8.4, 2, 0.02);
+    // "Avivo" en la voz: pulso del logo.
+    tl.to('#ab-mark', { scale: 1.12, duration: 0.12, ease: 'power2.out' }, 5.45);
+    tl.to('#ab-mark', { scale: 1, duration: 0.35, ease: 'back.out(3)' }, 5.57);
+    tl.fromTo('#ab-sub', { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: 'back.out(2)' }, 6.15);
+    tl.fromTo('#ab-sub b', { color: '#cfe0f7' }, { color: '#ffc94a', duration: 0.2 }, 7.9);
+    tl.fromTo('#ab-inj', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: 'steps(3)' }, 6.7);
+
+    // Barrido 1 (dos capas, cuadro a cuadro).
+    tl.fromTo('#ab-w1b', { xPercent: -100 }, { xPercent: 0, duration: 0.3, ease: 'power3.in' }, 8.2);
+    tl.fromTo('#ab-w1', { xPercent: -100 }, { xPercent: 0, duration: 0.3, ease: 'power3.in' }, 8.28);
+    tl.to('#ab-w1b', { xPercent: 100, duration: 0.35, ease: 'power3.out' }, 8.62);
+    tl.to('#ab-w1', { xPercent: 100, duration: 0.35, ease: 'power3.out' }, 8.66);
+
+    // 2. Lo que hace
+    tl.set('#ab-s2', { opacity: 0 }, 0);
+    tl.set('#ab-s2', { opacity: 1 }, 8.6);
+    tl.fromTo('#ab-c1', { y: 500, rotation: -14 }, { y: 0, rotation: -3, duration: 0.6, ease: 'back.out(1.6)' }, 8.62);
+    tl.fromTo('#ab-c2', { y: 500, rotation: 14 }, { y: 0, rotation: 3, duration: 0.6, ease: 'back.out(1.6)' }, 8.78);
+    tl.to('#ab-c1', { y: -14, duration: 2.5, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 9.45);
+    tl.to('#ab-c2', { y: 14, duration: 2.5, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 9.45);
+    [8.96, 9.52, 10.2, 10.72, 11.6, 12.32, 12.64, 13.6].forEach((t, i) =>
+      tl.fromTo(`#ab-q${i + 1}`, { scale: 0, rotation: i % 2 ? 12 : -12 }, { scale: 1, rotation: i % 2 ? 2 : -2, duration: 0.4, ease: 'back.out(3)' }, t - 0.06));
+    boil('.ab-chip', 13.9, 14.55, 3, 0.03);
+    tl.to(['#ab-c1', '#ab-c2'], { y: -900, rotation: 0, duration: 0.45, ease: 'power3.in', stagger: 0.06 }, 14.55);
+    tl.to('.ab-chip', { scale: 0, duration: 0.25, ease: 'power2.in', stagger: 0.03 }, 14.55);
+    tl.set('#ab-s2', { opacity: 0 }, 15.0);
+
+    // 3. Grátis y leve
+    tl.fromTo('#ab-burst', { scale: 0 }, { scale: 1, duration: 0.5, ease: 'expo.out' }, 14.95);
+    tl.fromTo('#ab-big', { scale: 2.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'steps(4)' }, 15.17);
+    shake(15.42, 0.25, 12);
+    boil('#ab-big', 15.5, 20.2, 2, 0.015);
+    tl.fromTo('#ab-leve span', { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'sine.out', stagger: 0.1 }, 16.1);
+    tl.to('#ab-leve span', { y: -10, duration: 1.4, ease: 'sine.inOut', stagger: 0.12, yoyo: true, repeat: 1 }, 17.0);
+    tl.fromTo('#ab-small', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 16.7);
+    tl.fromTo('#ab-l1', { scale: 0, rotation: -10 }, { scale: 1, rotation: -3, duration: 0.4, ease: 'back.out(3)' }, 18.82);
+    tl.fromTo('#ab-l2', { scale: 0, rotation: 10 }, { scale: 1, rotation: 3, duration: 0.4, ease: 'back.out(3)' }, 19.55);
+    gsap.utils.toArray('#ab-s3 .bub').forEach((el, i) =>
+      tl.fromTo(el, { y: 0, opacity: 0 }, { y: -700 - (i % 3) * 120, opacity: 1, duration: 4.2, ease: 'none' }, 15.6 + i * 0.25));
+    // Barrido 2 (de abajo hacia arriba).
+    tl.fromTo('#ab-w2b', { yPercent: 100 }, { yPercent: 0, duration: 0.3, ease: 'power3.in' }, 20.05);
+    tl.fromTo('#ab-w2', { yPercent: 100 }, { yPercent: 0, duration: 0.3, ease: 'power3.in' }, 20.13);
+    tl.to('#ab-w2b', { yPercent: -100, duration: 0.35, ease: 'power3.out' }, 20.5);
+    tl.to('#ab-w2', { yPercent: -100, duration: 0.35, ease: 'power3.out' }, 20.54);
+
+    // 4a. Cada ferramenta
+    tl.fromTo('#ab-kl', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out' }, 20.7);
+    tl.fromTo('#ab-k1 span', { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.25, ease: 'steps(4)', stagger: 0.3 }, 22.68);
+    boil('#ab-k1 span', 23.3, 25.0, 2, 0.02);
+    tl.fromTo('#ab-k2 span', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'back.out(2.5)', stagger: 0.18 }, 23.75);
+    tl.fromTo('#ab-line', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'expo.out' }, 24.3);
+    tl.to('#ab-kin', { scale: 1.08, duration: 4.4, ease: 'none' }, 20.6);
+
+    // 4b. Capítulos en cascada
+    tl.fromTo('#ab-capt', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(2)' }, 25.05);
+    tl.fromTo('.ab-cap', { opacity: 0, scale: 0.6, rotationX: -80 }, { opacity: 1, scale: 1, rotationX: 0, duration: 0.35, ease: 'back.out(2)', stagger: 0.05 }, 25.15);
+    tl.fromTo('#ab-caps', { scale: 1 }, { scale: 1.05, duration: 3.6, ease: 'none' }, 25.15);
+    // Barrido 3: entra el capítulo 4.
+    tl.fromTo('#ab-w3b', { xPercent: 100 }, { xPercent: 0, duration: 0.3, ease: 'power3.in' }, 28.35);
+    tl.fromTo('#ab-w3', { xPercent: 100 }, { xPercent: 0, duration: 0.3, ease: 'power3.in' }, 28.45);
+    window.__timelines['abertura'] = tl;
+  </script>
+</template>

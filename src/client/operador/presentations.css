@@ -1,0 +1,27 @@
+/* Apresentações (PowerPoint / PDF): miniaturas de páginas y el panel de la lista. */
+.pres-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #000; border-radius: 4px; }
+.pb-thumb .pb-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.pb-thumb:has(.pb-img) { padding: 0; }
+.pb-thumb:has(.pb-img) .pb-n { z-index: 1; font-size: 15px; background: rgba(0, 0, 0, .65); color: #fff; padding: 0 5px; border-radius: 4px; left: 3px; top: 3px; }
+.pb-thumb.live:has(.pb-img) { background: #000; }
+
+.pres-list { display: flex; flex-direction: column; gap: 3px; overflow: auto; flex: 1; min-height: 0; padding: 2px; }
+.pres-row { display: flex; align-items: center; gap: 8px; padding: 4px; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
+.pres-row:hover { background: var(--k-22242a, #22242a); }
+.pres-row.sel { border-color: #5a9bff; background: var(--k-1c2740, #1c2740); }
+.pres-row.live { border-color: #5fe07a; }
+.pres-row img, .pres-row .ph { flex: 0 0 72px; width: 72px; height: 40px; object-fit: contain; background: #000; border-radius: 3px; }
+.pres-row .ph { display: grid; place-items: center; color: var(--k-555555, #555555); font-size: 10px; }
+.pres-row .nm { flex: 1; min-width: 0; }
+.pres-row .nm b { display: block; font-weight: 600; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pres-row .nm span { font-size: 11px; color: var(--k-8a91a3, #8a91a3); }
+.pres-row .row-x { flex: 0 0 auto; }
+.pres-drop { outline: 2px dashed #5a9bff; outline-offset: -4px; }
+.pres-prog { padding: 6px 8px; font-size: 12px; background: var(--k-1c2740, #1c2740); border: 1px solid #5a9bff; border-radius: 6px; margin: 2px; }
+.pres-prog .bar { height: 4px; background: var(--k-2a3550, #2a3550); border-radius: 2px; margin-top: 5px; overflow: hidden; }
+.pres-prog .bar i { display: block; height: 100%; background: #5a9bff; transition: width .2s; }
+.pres-err { padding: 6px 8px; font-size: 12px; background: var(--k-3a1d20, #3a1d20); border: 1px solid #e5484d; border-radius: 6px; margin: 2px; white-space: pre-wrap; }
+.pres-help { padding: 4px 8px; font-size: 11px; color: var(--k-8a91a3, #8a91a3); }
+.pres-menu { position: fixed; z-index: 50; background: var(--k-1a1f2c, #1a1f2c); border: 1px solid var(--line-2); border-radius: 6px; padding: 3px; min-width: 150px; box-shadow: 0 8px 24px rgba(0, 0, 0, .5); }
+.pres-menu div { padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12.5px; }
+.pres-menu div:hover { background: var(--k-2b3f55, #2b3f55); }

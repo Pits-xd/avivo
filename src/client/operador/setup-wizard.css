@@ -1,0 +1,67 @@
+/* Configuración inicial + selector de micrófono */
+.sw-bg { z-index: 80; }
+.sw { width: min(720px, 96vw); background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius); display: flex; flex-direction: column; box-shadow: 0 30px 80px rgba(0,0,0,.6); overflow: hidden; }
+.sw-head { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
+.sw-head b { font-size: 14px; }
+.sw-dots { display: flex; gap: 6px; }
+.sw-dots button { width: 9px; height: 9px; padding: 0; border-radius: 9px; border: 1px solid var(--line-2); background: transparent; cursor: pointer; }
+.sw-dots button.done { background: var(--blue-deep); border-color: var(--blue); }
+.sw-dots button.on { background: var(--gold); border-color: var(--gold); width: 20px; }
+.sw-step { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.sw-body { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 18px; padding: 16px 16px 14px; min-height: 270px; }
+.sw-body:has(.sw-col.wide) { grid-template-columns: 1fr; }
+.sw-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; align-content: start; }
+.sw-col h3 { margin: 6px 0 0; font-size: 14px; }
+.sw-col h3:first-child { margin-top: 0; }
+.sw-col p { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.sw-side { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; align-self: start; }
+.sw-side li.on { color: var(--gold); }
+.sw-side li.on2 { color: var(--preview); }
+.sw-side b { color: var(--text); font-weight: 600; }
+.sw-side kbd, .sw-sum kbd { background: var(--raise); border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; font: 600 11px var(--font); color: var(--text); }
+.sw-themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.sw-theme { background: var(--panel-2); border: 2px solid var(--line); border-radius: 8px; padding: 0; overflow: hidden; cursor: pointer; color: var(--text); font: 600 12px var(--font); text-align: left; }
+.sw-theme:hover { border-color: var(--line-2); }
+.sw-theme.on { border-color: var(--gold); }
+.sw-thumb { width: 100%; aspect-ratio: 16/9; background: #000; }
+.sw-theme span { display: block; padding: 5px 8px; }
+.sw-list { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.sw-list label { display: flex; align-items: center; gap: 8px; padding: 7px 10px; font-size: 12.5px; cursor: pointer; border-bottom: 1px solid var(--line); }
+.sw-list label:last-child { border-bottom: 0; }
+.sw-list label.on { background: var(--raise); }
+.sw-list label .dim { margin-left: auto; font-size: 11.5px; }
+.sw-ok { color: var(--green); font-size: 12px; }
+.sw-count { margin-top: 4px; }
+.sw-count b { color: var(--gold); font-size: 15px; }
+.sw-sum { display: grid; grid-template-columns: 110px 1fr; gap: 6px 10px; margin: 0; font-size: 12.5px; }
+.sw-sum dt { color: var(--muted); }
+.sw-sum dd { margin: 0; font-weight: 600; }
+.sw-foot { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--panel-2); }
+.sw-foot .grow { flex: 1; }
+.sw-skip { background: none; border: 0; color: var(--muted); font: 12px var(--font); cursor: pointer; padding: 4px 2px; }
+.sw-skip:hover { color: var(--text); text-decoration: underline; }
+.sw-test { display: flex; align-items: center; gap: 10px; }
+.sw-verdict { font-size: 12.5px; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--line-2); }
+.sw-verdict.ok { color: #9fe3aa; border-color: var(--k-2c6a37, #2c6a37); }
+.sw-verdict.bad { color: #ffc27a; border-color: #7a5320; }
+@media (max-width: 640px) { .sw-body { grid-template-columns: 1fr; } .sw-side { border-left: 0; padding-left: 0; } .sw-themes { grid-template-columns: repeat(2, 1fr); } }
+
+/* Selector de micrófono (panel de voz, Herramientas, asistente) */
+.mic-sel { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.mic-sel-row { display: flex; align-items: center; gap: 8px; }
+.mic-sel-row .select { flex: 1; min-width: 0; }
+.mic-meter { flex: 0 0 90px; height: 8px; border-radius: 4px; background: var(--raise); overflow: hidden; display: inline-block; }
+.mic-meter.big { flex: 1; height: 10px; }
+.mic-meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--green), var(--gold) 75%, var(--danger)); transition: width 80ms linear; }
+.mic-note { font-size: 11px; color: #ffc27a; line-height: 1.35; }
+.mic-note.err { color: #ffb4b6; }
+
+/* Que nunca pase del alto de la pantalla (portátiles de 768 px): el cuerpo se desplaza, los botones quedan a la vista. */
+.sw { max-height: calc(100vh - 24px); }
+.sw-body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.sw-bibles { max-height: min(52vh, 380px); overflow: auto; gap: 2px; padding-right: 4px; }
+.sw-bibles li { display: flex; align-items: center; gap: 5px; padding: 3px 4px; border-radius: 4px; cursor: pointer; line-height: 1.25; }
+.sw-bibles li:hover { background: var(--raise); }
+.sw-bibles li.dim { cursor: default; background: none; }
+.sw-two { margin-left: auto; flex: none; font-size: 10.5px; padding: 0 5px; border-radius: 3px; border: 1px solid var(--line-2); background: none; color: var(--muted); cursor: pointer; }
+.sw-bibles li.on2 .sw-two { border-color: var(--preview); color: var(--preview); }

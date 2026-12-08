@@ -1,0 +1,75 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0e16; font-family: 'Montserrat'; color: #fff; }
+    #bi-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #bi-vid { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+    .bi-box { position: absolute; border: 3px solid #6fb4ff; border-radius: 8px; box-shadow: 0 0 18px rgba(111,180,255,.7), 0 0 0 4000px rgba(5,10,20,.42); }
+    .bi-tag { position: absolute; padding: 7px 14px; border-radius: 10px; background: #2f7fe0; color: #fff; font-size: 21px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 24px rgba(0,0,0,.45); }
+    .bi-tag small { display: block; font-size: 16px; font-weight: 600; margin-top: 2px; }
+    #bi-card { position: absolute; inset: 0; background: radial-gradient(110% 90% at 30% 40%, #13305e 0%, #0a0e16 65%); }
+    #bi-num { position: absolute; left: 180px; top: 380px; font-size: 180px; font-weight: 900; color: #2f7fe0; letter-spacing: -0.05em; }
+    #bi-title { position: absolute; left: 190px; top: 600px; font-size: 76px; font-weight: 800; letter-spacing: -0.03em; }
+    #bi-chip { position: absolute; right: 48px; top: 70px; padding: 10px 20px; border-radius: 12px; background: rgba(10,14,22,.82); border: 1px solid rgba(111,180,255,.5); font-size: 28px; font-weight: 700; }
+    #bi-chip i { font-style: normal; color: #6fb4ff; margin-right: 10px; }
+    #bi-pip { position: absolute; right: 48px; bottom: 48px; width: 640px; height: 360px; border-radius: 18px; overflow: hidden; border: 3px solid #2f7fe0; box-shadow: 0 24px 70px rgba(0,0,0,.7); }
+    #bi-tv { width: 100%; height: 100%; }
+    #bi-pipl { position: absolute; left: 14px; top: 12px; padding: 4px 12px; border-radius: 8px; background: #b8221d; font-size: 26px; font-weight: 800; letter-spacing: .08em; }
+    .bi-cap { position: absolute; left: 0; right: 0; bottom: 90px; text-align: center; }
+    .bi-cap span { display: inline-block; padding: 16px 30px; border-radius: 14px; background: rgba(10,14,22,.92); border: 2px solid #2f7fe0; font-size: 38px; font-weight: 700; }
+    .bi-cap kbd { font-family: 'Space Mono'; font-size: 34px; background: #fff; color: #0a2a5c; border-radius: 8px; padding: 2px 14px; margin: 0 6px; }
+    .bi-cap b { color: #6fb4ff; }
+  </style>
+  <div id="root" data-composition-id="biblia" data-width="1920" data-height="1080">
+    <div id="bi-cam">
+      <video id="bi-vid" class="clip" src="assets/07-operador.mp4" muted data-start="1.6" data-duration="40.3"></video>
+      <div id="bi-b1" class="bi-box clip" style="left:252px;top:1022px;width:36px;height:32px" data-start="16.2" data-duration="5.0"></div>
+      <div id="bi-t1" class="bi-tag clip" style="left:300px;top:990px" data-start="16.2" data-duration="5.0">Duas versões ao mesmo tempo<small>ex.: português + espanhol</small></div>
+      <div id="bi-b2" class="bi-box clip" style="left:1134px;top:28px;width:96px;height:34px" data-start="21.4" data-duration="2.5"></div>
+      <div id="bi-t2" class="bi-tag clip" style="left:1244px;top:28px" data-start="21.4" data-duration="2.5">Histórico dos últimos versículos</div>
+      <div id="bi-b3" class="bi-box clip" style="left:58px;top:1034px;width:34px;height:34px" data-start="23.9" data-duration="2.6"></div>
+      <div id="bi-t3" class="bi-tag clip" style="left:104px;top:990px;font-size:34px" data-start="23.9" data-duration="2.6">Buscar uma palavra em toda a Bíblia</div>
+      <div id="bi-b4" class="bi-box clip" style="left:2px;top:124px;width:326px;height:500px" data-start="26.8" data-duration="4.6"></div>
+      <div id="bi-t4" class="bi-tag clip" style="left:345px;top:300px" data-start="26.8" data-duration="4.6">Clicou? A lista fica parada</div>
+      <div id="bi-b5" class="bi-box clip" style="left:146px;top:1034px;width:56px;height:34px" data-start="31.6" data-duration="4.4"></div>
+      <div id="bi-t5" class="bi-tag clip" style="left:215px;top:995px" data-start="31.6" data-duration="4.4">Prévia: só se você quiser</div>
+    </div>
+    <div id="bi-chipw" class="clip" data-start="1.6" data-duration="40.4"><div id="bi-chip"><i>07</i>Bíblia</div></div>
+    <div id="bi-pipw">
+      <div id="bi-pip"><video id="bi-tv" class="clip" src="assets/07-telao.mp4" muted data-start="1.6" data-duration="40.3"></video><div id="bi-pipl">TELÃO</div></div>
+    </div>
+    <div id="bi-c1w" class="clip" data-start="5.0" data-duration="4.4"><div id="bi-c1" class="bi-cap"><span>Digite <kbd>jo 3 16</kbd> e aperte <kbd>Enter</kbd></span></div></div>
+    <div id="bi-c2w" class="clip" data-start="35.6" data-duration="6.2"><div id="bi-c2" class="bi-cap" style="bottom:470px"><span>Todas as Bíblias do Avivo são <b>livres</b></span></div></div>
+    <div id="bi-cardw" class="clip" data-start="0" data-duration="1.9">
+      <div id="bi-card"><div id="bi-num">07</div><div id="bi-title">Bíblia</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const V = 1.6; // la voz empieza 1,6 s después del inicio de la escena
+    tl.fromTo('#bi-num', { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 0.05);
+    tl.fromTo('#bi-title', { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'expo.out' }, 0.18);
+    tl.to('#bi-card', { yPercent: -100, duration: 0.35, ease: 'power3.in' }, 1.5);
+    tl.fromTo('#bi-chip', { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.4 }, 1.9);
+    // Telão: aparece cuando el versículo sale (Enter) y al final.
+    tl.fromTo('#bi-pip', { opacity: 0, scale: 0.85, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'back.out(1.6)' }, V + 6.5);
+    tl.to('#bi-pip', { opacity: 0, y: 40, duration: 0.3 }, V + 14.2);
+    tl.fromTo('#bi-pip', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power3.out', immediateRender: false }, V + 34.0);
+    // Cámara (x, y, escala) por partes de la voz.
+    const cam = (t, x, y, s, d = 0.9) => tl.to('#bi-cam', { x, y, scale: s, duration: d, ease: 'power2.inOut' }, V + t);
+    tl.set('#bi-cam', { x: 0, y: 0, scale: 1 }, 0);
+    cam(14.2, 0, -756, 1.7);       // versiones (abajo a la izquierda)
+    cam(19.4, -1020, 0, 1.7);      // historial (arriba al centro)
+    cam(22.0, 0, 0, 1);            // búsqueda: pantalla entera
+    cam(24.9, 0, 0, 1.7);          // lista de versículos
+    cam(29.5, 0, -756, 1.7);       // botón Prévia
+    cam(33.7, 0, 0, 1);            // final
+    ['#bi-b1', '#bi-b2', '#bi-b3', '#bi-b4', '#bi-b5'].forEach((b, i) => {
+      const t = [16.2, 21.4, 23.9, 26.8, 31.6][i];
+      tl.fromTo(b, { scale: 1.25, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(2)' }, t);
+      tl.fromTo(['#bi-t1', '#bi-t2', '#bi-t3', '#bi-t4', '#bi-t5'][i], { x: -14, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: 'power3.out' }, t + 0.15);
+    });
+    tl.fromTo('#bi-c1 span', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 5.05);
+    tl.fromTo('#bi-c2 span', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power3.out' }, 35.65);
+    window.__timelines['biblia'] = tl;
+  </script>
+</template>

@@ -1,0 +1,979 @@
+{
+  "version": "2.2.2",
+  "notes": [
+    {
+      "version": "2.2.2",
+      "date": "2026-12-08",
+      "items": [
+        "Estúdio de fundos: a camada por cima do fundo agora é só o logo da igreja, e a galeria fica com 95 visuais."
+      ]
+    },
+    {
+      "version": "2.2.1",
+      "date": "2026-12-08",
+      "items": [
+        "Banco de letras: todas as letras com o mesmo formato (títulos sem número na frente, linhas limpas, coros repetidos guardados uma vez).",
+        "Banco de letras: saem os textos que não eram músicas (Pix, avisos) e letras cortadas ou repetidas."
+      ]
+    },
+    {
+      "version": "2.2.0",
+      "date": "2026-12-08",
+      "items": [
+        "Bíblia: clicar num versículo não faz mais a lista subir e descer. Ela só se move quando o versículo sai da vista (setas, voz ou ao vivo).",
+        "Bíblia: a prévia do versículo agora é opcional (botão \"Prévia\", desligada por padrão)."
+      ]
+    },
+    {
+      "version": "2.1.9",
+      "date": "2026-12-08",
+      "items": [
+        "Abre mais rápido: o Estúdio, os editores e as janelas do menu carregam só quando você abre.",
+        "Mídias: fotos grandes aparecem com miniatura na galeria, sem travar.",
+        "Tirar do culto (menu ou tecla Del) agora tem \"Desfazer\". Importar músicas repetidas pergunta com botões claros: \"Salvar como cópia\" ou \"Substituir\".",
+        "Ao lado do título aparece \"No ar: …\" quando no telão há outra coisa. O botão que encerra a apresentação agora diz \"Encerrar\" (Esc).",
+        "Bíblia: o botão de voz mostra \"Voz\" e \"Voz ligada\". Tabela de atalhos completa e lista de músicas vazia com botões para importar ou criar."
+      ]
+    },
+    {
+      "version": "2.1.8",
+      "date": "2026-12-08",
+      "items": [
+        "Mais leve: a tela do Operador parada gasta cerca de 10 vezes menos processador (o ponto \"ao vivo\" e outros pulsos não redesenham mais a tela inteira).",
+        "Lista de músicas muito mais rápida com bibliotecas grandes: buscar, limpar a busca e clicar numa música respondem na hora."
+      ]
+    },
+    {
+      "version": "2.1.7",
+      "date": "2026-12-08",
+      "items": [
+        "Editor de temas mais organizado: \"Padrão para\" fica fixo em cima e os ajustes vão em 4 abas (Texto, Efeitos, Fundo e Rodapé). Sombra, contorno, faixa e rodapé têm um botão de ligar e só mostram os ajustes quando ligados.",
+        "Cores de uma imagem: escolha uma foto ou vídeo e o Estúdio abre com uma paleta feita das cores dela e os visuais mais parecidos com a imagem (aba \"Da imagem\"). Funciona no editor de temas e dentro do Estúdio."
+      ]
+    },
+    {
+      "version": "2.1.6",
+      "date": "2026-12-08",
+      "items": [
+        "Estúdio de fundos: as miniaturas da galeria voltaram ao tamanho certo (estavam achatadas, sobretudo ao abrir pelo editor de temas)."
+      ]
+    },
+    {
+      "version": "2.1.5",
+      "date": "2026-12-08",
+      "items": [
+        "Estúdio de fundos: 153 fundos animados numa galeria só (visuais novos e os clássicos), com 48 acabamentos e 15 paletas. Escolha, ajuste e ponha no ar sem sair do Estúdio.",
+        "Fundos com camada do logo, zona da letra (o fundo fica calmo atrás do texto), seguir a música, fundo por música e por parte, e gravar o fundo em vídeo para PCs fracos.",
+        "Cada visual pode ter ajustes próprios (por exemplo, espessura do toro ou tamanho do planeta). Quatro visuais refeitos: Toro de vidro, Seda franzida, Planeta nascendo e Corredor de luz.",
+        "Estilos animados da letra: 43 estilos no editor de temas (paredes de palavras, neon, cromo, raios, eco, letra líquida e mais), com intensidade, velocidade, seguir a música e cor.",
+        "Nomes dos fundos sem repetição, para não confundir na galeria.",
+        "Desempenho: fundos que não estão à vista não são desenhados e as saídas NDI sem ninguém assistindo não gastam CPU.",
+        "Câmera pelo MIDI (com o Avivo Connect no OBS): aprender a tecla, segurar para mover e soltar para parar."
+      ]
+    },
+    {
+      "version": "2.1.4",
+      "date": "2026-12-05",
+      "items": [
+        "Clique direito em quase tudo: cada parte mostra as suas próprias opções (rótulos, tela ao vivo, OBS, mensagens, saídas NDI, Bíblia, culto, vídeo, áudio, cronômetro, contagem e logo). No fim de cada menu, \"Mais\" traz o menu geral de antes.",
+        "Na tela ao vivo: editar o que está no ar e trocar o tema direto pelo clique direito.",
+        "Rótulos: mostrar por 5, 10, 20 ou 30 segundos, editar, duplicar e apagar pelo clique direito.",
+        "OBS: clique direito numa cena ou posição da câmera para usá-la automaticamente com músicas, Bíblia, vídeos etc."
+      ]
+    },
+    {
+      "version": "2.1.3",
+      "date": "2026-12-05",
+      "items": [
+        "Integração com o OBS: com o plugin INJ instalado no OBS, o Avivo mostra o estado do OBS e troca cenas, inicia gravação e transmissão pelo painel OBS do Operador.",
+        "Cenas automáticas: o OBS muda de cena sozinho conforme o que vai ao ar (música, Bíblia, vídeo). Configure em Ferramentas → OBS.",
+        "Controle da câmera PTZ pelo painel OBS: segure a seta para mover sem parar e use as posições salvas.",
+        "Parar a transmissão pede confirmação.",
+        "Segurança: depois de 5 PIN errados, o acesso daquele aparelho fica bloqueado por 60 segundos."
+      ]
+    },
+    {
+      "version": "2.1.2",
+      "date": "2026-12-03",
+      "items": [
+        "Busca de músicas em ordem: primeiro o título exato, depois o que começa igual, depois o resto. A música que você procura não fica mais lá embaixo.",
+        "As músicas do culto de hoje e as mais projetadas neste computador sobem na lista.",
+        "Aceita um erro de digitação (\"espirto\" acha \"Espírito\").",
+        "O número de hinário no começo do título (\"344. Fogo Santo\") não atrapalha e também serve para buscar."
+      ]
+    },
+    {
+      "version": "2.1.1",
+      "date": "2026-12-03",
+      "items": [
+        "Som no NDI também com o instalador antigo: o som dos vídeos agora vai pelo próprio servidor do Avivo até a saída NDI, sem depender da versão do app instalado."
+      ]
+    },
+    {
+      "version": "2.1.0",
+      "date": "2026-12-03",
+      "items": [
+        "Som no NDI: se o vídeo falhava ao começar (por exemplo, ao trocar de vídeo), a saída NDI ficava muda para sempre. Agora não fica.",
+        "Na lista de saídas NDI aparece se o som está saindo: verde \"som saindo\", vermelho se der erro."
+      ]
+    },
+    {
+      "version": "2.0.9",
+      "date": "2026-12-03",
+      "items": [
+        "NDI novo: agora você cria cada saída escolhendo o tipo — Rótulo, Letras, Rótulo + letras, Transmissão, Palco ou Projetor. Cada uma tem seu próprio fundo, estilo de letra (ou tema) e a opção de enviar o som dos vídeos.",
+        "As 4 saídas fixas de antes saíram: as que estavam ligadas passam sozinhas para a lista nova, com o mesmo nome. Dois nomes iguais não se chocam mais no OBS: a repetida ganha um número."
+      ]
+    },
+    {
+      "version": "2.0.8",
+      "date": "2026-12-03",
+      "items": [
+        "Links do OBS separados: /rotulo (só o rótulo), /letras (só as letras e a Bíblia), /obs (rótulo e letra juntos) e /livestream (tudo). Na janela de rótulos dá para escolher e copiar cada um.",
+        "No /obs o rótulo fica de um lado e a letra do outro, na mesma faixa de baixo: a letra não sobe mais nem tapa a câmera."
+      ]
+    },
+    {
+      "version": "2.0.7",
+      "date": "2026-12-03",
+      "items": [
+        "Links na rede: o endereço escolhido (IP, nome do computador ou .local) agora fica salvo com o botão Aplicar; antes voltava ao primeiro ao sair da janela.",
+        "Busca automática ligada por padrão: se o roteador trocar o IP do computador, a tela aberta na TV procura o Avivo na rede sozinha e volta a conectar."
+      ]
+    },
+    {
+      "version": "2.0.6",
+      "date": "2026-12-03",
+      "items": [
+        "Menos memória: o Avivo carregava as 14 Bíblias inteiras na memória só para mostrar a lista de versões (uns 90 MB que nunca eram liberados). Agora lê só o nome de cada uma e guarda na memória apenas as 3 últimas usadas."
+      ]
+    },
+    {
+      "version": "2.0.5",
+      "date": "2026-12-03",
+      "items": [
+        "NDI muito mais leve: antes cada saída NDI mandava a imagem inteira 30–60 vezes por segundo mesmo com a tela parada (uma letra), e o processador comprimia tudo de novo a cada vez. Agora só manda quando algo muda (com vídeo, manda todos os quadros como antes). Num teste, uma saída NDI 1080p parada caiu de 14,5% para 1,9% do processador, e o OBS também trabalha menos. Vale para as saídas fixas e as que você monta."
+      ]
+    },
+    {
+      "version": "2.0.4",
+      "date": "2026-12-03",
+      "items": [
+        "Vídeo nos links (TV ou celular pela rede) não fica mais travando: antes, se o vídeo atrasava um pouco, ele pulava para alcançar e cada pulo fazia carregar de novo. Agora corrige acelerando ou freando um pouquinho (não se nota) e só pula se estiver mais de 2 segundos fora."
+      ]
+    },
+    {
+      "version": "2.0.3",
+      "date": "2026-12-03",
+      "items": [
+        "Saídas NDI próprias (as que você monta em Janelas → Saídas NDI, ex. \"TELÃO NDI\") agora mandam também o som dos vídeos. Antes chegavam mudas no OBS. No OBS, para ouvir na hora, ative o monitoramento de áudio da fonte NDI."
+      ]
+    },
+    {
+      "version": "2.0.2",
+      "date": "2026-12-03",
+      "items": [
+        "Controlar pela própria projeção (para quem tem um monitor só): clique na tela da projeção e use o teclado. → / Espaço / Enter / PageDown = próximo; ← / PageUp = anterior; Esc = terminar a projeção (Shift+Esc também o vídeo de base); B = tela preta, L = limpar, G = logo. O clique só dá o foco, não passa slide."
+      ]
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-03",
+      "items": [
+        "Janelas do palco, OBS e projetor abertas \"em janela\" voltam a aparecer na barra de tarefas: se você clicar em outro programa, dá para voltar a elas (barra de tarefas ou Alt+Tab). Em tela própria (tela cheia em outro monitor) continuam fora da barra e agora ficam sempre por cima, também o palco."
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-03",
+      "items": [
+        "Escalar: a contagem regressiva do roteiro agora faz o que foi escolhido no Escalar ao chegar a zero: nada (fica em 00:00), logo, próximo item da lista, uma mídia da biblioteca (entra logo depois da contagem; loop continua em loop) ou outra contagem. Sem escolha, continua mostrando o logo como antes."
+      ]
+    },
+    {
+      "version": "1.9.9",
+      "date": "2026-12-03",
+      "items": [
+        "Ctrl+Shift+R com a contagem no ar agora abre a janela da contagem para editar por cima, sem cortar. \"Atualizar no ar\" muda o texto, o design e o que acontece no zero sem parar o relógio; \"Reiniciar com…\" começa de novo com o tempo escolhido."
+      ]
+    },
+    {
+      "version": "1.9.8",
+      "date": "2026-12-03",
+      "items": [
+        "Aviso ao palco com mais impacto: agora ocupa a parte de baixo da tela do palco em amarelo forte, com a etiqueta AVISO e letras bem grandes. Ao chegar, pisca três vezes para os músicos notarem. O botão na barra de cima ficou amarelo para achar rápido."
+      ]
+    },
+    {
+      "version": "1.9.7",
+      "date": "2026-12-03",
+      "items": [
+        "O botão \"Aviso ao palco\" fica numa linha só na barra de cima (antes quebrava em três linhas em telas menores)."
+      ]
+    },
+    {
+      "version": "1.9.6",
+      "date": "2026-12-03",
+      "items": [
+        "Aviso ao palco: botão na barra de cima, sempre visível (também na Bíblia). Escreva e aperte Enter: aparece uma faixa amarela grande só na tela do palco; o telão não vê. Tem atalhos rápidos (Repete o refrão, Mais uma vez, Encerrar, Faltam 5 min). Com o aviso no ar o botão fica amarelo; o ✕ tira."
+      ]
+    },
+    {
+      "version": "1.9.5",
+      "date": "2026-12-03",
+      "items": [
+        "Escalar: com o vínculo feito, o Avivo envia ao Escalar a lista da sua biblioteca de mídias (só nome, tipo e duração; os arquivos não saem do computador). No roteiro do Escalar, \"+ Mídia\" escolhe o loop, a foto ou o vídeo dessa lista e, ao trazer o culto, o Avivo já coloca o arquivo certo na lista. Mídia nova aparece no Escalar em até 1 minuto."
+      ]
+    },
+    {
+      "version": "1.9.4",
+      "date": "2026-12-03",
+      "items": [
+        "Janelinha da contagem regressiva: agora dá para arrastar pela barra de cima para qualquer lugar da tela (duplo clique volta ao canto) e minimizar com o botão –. Minimizada mostra só o tempo e o botão ■ para parar; ▢ abre de novo. O Avivo lembra onde você deixou."
+      ]
+    },
+    {
+      "version": "1.9.3",
+      "date": "2026-12-03",
+      "items": [
+        "Escalar dentro do Avivo (Ferramentas → Escalar): vincule com o código de 6 dígitos que o Escalar mostra em Estrutura → Avivo, veja os próximos cultos e clique em «Trazer para a lista». O culto vira a lista do Avivo: títulos de seção, músicas (as que faltam são criadas com a letra do Escalar), contagem regressiva, leituras da Bíblia, mídias e textos. Música livre fica marcada como «a definir».",
+        "O tom escolhido no Escalar aparece na lista do culto (ao lado de quem toca e dos minutos) e no Palco, junto ao título da música.",
+        "Se o culto mudar no Escalar, o Avivo avisa na lista («O culto mudou no Escalar — Atualizar») e troca pela versão nova; se você tinha editado a lista à mão, pergunta antes. A conferência é a cada 30 segundos e, sem internet, não incomoda.",
+        "Funciona no computador, no navegador e na versão web. O vínculo fica guardado só neste aparelho e dá para desfazer em Desvincular."
+      ]
+    },
+    {
+      "version": "1.9.2",
+      "date": "2026-12-02",
+      "items": [
+        "Janela de rótulos reorganizada para caber tudo sem rolar: abas Estilos, Texto, Aparência e Logos; os ajustes ficam em grade compacta (nome e valor em cima, barra embaixo) e as cores em quadradinhos com o nome. Duplo clique numa barra volta ao valor do estilo.",
+        "Letras no OBS no mesmo formato: a prévia fica ao lado dos ajustes, com abas Texto e Aparência."
+      ]
+    },
+    {
+      "version": "1.9.1",
+      "date": "2026-12-02",
+      "items": [
+        "Estilo dos rótulos editável por completo (Rótulos → seção Estilo): cores de destaque, fundo, caixa e de cada linha do texto; opacidade do fundo; cantos arredondados; inclinação do INJ; tamanho do rótulo; espaço entre as letras do nome; sombra do texto e da caixa; linhas de destaque; animação de entrada (aparecer, deslizar, subir, zoom ou sem) e velocidade.",
+        "Letras no OBS com mais ajustes (seção Aparência): itálico, espaço entre letras, sombra, contorno com cor, largura e altura da área, cantos, margem interna, bordas suaves ou retas na faixa, borda na caixa e cores do acento do estilo INJ.",
+        "Meus estilos: salve o estilo que você montou com um nome e aplique em qualquer rótulo com um clique. Também vale para as letras no OBS.",
+        "Correção: o texto que às vezes saía minúsculo em algumas larguras de tela agora se ajusta direito."
+      ]
+    },
+    {
+      "version": "1.9.0",
+      "date": "2026-12-02",
+      "items": [
+        "As saídas NDI não mostram mais o rótulo nem a faixa das letras do OBS: o NDI Texto volta a usar só os próprios ajustes (Janelas → Saídas NDI). O rótulo continua saindo no OBS (/obs), no link do rótulo e em /livestream."
+      ]
+    },
+    {
+      "version": "1.8.9",
+      "date": "2026-12-02",
+      "items": [
+        "Tela principal reorganizada: os monitores (prévia, telão e transmissão) ficam em grade e maiores, sem tarjas pretas. Os botões (anterior/próximo, Preto, Limpar, Logo, Tirar e o cronômetro) ficam numa barra só. O player de áudio fica numa linha fina quando não há áudio, ou ocupa a casa livre da grade.",
+        "Temas agora é uma aba ao lado do Culto (coluna da direita), em grade. Quem preferir a coluna separada pode ligá-la de novo em Janelas.",
+        "Rótulos com texto editável: fonte (qualquer uma do PC), tamanho do nome e da linha de cima, negrito, itálico, maiúsculas, espaço entre linhas, alinhamento (esquerda, centro, direita) e posição (setas ou arrastando na prévia). As duas linhas do rótulo INJ ficaram juntas e centralizadas.",
+        "14 estilos de rótulo: os de antes mais Duas cores, Jornal, Neon, Tarja lateral, Gradiente, Cartão, Centro e Barra fina. Mudar texto ou estilo de um rótulo no ar atualiza na hora.",
+        "Nova aba Letras OBS: as letras no OBS e no NDI Texto com estilo próprio (Faixa, Caixa, INJ ou Só texto), fonte, tamanho, espaço entre linhas, alinhamento, posição, cores e cita da Bíblia. Dá para desligar e deixar só os rótulos. Com um rótulo no ar, a letra sobe sozinha para não tapá-lo.",
+        "Histórico da Bíblia corrigido: agora guarda tudo o que vai ao ar (cita digitada, duplo clique, Enter, setas, voz, culto e celular). Leitura seguida (16, 17, 18) fica como uma entrada só.",
+        "Bíblia mais estável: se a fonte do tema não estiver instalada no PC, usa Montserrat; as linhas dos versículos ficam equilibradas (sem uma palavra sozinha na última linha).",
+        "O Histórico da música não abre mais sozinho por cima dos slides."
+      ]
+    },
+    {
+      "version": "1.8.8",
+      "date": "2026-12-02",
+      "items": [
+        "Busca automática (Janelas → Links na rede): para TVs que não abrem o endereço avivo.local. Use o link com número (IP) e ative a opção: se o roteador trocar o IP, a tela (palco, links, projetor pela rede) procura o Avivo na rede sozinha e volta a conectar em segundos. Não usa internet.",
+        "Enquanto procura, aparece um aviso pequeno no canto da tela."
+      ]
+    },
+    {
+      "version": "1.8.7",
+      "date": "2026-12-02",
+      "items": [
+        "Endereço fixo na rede: os links agora usam http://avivo.local:3000 (rótulo do OBS, palco, links de projeção). Continuam funcionando mesmo se o roteador trocar o IP do computador, e não precisam de internet — só o mesmo Wi-Fi ou cabo.",
+        "Em Janelas → Links na rede aparece qual endereço é fixo e qual pode mudar (o número/IP). Se houver dois computadores com Avivo na mesma rede, dá para trocar o nome (ex.: avivo-palco.local).",
+        "Saídas NDI: se o IP mudar, elas se anunciam de novo sozinhas (o OBS volta a vê-las sem reiniciar o Avivo).",
+        "Para trocar: no OBS e no palco, troque o número (ex.: 192.168.0.15) por avivo.local uma vez. No mesmo computador do Avivo, use localhost."
+      ]
+    },
+    {
+      "version": "1.8.6",
+      "date": "2026-12-02",
+      "items": [
+        "Mais leve no computador: as miniaturas dos temas e dos fundos agora são uma foto parada (não ficam animando) e saem na hora ao reabrir as listas.",
+        "Miniaturas de vídeo (temas, prévias pequenas, barra de apresentação) mostram uma imagem em vez de tocar o vídeo.",
+        "O painel do ao vivo não se redesenha mais 4 vezes por segundo por causa do cronômetro, e as prévias animam a 24 quadros (10 no modo leve).",
+        "Modo leve automático: se o Avivo perceber que o computador está travando, passa sozinho para o modo leve (Ferramentas → Desempenho mostra quando isso aconteceu). No modo leve, o vídeo de fundo da prévia fica parado.",
+        "Saídas NDI: o fundo animado desenha só os quadros que vão para o NDI, e cada quadro é convertido só na hora de enviar."
+      ]
+    },
+    {
+      "version": "1.8.5",
+      "date": "2026-12-01",
+      "items": [
+        "Tema próprio da contagem regressiva: na janela da contagem escolha o \"Tema da contagem\" (como os temas da Bíblia e das letras). Com tema, a contagem tem seu próprio fundo e não pega o fundo nem o vídeo que você colocar. Dá para trocar o tema também na janelinha enquanto conta.",
+        "Rótulos à mão (em cima do culto): escolha o estilo ali mesmo com miniaturas — se houver um rótulo no ar, ele muda na hora. ✎ edita (nome, linha de cima, local e estilo) e 🗑 apaga, sem abrir outra janela. Duplo clique também edita."
+      ]
+    },
+    {
+      "version": "1.8.4",
+      "date": "2026-12-01",
+      "items": [
+        "Rótulos à mão: a coluna do culto agora tem os rótulos em cima e o culto embaixo (meio a meio). Um clique mostra o rótulo na transmissão; clique de novo no que está no ar para tirar. Sem entrar em Ferramentas.",
+        "Rótulo rápido: escreva o nome (e a linha de cima, se quiser) e Enter — salva e já mostra, com o estilo do último rótulo. Escolha ali mesmo quanto tempo fica (⏱).",
+        "A divisória entre rótulos e culto se arrasta (duplo clique volta à metade) e o título Rótulos recolhe o painel. ✎ abre o editor completo em janela solta."
+      ]
+    },
+    {
+      "version": "1.8.3",
+      "date": "2026-12-01",
+      "items": [
+        "Contagem regressiva independente: enquanto conta, você pode projetar fundos, vídeos, loops ou letras. Sem letra no ar ela fica grande sobre o fundo; com letra, Bíblia ou logo ela vai para um canto, pequena. Esc não tira mais: só o botão Parar da janelinha da contagem.",
+        "Ao chegar a zero, se você tinha colocado uma letra, a Bíblia ou um texto, a contagem só sai (não troca o que está no ar).",
+        "Esc 5 vezes seguidas limpa toda a projeção: letra, vídeo (também o loop de base), contagem, avisos, mensagem, rótulo, apresentação automática e logo/preto.",
+        "Rótulos em janela solta: no título da janela de Rótulos, ⧉ Janela solta. Ela fica por cima, você arrasta para onde quiser, muda o tamanho pela ponta e continua trabalhando com ela aberta.",
+        "Logo branco no canto da transmissão: quando o rótulo sai, aparece suave o logo branco da igreja (em cima à direita, à esquerda ou embaixo; pequeno, médio ou grande). Ative em Rótulos."
+      ]
+    },
+    {
+      "version": "1.8.2",
+      "date": "2026-12-01",
+      "items": [
+        "Rótulo com link próprio para o OBS: em Rótulos aparece o link (http://localhost:PORTA/rotulo) com Copiar e Abrir. No OBS, adicione uma Fonte de navegador 1920×1080 com esse link: sai só o rótulo, com fundo transparente.",
+        "Rótulo INJ redesenhado: nítido em qualquer tamanho (sem imagem pixelada), fonte Montserrat, logo maior, franja que se ajusta ao tamanho do nome e animação de entrada por partes; ao tirar, sai suave.",
+        "Rótulos mais fáceis: ▶ em cada rótulo da lista para mostrar na hora, o que está no ar fica marcado em vermelho e o botão ↻ Animação mostra como entra.",
+        "Saídas transparentes (OBS, rótulo e NDI com fundo transparente) agora ficam transparentes de verdade, sem um fundo escuro por trás."
+      ]
+    },
+    {
+      "version": "1.8.1",
+      "date": "2026-12-01",
+      "items": [
+        "Saídas NDI do seu jeito: em Janelas → Saídas NDI → + Criar saída NDI, monte cada saída como quiser — conteúdo (projeção, só texto, palco, só vídeos/imagens, transmissão), fundo (igual à projeção, transparente, uma cor ou o do tema), tema do texto, o que mostra, área (tela inteira, terço inferior, metade de baixo ou personalizada em %) e tamanho em pixels e FPS. Com prévia ao vivo. Mudar tema, fundo ou área não corta o sinal no OBS."
+      ]
+    },
+    {
+      "version": "1.8.0",
+      "date": "2026-12-01",
+      "items": [
+        "Letras: é só começar a digitar que já busca a música (não precisa clicar no buscador). Projetando, as teclas de atalho continuam (C coro, B preto, L limpar, G logo, M mensagem, T cronômetro e os números); qualquer outra letra busca."
+      ]
+    },
+    {
+      "version": "1.7.9",
+      "date": "2026-12-01",
+      "items": [
+        "Saídas NDI com aparência própria: em Janelas → Saídas NDI, cada saída tem Tema nesta saída (ou igual ao telão) e Sem fundo. No Texto (alfa) dá para tirar a faixa escura atrás do texto e escolher Embaixo ou Centro. O telão não muda.",
+        "Corrigido: a Leitura por voz às vezes não iniciava (\"createMediaStreamSource… MediaStream\"). E se o microfone escolhido sumir, usa o que houver.",
+        "Projetor e Palco não aparecem mais na barra de tarefas (só o Operador), também nas instalações antigas."
+      ]
+    },
+    {
+      "version": "1.7.8",
+      "date": "2026-12-01",
+      "items": [
+        "Temas das letras e da Bíblia independentes: escolher um tema na aba Letras muda só o das letras; na aba Bíblia, só o da Bíblia (mesmo se a outra coisa estiver no ar).",
+        "Coluna de temas por aba: clique direito num tema → Mostrar na coluna de temas → Só nas letras / Só na Bíblia / Letras e Bíblia. Na aba Bíblia aparecem só os da Bíblia.",
+        "Citação da Bíblia (João 3:16 · versão) maior no telão."
+      ]
+    },
+    {
+      "version": "1.7.7",
+      "date": "2026-12-01",
+      "items": [
+        "Leitura por voz muito mais precisa: com internet, cada frase vai para o Whisper (na nuvem do Avivo) e as citas (\"João capítulo três versículo dezesseis\", \"1 Coríntios 13\") são entendidas bem até em computador fraco. Sem internet, continua o reconhecimento local de antes."
+      ]
+    },
+    {
+      "version": "1.7.6",
+      "date": "2026-12-01",
+      "items": [
+        "Todas as letras com o mesmo formato: nenhuma linha toda em MAIÚSCULAS e cada linha começa com maiúscula (Deus, Jesus, Senhor… continuam com maiúscula). Vale para o banco e para o que for importado. Para ver tudo em maiúsculas no telão, use a opção Maiúsculas do tema.",
+        "Banco de letras com 1030 músicas (635 novas)."
+      ]
+    },
+    {
+      "version": "1.7.5",
+      "date": "2026-12-01",
+      "items": [
+        "Links na rede personalizáveis: em cada link, Personalizar → o que mostra (letras, Bíblia, textos, imagens, vídeos, avisos, alertas) e um tema próprio (ex.: só o texto, sem fundo).",
+        "Saídas NDI próprias: Janelas → Saídas NDI → + Adicionar saída NDI. Cada uma manda um link pelo NDI, com o tema e os filtros dele, na resolução e FPS escolhidos, com alfa opcional.",
+        "Multiview: Janelas → Multiview. Várias saídas numa tela só (2×2, 1 grande + 2, 1 grande + 3, lado a lado, 3×3), escolhendo o link de cada quadro. Abre como janela do Avivo ou em /multiview."
+      ]
+    },
+    {
+      "version": "1.7.4",
+      "date": "2026-12-01",
+      "items": [
+        "O Avivo abre sempre maximizado (chega com esta atualização, sem instalar de novo)."
+      ]
+    },
+    {
+      "version": "1.7.3",
+      "date": "2026-12-01",
+      "items": [
+        "Vídeos em dois grupos na aba Vídeo: ▶ Para apresentar (tocam uma vez e terminam) e ⟲ Loop / fundo (repetem atrás das letras). Arraste um vídeo de um grupo para o outro, ou clique direito → Mover para…",
+        "Palco: os vídeos para apresentar aparecem em tela cheia, com o relógio e o tempo que falta por cima. Os de loop não tapam o palco."
+      ]
+    },
+    {
+      "version": "1.7.2",
+      "date": "2026-12-01",
+      "items": [
+        "Palco: letra do slide atual menor e o próximo maior (dá para ler de longe as duas partes).",
+        "Palco: vídeos e imagens aparecem no palco (sem som), com o tempo que falta do vídeo.",
+        "Relógio do palco: 24 h (padrão), 12 h com AM/PM ou sem relógio. Janelas → Links na rede, no link do Palco."
+      ]
+    },
+    {
+      "version": "1.7.1",
+      "date": "2026-12-01",
+      "items": [
+        "Tema geral: clique direito num tema → ★ Usar para tudo (tema geral). Vale para tudo o que for projetado (músicas, Bíblia e textos), inclusive as músicas que têm tema próprio. Aparece ★ Geral em cima da coluna de Temas; × desliga.",
+        "Palco redesenhado: preto com cores por seção (Estrofa azul, Pré-coro roxo, Coro dourado, Ponte verde, Final vermelho), mapa da música com onde você está, o próximo na cor da sua seção, aviso grande de TELA PRETA / SEM LETRA / LOGO e o tempo que falta do vídeo."
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-01",
+      "items": [
+        "Links na rede como as saídas NDI: Projeção (letras, imagens, vídeos com som), Palco (atual, próximo, relógio e notas), Só texto, Só imagens, Só vídeos com som e Live stream. O link do Palco (/l/palco) aparece sozinho para quem já tinha links salvos.",
+        "Palco: versículos e textos longos agora quebram em várias linhas com letra grande (antes ficavam cortados numa linha só)."
+      ]
+    },
+    {
+      "version": "1.6.9",
+      "date": "2026-12-01",
+      "items": [
+        "Interface adaptativa: em notebooks fica menor (tudo cabe na tela) e em monitores 2K/4K fica maior. Ferramentas → Tamanho da interface (70% a 130% ou Automático) e Ctrl + / Ctrl − / Ctrl 0.",
+        "Mais leve: o projetor, as saídas NDI e o celular carregam só o que precisam (metade do código); os fundos animados têm limite de quadros (as prévias do operador a 30, o projetor a 60).",
+        "Modo leve para computador fraco (automático quando o computador tem poucos núcleos ou pouca memória): fundos a 30 quadros, miniaturas paradas e fundo do projetor em resolução menor. Ferramentas → Desempenho."
+      ]
+    },
+    {
+      "version": "1.6.8",
+      "date": "2026-12-01",
+      "items": [
+        "Corrigido: vídeo em loop (vídeo base) piscava no telão a cada segundo, voltando ao início com preto. O Avivo não sabia a duração do vídeo ao voltar para a base; agora sabe, e mesmo sem saber o vídeo dá a volta sem piscar.",
+        "Bíblia maior no telão: o tamanho igual entre versículos agora usa bem mais a largura da tela (os versículos longos continuam diminuindo para caber).",
+        "Configuração inicial cabe em telas de notebook (os botões não somem) e a lista de Bíblias pode ser clicada: clique = principal, botão 2 = segunda versão.",
+        "Corrigido: a janela de Novidades voltava a aparecer depois de \"Entendi\" ao reiniciar para atualizar.",
+        "Transmissão separada (sync desligado): o vídeo dela também termina ou repete no fim."
+      ]
+    },
+    {
+      "version": "1.6.7",
+      "date": "2026-12-01",
+      "items": [
+        "Temas → Fundo do tema → ✨ Gerar de imagem/vídeo: escolha uma arte ou um vídeo e o Avivo entende as cores, a luz, a composição e o movimento, e monta um fundo animado parecido (com 3 alternativas). A imagem não é usada no fundo nem enviada para a internet."
+      ]
+    },
+    {
+      "version": "1.6.6",
+      "date": "2026-12-01",
+      "items": [
+        "Montar o culto pelo celular: no controle remoto, o botão ＋ ao lado de cada música, foto ou vídeo e \"＋ Culto\" na Bíblia adicionam ao culto de hoje sem projetar. Em \"Culto de hoje\" → Editar: subir, descer e tirar. Aparece na hora no Avivo do computador."
+      ]
+    },
+    {
+      "version": "1.6.5",
+      "date": "2026-12-01",
+      "items": [
+        "Stream Deck / Companion: cada botão chama uma URL do Avivo (próximo, anterior, preto, logo, item N do culto, versículo, canção, mensagem, contagem, rótulo, avisos, vídeo). Ferramentas → Stream Deck / Companion mostra todas, com Copiar e Testar.",
+        "/api/v1/state devolve o que está no ar, para o feedback dos botões."
+      ]
+    },
+    {
+      "version": "1.6.4",
+      "date": "2026-12-01",
+      "items": [
+        "Contagem regressiva com design: estilos Grande, Círculo, Dígitos, Barra e Mínimo, com cor dos números e de destaque, e prévia ao vivo.",
+        "Contagem \"Até a hora\": escreva 19:30 e o Avivo calcula quanto falta.",
+        "Automático antes do culto: nos dias e na hora do culto, os avisos começam sozinhos em loop e, nos últimos minutos, entra a contagem até a hora; ao chegar a zero mostra o logo ou o item escolhido. Não interrompe se já houver algo no ar."
+      ]
+    },
+    {
+      "version": "1.6.3",
+      "date": "2026-12-01",
+      "items": [
+        "Rótulos para a transmissão (lower thirds): Ferramentas → Rótulos. Estilo INJ (faixa laranja→azul com os logos) e variantes: INJ azul, Faixa, Vidro, Mínimo, Pílula. Saem só no OBS, NDI e /livestream; podem sumir sozinhos depois de alguns segundos."
+      ]
+    },
+    {
+      "version": "1.6.2",
+      "date": "2026-12-01",
+      "items": [
+        "Recuperação: se o Avivo fechar ou reiniciar no meio do culto (queda de luz, travamento, atualização), ao abrir de novo volta exatamente onde estava (música, slide, fundo, avisos) e avisa na tela."
+      ]
+    },
+    {
+      "version": "1.6.1",
+      "date": "2026-12-01",
+      "items": [
+        "Todos os geradores de fundo mostram a cor do Fundo (em dourado, primeiro) e as Cores 1, 2… com nome, para trocar o fundo facilmente."
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-01",
+      "items": [
+        "Geradores de fundo com 🎲 Aleatório: movimento (velocidade, escala, intensidade, faixas, amplitude…) e cores que combinam, de uma vez ou separado. Em Fundos… e no editor de temas."
+      ]
+    },
+    {
+      "version": "1.5.9",
+      "date": "2026-12-01",
+      "items": [
+        "Janelas de confirmar e de escrever com o visual do Avivo (antes eram as do Windows).",
+        "Renomear tema e os outros pedidos de nome agora funcionam no app de computador.",
+        "Ferramentas → Cor da interface abre a lista de cores; os submenus do clique direito abrem para o lado que tem espaço."
+      ]
+    },
+    {
+      "version": "1.5.8",
+      "date": "2026-12-01",
+      "items": [
+        "Novidades: ao abrir o Avivo depois de uma atualização aparece esta janela com tudo o que mudou (se pulou várias versões, mostra todas).",
+        "Aviso na tela quando há uma atualização pronta, com o botão Atualizar agora.",
+        "Atualiza sempre para a última versão: antes de reiniciar procura de novo, e procura a cada 30 minutos."
+      ]
+    },
+    {
+      "version": "1.5.7",
+      "date": "2026-12-01",
+      "items": [
+        "Temas: arraste para reordenar; clique direito com Editar este tema, Duplicar, Renomear, Subir/Descer, Usar como padrão e Apagar.",
+        "Barra dos slides reorganizada em grupos (projetar · música · vista), com ícones do mesmo estilo."
+      ]
+    },
+    {
+      "version": "1.5.6",
+      "date": "2026-12-01",
+      "items": [
+        "Cores da interface: Azul (padrão), Branco, Cinza, Verde, Vermelho, Roxo e Dourado. Ferramentas → Cor da interface (ou na configuração inicial)."
+      ]
+    },
+    {
+      "version": "1.5.5",
+      "date": "2026-12-01",
+      "items": [
+        "Configuração inicial nova: quebra de linha automática, letra em maiúsculas e cor da interface, escolhendo com exemplos grandes.",
+        "Todos os temas iniciais ficam na lista (vários para escolher); o escolhido fica como padrão.",
+        "Cor da interface (Azul noite, Grafite, Roxo, Verde): Ferramentas → Cor da interface."
+      ]
+    },
+    {
+      "version": "1.5.4",
+      "date": "2026-12-01",
+      "items": [
+        "Lista de músicas: títulos longos terminam com \"…\" e a etiqueta B fica alinhada à direita, sem tapar o nome."
+      ]
+    },
+    {
+      "version": "1.5.3",
+      "date": "2026-12-01",
+      "items": [
+        "Bíblia com letra do mesmo tamanho em todos os versículos (como o Holyrics): os curtos não ficam enormes; só o versículo que não cabe fica menor."
+      ]
+    },
+    {
+      "version": "1.5.2",
+      "date": "2026-12-01",
+      "items": [
+        "Prévia: ao selecionar um slide ou versículo (azul), aparece como ele vai sair (tema e fundo) acima do Ao vivo — e na Bíblia, embaixo dos versículos. Duplo clique ou Enter projeta."
+      ]
+    },
+    {
+      "version": "1.5.1",
+      "date": "2026-12-01",
+      "items": [
+        "Passar de slide (próximo, anterior ou clicar em outro) tira sozinho o \"sem letra\", o logo e a tela preta — no computador, no teclado e no celular."
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-01",
+      "items": [
+        "Editor de músicas: selecione um trecho da letra e clique Estrofe, Pré-coro, Coro, Ponte ou Final — o trecho vira essa parte (separado do resto). Vários parágrafos selecionados viram uma parte só.",
+        "As estrofes se renumeram sozinhas na ordem (Estrofe 1, 2, 3…)."
+      ]
+    },
+    {
+      "version": "1.4.9",
+      "date": "2026-12-01",
+      "items": [
+        "Na barra de tarefas do Windows aparece só o Avivo (o operador): projetor e palco não aparecem mais como janelas separadas."
+      ]
+    },
+    {
+      "version": "1.4.8",
+      "date": "2026-12-01",
+      "items": [
+        "Projetor como o Holyrics: ao apresentar aparece por cima da tela do computador (de transparente) e ao encerrar some para a tela do computador, sem passar pelo preto."
+      ]
+    },
+    {
+      "version": "1.4.7",
+      "date": "2026-12-01",
+      "items": [
+        "O instalador já traz o banco de letras da igreja (395 músicas organizadas): uma instalação nova tem todas as músicas desde o início, mesmo sem internet."
+      ]
+    },
+    {
+      "version": "1.4.6",
+      "date": "2026-12-01",
+      "items": [
+        "NDI com som: o áudio dos vídeos sai pelo NDI (Projetor e Transmissão completa). Precisa do instalador novo.",
+        "NDI \"Texto (alfa)\" e /obs: só o texto, sem fotos nem vídeos.",
+        "Ao encerrar (Esc), o projetor volta a mostrar a tela do computador, com fundido (como o Holyrics). Precisa do instalador novo."
+      ]
+    },
+    {
+      "version": "1.4.5",
+      "date": "2026-12-01",
+      "items": [
+        "Versículos muito longos (sobretudo no telão vertical) não ficam mais cortados: a letra diminui o quanto for preciso para caber inteira, mesmo abaixo do tamanho mínimo do tema."
+      ]
+    },
+    {
+      "version": "1.4.4",
+      "date": "2026-12-01",
+      "items": [
+        "A prévia ao vivo cabe sempre no seu espaço (telão vertical ou horizontal): não tapa mais os botões nem o reprodutor de vídeo."
+      ]
+    },
+    {
+      "version": "1.4.3",
+      "date": "2026-12-01",
+      "items": [
+        "Projetor: o fundo não pisca mais para preto depois de cada troca (versículo, música, foto ou vídeo). O fundo só faz o cruzamento, sem reiniciar do preto."
+      ]
+    },
+    {
+      "version": "1.4.2",
+      "date": "2026-12-01",
+      "items": [
+        "Projeção sem piscar: ao trocar de foto, vídeo, página de apresentação ou fundo, o anterior fica inteiro até o novo carregar e só então se cruzam (sem preto no meio).",
+        "No instalador novo: o projetor na sua própria tela não se esconde mais ao encerrar (fica preto), assim não pisca branco/preto ao voltar."
+      ]
+    },
+    {
+      "version": "1.4.1",
+      "date": "2026-12-01",
+      "items": [
+        "Busca rápida da Bíblia: Enter confirma o capítulo (ex.: Salmos 14) e pede o versículo; Enter no versículo só seleciona (azul) e outro Enter projeta.",
+        "Versículos: um clique seleciona (azul), duplo clique projeta (verde).",
+        "Livros com muitos capítulos (ou versículos) em páginas de 50: 1–50, 51–100, 101–150."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-01",
+      "items": [
+        "Bíblia: livros, capítulos e versículos separados, cada parte com seu título (o capítulo e o versículo mostram o livro escolhido)."
+      ]
+    },
+    {
+      "version": "1.3.9",
+      "date": "2026-12-01",
+      "items": [
+        "Arquivo → Importar perfil aceita o arquivo .avivo (antes só deixava escolher .zip). No Mac o seletor mostra todos os arquivos."
+      ]
+    },
+    {
+      "version": "1.3.8",
+      "date": "2026-12-01",
+      "items": [
+        "Bíblias NAA, ARA, ARC, NVT e NVI para todos (Windows e Mac), sem precisar de chave: chegam pelo servidor do Avivo."
+      ]
+    },
+    {
+      "version": "1.3.7",
+      "date": "2026-12-01",
+      "items": [
+        "As músicas duplicadas (cópias vazias do banco, de quando o arquivo do banco foi importado como músicas) são removidas sozinhas ao abrir o Avivo."
+      ]
+    },
+    {
+      "version": "1.3.6",
+      "date": "2026-12-01",
+      "items": [
+        "Banco de letras novo da igreja (v2, 395 músicas com Coro, Pré-coro e Estrofes organizados)."
+      ]
+    },
+    {
+      "version": "1.3.5",
+      "date": "2026-12-01",
+      "items": [
+        "Importar o arquivo do banco de letras agora instala o banco (não duplica as músicas) e remove as cópias repetidas.",
+        "Ferramentas → Banco: botão Remover duplicadas. A sincronização só troca o banco por um mais novo.",
+        "Buscar letra na internet funciona também no app de computador (Windows e Mac).",
+        "A transmissão completa fica em /livestream."
+      ]
+    },
+    {
+      "version": "1.3.4",
+      "date": "2026-12-01",
+      "items": [
+        "Telão e transmissão separados: botão Sync. Desligado, aparecem as duas prévias e você escolhe onde vão os comandos (Telão, As duas ou Transmissão).",
+        "A transmissão sai no OBS (/obs só texto, /livestream completa), nos links marcados como transmissão e no NDI \"Texto para transmissão\".",
+        "Editor de músicas: marcas automáticas. Clique direito num slide → trocar o fundo a partir daqui ou entrar outra música aqui (também no fim)."
+      ]
+    },
+    {
+      "version": "1.3.3",
+      "date": "2026-12-01",
+      "items": [
+        "Clique direito em tudo: músicas, textos, culto, slides, versículos, temas e fundos, cada um com suas opções.",
+        "Fora disso, o clique direito traz o menu geral: preto, limpar, logo, encerrar, projetor, fundos, colunas e mais.",
+        "Nos campos de texto: recortar, copiar, colar e selecionar tudo.",
+        "Música: organizar seções (Coro, Estrofes), duplicar e copiar a letra pelo clique direito."
+      ]
+    },
+    {
+      "version": "1.3.2",
+      "date": "2026-12-01",
+      "items": [
+        "Letras: botão Internet para buscar a letra em letras.mus.br, ver e importar (o coro já vem marcado).",
+        "Ao importar músicas sem rótulos, o Avivo organiza sozinho: Coro, Pré-coro, Coro 2 e Estrofes numeradas."
+      ]
+    },
+    {
+      "version": "1.3.1",
+      "date": "2026-12-01",
+      "items": [
+        "El logo de Avivo en el control remoto y en la pantalla del PIN (ya no el de la iglesia).",
+        "Logo de la pantalla (F8) editable: Herramientas → Logo de la pantalla. Avivo, el de la iglesia o tu propia imagen."
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-01",
+      "items": [
+        "Control remoto del celular nuevo: buscar y proyectar canciones, Biblia, fotos y videos (con miniaturas), fondos, temas, avisos y el culto de hoy.",
+        "El QR ya lleva el PIN: escaneas y entras directo; el celular lo recuerda.",
+        "Desde el celular: Terminar (quitar lo que está al aire) y Reproducir / Pausar / Parar del video."
+      ]
+    },
+    {
+      "version": "1.2.9",
+      "date": "2026-12-01",
+      "items": [
+        "Áudio: borrar o renombrar un audio que está sonando ya no da error EPERM (el reproductor lo suelta antes).",
+        "Si un archivo está en uso, Avivo lo dice claro; los archivos a medio borrar ya no aparecen en la lista."
+      ]
+    },
+    {
+      "version": "1.2.8",
+      "date": "2026-12-01",
+      "items": [
+        "Biblia: cada versículo entero en un solo slide (la letra se achica para que quepa), ya no se parte en dos.",
+        "Proyector: al presentar ya no se pone gris; el fundido va desde negro (instalador nuevo)."
+      ]
+    },
+    {
+      "version": "1.2.7",
+      "date": "2026-12-01",
+      "items": [
+        "Biblia: NAA, ARA, ARC, NVT y NVI por internet (API.Bible, con licencia de la iglesia). Aparecen arriba en la lista de versiones, con su aviso de copyright.",
+        "Si no hay internet, Avivo avisa en vez de quedarse callado; las Biblias libres siguen funcionando sin conexión."
+      ]
+    },
+    {
+      "version": "1.2.6",
+      "date": "2026-12-01",
+      "items": [
+        "Links en la red (Ventanas → Links en la red): una IP, un puerto y varios links — proyección (imagen y sonido), solo texto, solo imágenes y solo videos. Cada uno se edita, se copia o se abre con QR.",
+        "El celular ya entra: la dirección usa la IP de la red de verdad (antes tomaba la de Radmin VPN).",
+        "Biblia: la cita va al final del texto (libro capítulo:versículo y versión).",
+        "Fondo del tema: galería grande solo con los generadores y sus ajustes al lado.",
+        "Sliders planos y discretos en toda la app.",
+        "Sin el menú de Windows arriba (Telas, Edit, View…): queda una sola barra. Llega con el próximo instalador."
+      ]
+    },
+    {
+      "version": "1.2.5",
+      "date": "2026-11-30",
+      "items": [
+        "Biblia: sin la barra de abajo (sobraba) y Favoritos / Histórico en una tira chiquita arriba.",
+        "Barra de presentación como Holyrics: una fila con la letra entera, tamaño − / + y modo texto o imagen.",
+        "Slides después del 9: escribe los dos números seguidos (1 y 2 = slide 12).",
+        "Temas: la columna muestra solo tus temas y + Tema nuevo; los fondos animados se eligen dentro del editor."
+      ]
+    },
+    {
+      "version": "1.2.4",
+      "date": "2026-11-30",
+      "items": [
+        "Las imágenes se proyectan en su propio formato, enteras y sin recortarse, igual que los videos."
+      ]
+    },
+    {
+      "version": "1.2.3",
+      "date": "2026-11-30",
+      "items": [
+        "Al cambiar de canción el fondo sigue corriendo (no vuelve a empezar); solo la letra hace el fundido, sin encimarse.",
+        "Las miniaturas de los videos aparecen también en la app de escritorio (había quedado guardado un error viejo)."
+      ]
+    },
+    {
+      "version": "1.2.2",
+      "date": "2026-11-30",
+      "items": [
+        "Cambio entre canciones y con el video en loop sin parpadeo: lo que sale se desvanece encima de lo nuevo.",
+        "■ (parar) sobre un video lo saca de la proyección de una vez, sin apretar Esc.",
+        "Si desconectas y vuelves a conectar la pantalla del proyector, la proyección vuelve a salir sin cerrar Avivo (instalador nuevo)."
+      ]
+    },
+    {
+      "version": "1.2.1",
+      "date": "2026-11-30",
+      "items": [
+        "Las miniaturas de los videos ya se ven en la pestaña Vídeo y en la lista del culto.",
+        "Los videos van en loop por defecto (clic derecho para quitarlo).",
+        "Fundido cruzado entre el video en loop y la letra o la Biblia; el video aparece suave al cargar.",
+        "Al volver al video en loop (Esc o ▶) arranca otra vez desde el inicio.",
+        "Arriba, en la barra de menús: ▶/⏸ y ■ del video, también desde la Biblia (▶ trae de vuelta el video en loop).",
+        "Arrastra videos e imágenes a la lista del culto (Mídias)."
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-11-30",
+      "items": [
+        "Doble clic en una letra la proyecta. Para armar el culto, arrástrala a la lista de Letras.",
+        "El tema que eliges queda para las siguientes canciones (ya no se cambia al proyectar otra).",
+        "El monitor en vivo toma la forma del proyector también en vertical.",
+        "Importar fondos de Holyrics (.hbac) trae también audios y no duplica lo ya importado."
+      ]
+    },
+    {
+      "version": "1.1.10",
+      "date": "2026-11-30",
+      "items": [
+        "Fundido al proyectar y al quitar la proyección (instalador nuevo para el fundido de la ventana).",
+        "Los fondos animados se adaptan a la forma de la pantalla (vertical, 4:3…) sin estirarse."
+      ]
+    },
+    {
+      "version": "1.1.9",
+      "date": "2026-11-30",
+      "items": [
+        "El proyector sale encima de todo apenas proyectas, aunque tengas otros programas abiertos en esa pantalla (instalador nuevo).",
+        "La proyección se adapta a la forma de la pantalla: 16:9, 4:3, 16:10 o vertical. El monitor en vivo copia esa forma."
+      ]
+    },
+    {
+      "version": "1.1.8",
+      "date": "2026-11-30",
+      "items": [
+        "El proyector aparece aunque lo conectes con Avivo ya abierto (instalador nuevo).",
+        "Abajo del en vivo ya no se amontonan los botones."
+      ]
+    },
+    {
+      "version": "1.1.7",
+      "date": "2026-11-30",
+      "items": [
+        "Biblia: elige el tema de la Biblia ahí mismo, con la miniatura y ▾ (ventana con todos los temas y buscador).",
+        "Abajo del en vivo: cambia el tema de lo que está al aire y guárdalo para la canción.",
+        "Si no hay nada presentado, el proyector queda vacío (sin fondo). Con el instalador nuevo la ventana del proyector aparece al presentar y desaparece al terminar; si se cierra por error, vuelve sola.",
+        "Video en loop como base: proyectas letra o Biblia encima y con Esc vuelve el video. ■ lo detiene."
+      ]
+    },
+    {
+      "version": "1.1.6",
+      "date": "2026-11-30",
+      "items": [
+        "Mídia nueva: listado con miniaturas, duración y tamaño, buscador, clic derecho (al vivo, culto, loop, renombrar, borrar) y teclado (Enter, Supr, F2).",
+        "Acepta todos los formatos de video, audio e imagen; los raros (AVI, WMV, WMA, TIFF, HEIC…) se convierten solos (con instalador nuevo).",
+        "Arrastra archivos al panel para subirlos.",
+        "Lista del culto con miniaturas de videos, imágenes y presentaciones.",
+        "Presentar PowerPoint y PDF dentro de Avivo (pestaña Apres.).",
+        "Modo administrador del banco de letras: publicar canciones a Google Drive desde Avivo."
+      ]
+    },
+    {
+      "version": "1.1.5",
+      "date": "2026-11-30",
+      "items": [
+        "Banco de letras de la INJ incluido: 395 canciones llegan solas al abrir Avivo, sin tocar las letras propias de cada iglesia."
+      ]
+    },
+    {
+      "version": "1.1.4",
+      "date": "2026-11-30",
+      "items": [
+        "Búsqueda de canciones más rápida y precisa (título, letra y número).",
+        "Biblia por teclado como en Holyrics: escribe libro, capítulo y versículo; Enter proyecta.",
+        "Barra de presentación: Ir a, filas 1–4, Ctrl+flechas, editar en vivo y soltar un tema encima.",
+        "Videos: los que se veían negros se convierten solos a un formato compatible (con instalador nuevo).",
+        "Avisos con Todos, cada 7 s, Repetir y Aleatório; mensajes personalizados con variables; alerta que corre en una línea.",
+        "Cuenta regresiva con ventanita flotante: Parar y Próxima apresentação.",
+        "La Biblia tiene su propio fondo, separado del de las canciones, y un tema Bíblia nuevo con el fondo animado Luz serena.",
+        "Editor de temas: usa cualquier fuente instalada en el computador, con búsqueda y vista previa."
+      ]
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-11-30",
+      "items": [
+        "Como en Holyrics: clic selecciona, doble clic proyecta; F5 presenta desde el título.",
+        "Barra de presentación abajo con tiempo, F8/F9/F10/ESC encendidos y tira de slides numerados.",
+        "Cada canción empieza con su título y termina con un slide vacío; al pasar del final termina sola.",
+        "Enter avanza mientras se presenta; Esc cierra ventanas o termina y vuelve a la búsqueda.",
+        "Lista del culto: ▶ Todos y ▶ Selecionadas presentan varias canciones seguidas; artista bajo el título."
+      ]
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-11-30",
+      "items": [
+        "Esc termina la presentación como en Holyrics; F8 logo, F9 sin letra, F10 pantalla negra.",
+        "Botón de loop en cada video (pestaña Vídeo) y botones Loop / Siguiente en el reproductor.",
+        "El Histórico es de la canción y se abre como menú, sin tapar los slides.",
+        "Los videos e imágenes subidos ya no aparecen en la columna de Temas."
+      ]
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-11-30",
+      "items": [
+        "Más generadores de fondo con sus valores de fábrica y 8 presets.",
+        "Fondos que siguen el sonido (áudio-reativo): elige qué se mueve con la música.",
+        "Primera actualización automática de Avivo."
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-30",
+      "items": [
+        "Logo nuevo de Avivo y ícono limpio, sin fondo blanco.",
+        "Reproductor de video en vivo: reproducir, pausar, detener, ±10/±30 s, barra, volumen, silencio, repetir y pasar al siguiente (F3, F4, Ctrl+M).",
+        "Ajustes por video en el culto: inicio, fin, volumen y qué hacer al terminar.",
+        "Generadores de fondo clásicos y 19 generadores nuevos de Avivo, con categorías, 3 colores y presets.",
+        "Banco de letras: las letras llegan solas desde Google Drive y las tuyas quedan aparte.",
+        "Copia de seguridad propia (.avivo) con todo: letras, textos, cultos, imágenes, videos, fondos, logo, temas y ajustes.",
+        "Actualizaciones: Buscar actualizaciones en Herramientas; se descargan solas y se aplican al reiniciar."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-29",
+      "items": [
+        "Nombre nuevo: Avivo.",
+        "Biblia al estilo Holyrics: buscar por referencia o por palabra, dos versiones lado a lado y proyección verso por verso.",
+        "Lectura por voz y Predicación: Avivo escucha al predicador y muestra solo el versículo que cita.",
+        "Versión web dentro del portal: funciona en el navegador y sin internet, con tus datos guardados en este equipo.",
+        "Copia de seguridad: descarga todo (canciones, cultos, fondos y ajustes) en un .zip y restáurala cuando quieras.",
+        "Editor de temas: letra, colores, posición y fondo de cada tema.",
+        "Editor de canciones y de textos con acordes, secciones y vista previa.",
+        "Paneles ajustables: arrastra los bordes para dar a cada columna el tamaño que necesitas.",
+        "Salidas NDI (Proyector, Escenario y Texto con alfa) en la app de escritorio."
+      ]
+    }
+  ]
+}

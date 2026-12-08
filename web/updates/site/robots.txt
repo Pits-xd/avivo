@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /ota/
+Disallow: /bible/
+Disallow: /stt/
+Disallow: /baixar/
+
+Sitemap: https://avivo.igrejadonomedejesus.com/sitemap.xml

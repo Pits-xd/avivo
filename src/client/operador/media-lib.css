@@ -1,0 +1,37 @@
+/* Biblioteca de medios (MediaLibrary.tsx): listado con miniatura o cuadrícula, buscador y menú. */
+.ml { position: relative; display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.ml-bar { display: flex; gap: 4px; padding: 4px 6px; align-items: center; }
+.ml-view { width: 24px; height: 22px; border: 1px solid var(--k-3a3d46, #3a3d46); background: var(--k-22252c, #22252c); color: var(--k-9aa0ac, #9aa0ac); border-radius: 4px; cursor: pointer; font-size: 12px; padding: 0; }
+.ml-view.on { background: #2f7fe0; border-color: #2f7fe0; color: #fff; }
+.ml-list { outline: none; }
+.ml-row { display: flex; gap: 8px; align-items: center; padding: 3px 6px; cursor: pointer; border-bottom: 1px solid var(--k-23262d, #23262d); user-select: none; }
+.ml-row:hover { background: var(--k-23262d, #23262d); }
+.ml-row.sel { background: #24456e; }
+.ml-row.live { box-shadow: inset 3px 0 0 #2fbf5b; }
+.ml-row.live.sel { background: var(--k-1f5b3a, #1f5b3a); }
+.ml-thumb { position: relative; flex: none; width: 72px; aspect-ratio: 16/9; background: var(--k-0b0c0f, #0b0c0f); border-radius: 3px; overflow: hidden; display: grid; place-items: center; }
+.ml-thumb img, .ml-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.ml-note { font-size: 20px; color: #6f9be0; }
+.ml-dur { position: absolute; right: 2px; bottom: 2px; font-style: normal; font-size: 9.5px; font-weight: 700; background: rgba(0,0,0,.75); color: #fff; padding: 0 3px; border-radius: 2px; }
+.ml-loop { position: absolute; left: 2px; top: 2px; font-style: normal; font-size: 10px; background: #2fbf5b; color: #fff; padding: 0 3px; border-radius: 2px; }
+.ml-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; flex: 1; }
+.ml-txt b { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ml-txt span { font-size: 10.5px; color: var(--k-8a909c, #8a909c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ml-txt input { width: 100%; }
+/* Cuadrícula: miniaturas grandes, nombre debajo. */
+.ml-list.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; padding: 6px; align-content: start; }
+.ml-list.grid .ml-row { flex-direction: column; align-items: stretch; gap: 3px; padding: 3px; border: 1px solid transparent; border-radius: 4px; }
+.ml-list.grid .ml-row.sel { border-color: #2f7fe0; }
+.ml-list.grid .ml-thumb { width: 100%; }
+.ml-list.grid .ml-txt span { display: none; }
+.ml-count { margin-left: auto; font-size: 10.5px; color: var(--k-8a909c, #8a909c); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ml-menu { min-width: 200px; }
+.ml-menu div { display: flex; justify-content: space-between; gap: 12px; }
+.ml-menu kbd { font: inherit; font-size: 10.5px; color: var(--k-7c828e, #7c828e); }
+.ml-menu hr { border: 0; border-top: 1px solid var(--k-33363d, #33363d); margin: 3px 0; }
+.ml-menu .danger:hover { background: var(--k-6b2a2a, #6b2a2a); }
+.ml.drag::after { content: ''; position: absolute; inset: 0; border: 2px dashed #2f7fe0; border-radius: 6px; pointer-events: none; }
+.ml-drop { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(20,40,70,.6); color: #fff; font-weight: 700; pointer-events: none; }
+/* Miniatura en la lista del culto (Playlist.tsx). */
+.pl-thumb { flex: none; width: 56px; aspect-ratio: 16/9; background: var(--k-0b0c0f, #0b0c0f); border-radius: 3px; overflow: hidden; margin-right: 6px; }
+.pl-thumb img, .pl-thumb video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }

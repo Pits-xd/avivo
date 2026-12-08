@@ -1,0 +1,19 @@
+/* Paneles movibles / ocultables del operador */
+.ph { position: relative; display: inline-flex; align-items: center; gap: 1px; flex: none; margin-left: auto; }
+.ph-grip, .ph-x { cursor: pointer; color: var(--k-8d93a0, #8d93a0); font-size: 12px; line-height: 1; padding: 3px 4px; border-radius: 3px; user-select: none; }
+.ph-grip { cursor: grab; }
+.ph-grip:hover, .ph-x:hover { color: #fff; background: var(--k-3a3d44, #3a3d44); }
+.ph-menu { position: fixed; z-index: 60; min-width: 170px; background: var(--k-1f2126, #1f2126); border: 1px solid var(--k-3a3d44, #3a3d44); border-radius: 4px; padding: 3px 0; box-shadow: 0 6px 18px #0008; }
+.ph-menu > div { padding: 5px 10px; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.ph-menu > div:hover { background: var(--k-2f3238, #2f3238); }
+.ph-menu > div.dis { opacity: .4; pointer-events: none; }
+.op-main > .col-drop { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -2px; background: var(--gold, #fdb913); z-index: 30; pointer-events: none; }
+.menu-item .chk { display: inline-block; width: 16px; }
+.toolrow, .col5-head { position: relative; }
+.toolrow .ph, .col5-head .ph { position: absolute; right: 3px; top: 0; bottom: 0; margin: 0; }
+.col5-head { padding-right: 38px; }
+
+/* Controles del video en la barra de menús (siempre visibles, también en la Biblia). */
+.vid-ctl { display: flex; align-items: center; gap: 4px; margin-right: 10px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; max-width: 260px; }
+.vid-ctl .tbtn { width: 24px; height: 22px; font-size: 12px; padding: 0; }
+.vid-ctl .vid-name { font-size: 11px; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

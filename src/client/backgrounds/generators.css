@@ -1,0 +1,22 @@
+/* Panel de generadores de fondo (MediaPanel): filtros por categoría y rejilla de miniaturas. */
+.gen-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.gen-chip { height: 22px; padding: 0 9px; border-radius: 11px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 10.5px var(--font); cursor: pointer; }
+.gen-chip:hover { color: var(--text); border-color: var(--dim); }
+.gen-chip.on { background: var(--raise); color: var(--text); border-color: var(--preview); }
+.gen-cat { display: flex; flex-direction: column; gap: 6px; }
+.gen-cat-title { display: flex; align-items: baseline; gap: 6px; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.gen-cat-title i { font-style: normal; color: var(--dim); font-weight: 600; letter-spacing: 0; }
+.gen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.gen-card { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid var(--line); background: #000; }
+.gen-card:hover { border-color: var(--dim); }
+.gen-card > .gen-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 6px 4px; font-size: 10.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); pointer-events: none; }
+.gen-desc { font-size: 11.5px; line-height: 1.35; color: var(--muted); margin: -2px 0 2px; }
+
+.gen-group { display: flex; flex-direction: column; gap: 8px; }
+.gen-group-title { display: flex; align-items: baseline; gap: 8px; padding-bottom: 3px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--text); }
+.gen-credit { font-size: 10px; color: var(--dim); }
+
+.gen-badge { position: absolute; top: 4px; left: 4px; padding: 1px 5px; border-radius: 3px; font-size: 8.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #fff; background: rgba(0, 0, 0, .55); pointer-events: none; }
+.gen-audio { display: flex; flex-direction: column; gap: 6px; padding: 6px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.gen-meter { width: 54px; height: 8px; border-radius: 4px; background: var(--raise); overflow: hidden; flex: none; }
+.gen-meter > i { display: block; height: 100%; background: var(--green); transition: width .08s linear; }

@@ -1,0 +1,29 @@
+/* Selector de temas (ThemePicker.tsx): ventana con miniaturas, buscador y Ok/Cancelar. */
+.tp-bg { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.55); display: grid; place-items: center; }
+.tp { width: min(760px, 94vw); max-height: 86vh; display: flex; flex-direction: column; background: var(--k-1d1f24, #1d1f24); border: 1px solid var(--k-3a3d45, #3a3d45); border-radius: 8px; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+.tp-head { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-bottom: 1px solid var(--k-33363d, #33363d); }
+.tp-head b { font-size: 13px; white-space: nowrap; }
+.tp-grid { flex: 1; overflow: auto; padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; align-content: start; }
+.tp-item { cursor: pointer; border: 2px solid transparent; border-radius: 4px; background: var(--k-26282d, #26282d); }
+.tp-item:hover { border-color: var(--k-44484f, #44484f); }
+.tp-item.on { border-color: #2f7fe0; }
+.tp-img { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+.tp-img img, .tp-img video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tp-img > div:first-child:not(.tp-sample) { position: absolute; inset: 0; }
+.tp-img.none { display: grid; place-items: center; color: var(--k-9aa0ac, #9aa0ac); font-size: 12px; }
+.tp-sample { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; font-size: 13px; line-height: 1.2; text-shadow: 0 1px 3px #000; }
+.tp-img.big .tp-sample { font-size: 18px; }
+.tp-name { text-align: center; font-size: 11.5px; padding: 3px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--k-d4d7dc, #d4d7dc); }
+.tp-empty { grid-column: 1 / -1; color: var(--k-9aa0ac, #9aa0ac); font-size: 12px; padding: 12px; }
+.tp-foot { display: flex; justify-content: center; gap: 8px; padding: 8px; border-top: 1px solid var(--k-33363d, #33363d); }
+/* Botón "tema" con miniatura y ▾ (Biblia y abajo del en vivo). */
+.tp-chip { display: flex; align-items: center; gap: 4px; padding: 2px; border: 1px solid var(--k-3a3d46, #3a3d46); border-radius: 4px; background: var(--k-22252c, #22252c); cursor: pointer; color: var(--k-cfd5e0, #cfd5e0); font-size: 11px; max-width: 100%; }
+.tp-chip:hover { border-color: #2f7fe0; }
+.tp-chip .tp-img { width: 64px; flex: none; border-radius: 2px; }
+.tp-chip .tp-sample { font-size: 7px; }
+.tp-chip span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 110px; }
+/* Miniatura del tema en la ventana de la Biblia. */
+.bv-theme { position: relative; display: block; padding: 0; border: 1px solid var(--k-44484f, #44484f); background: #000; cursor: pointer; border-radius: 2px; overflow: hidden; }
+.bv-theme:hover { border-color: #2f7fe0; }
+.bv-theme .tp-img.big .tp-sample { font-size: 11px; }
+.bv-theme > i { position: absolute; right: 0; top: 0; bottom: 0; width: 16px; display: grid; place-items: center; font-style: normal; font-size: 10px; color: #fff; background: rgba(0,0,0,.55); }
