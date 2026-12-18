@@ -24,6 +24,8 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, 'server'), { recursive: true });
 cpSync(join(root, 'dist/client'), join(out, 'client'), { recursive: true });
 copyFileSync(join(root, 'dist/ota-server/start.mjs'), join(out, 'server/start.mjs'));
+// Preload del bloqueador de anuncios (src/server/adblock.ts lo busca junto a start.mjs).
+copyFileSync(join(root, 'dist/ota-server/adblock-preload.cjs'), join(out, 'server/adblock-preload.cjs'));
 
 const files = listFiles(out);
 const manifest = JSON.stringify(buildManifest(files, { build, version, shell: SHELL }));

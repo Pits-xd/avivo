@@ -1,10 +1,13 @@
 // Catálogo del Estudio de fondos: búsqueda por id, categorías, valores por defecto y nombres (pt/es).
 import { tr } from '../../i18n';
-import { LOOKS } from './looks';
+import { LOOKS as BASE_LOOKS } from './looks';
+import { CAMERA_LOOKS } from './cameraLooks';
 import { FINISHES } from './finishes';
 import { PALETTES } from './palettes';
 import type { EstItem, EstPalette, FinCat, LookCat } from './types';
 
+/** Los visuales de cámara van primero (su propia categoría). */
+const LOOKS = [...CAMERA_LOOKS, ...BASE_LOOKS];
 export { LOOKS, FINISHES, PALETTES };
 
 /** Prefijo del id de fondo generado: `est:<look>` (los ajustes van en params). */
@@ -16,6 +19,7 @@ export const lookOf = (id: string) => (isEstudio(id) ? id.slice(EST_PREFIX.lengt
 export const nameOf = (x: { pt: string; es: string }) => tr(x.pt, x.es);
 
 export const LOOK_CATS: { id: LookCat; label: string }[] = [
+  { id: 'camara', label: tr('Câmera', 'Cámara') },
   { id: 'brillo', label: tr('Brilho', 'Brillo') },
   { id: 'luz', label: tr('Luz e espaço', 'Luz y espacio') },
   { id: 'vidrio', label: tr('Vidro', 'Vidrio') },
@@ -76,7 +80,7 @@ export const LAYERS: { id: EstLayer; label: string }[] = [
   { id: 'none', label: tr('Nada', 'Nada') },
   { id: 'logo', label: tr('Logo da igreja', 'Logo de la iglesia') },
 ];
-export interface EstValues extends EstNumbers { look: string; fin: string; pal: string; layer: EstLayer; adaptive: boolean }
+export interface EstValues extends EstNumbers { look: string; fin: string; pal: string; layer: EstLayer; adaptive: boolean; cam: string; camLabel: string; camMirror: boolean }
 
 export const EST_DEFAULTS: Record<string, number | string> = {
   fin: 'limpio', pal: 'original', layer: 'none', ...Object.fromEntries(EST_SLIDERS.map(s => [s.key, s.def])),
@@ -85,7 +89,7 @@ export const EST_DEFAULTS: Record<string, number | string> = {
 const n = (v: unknown, d: number) => { const x = typeof v === 'number' ? v : Number(v); return Number.isFinite(x) ? x : d; };
 /** Lee los params guardados (pueden venir de versiones viejas o del celular) con valores seguros. */
 export function estValues(raw: Record<string, number | string | undefined>): EstValues {
-  const out = { look: String(raw.look ?? 'malla'), fin: String(raw.fin ?? 'limpio'), pal: String(raw.pal ?? 'original'), layer: (String(raw.layer) === 'logo' ? 'logo' : 'none') as EstLayer, adaptive: raw.adaptive !== 0 } as EstValues;
+  const out = { look: String(raw.look ?? 'malla'), fin: String(raw.fin ?? 'limpio'), pal: String(raw.pal ?? 'original'), layer: (String(raw.layer) === 'logo' ? 'logo' : 'none') as EstLayer, adaptive: raw.adaptive !== 0, cam: String(raw.cam ?? ''), camLabel: String(raw.camLabel ?? ''), camMirror: Number(raw.camMirror) === 1 } as EstValues;
   for (const s of EST_SLIDERS) out[s.key] = Math.min(s.max, Math.max(s.min, n(raw[s.key], s.def)));
   return out;
 }
@@ -99,7 +103,7 @@ export function randomDesign(rnd = Math.random): Record<string, number | string>
   const pick = <T,>(a: T[]) => a[Math.floor(rnd() * a.length)];
   return {
     ...EST_DEFAULTS,
-    look: pick(LOOKS).id,
+    look: pick(BASE_LOOKS).id,
     fin: rnd() < 0.45 ? 'limpio' : pick(FINISHES).id,
     pal: rnd() < 0.5 ? 'original' : pick(PALETTES).id,
   };

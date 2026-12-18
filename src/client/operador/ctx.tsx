@@ -18,7 +18,7 @@ const SCREEN_CMDS = new Set<Command['t']>(['show', 'next', 'prev', 'goto', 'goto
 
 /** Botón del aviso de abajo (ej. "Desfazer" tras quitar algo). */
 export interface ToastAction { label: string; run: () => void }
-export type Modal = null | 'tools' | 'media' | 'shortcuts' | 'remote' | 'plays' | 'ndi' | 'version' | 'sala' | 'announce' | 'custommsg' | 'countdown' | 'links' | 'lowerthirds' | 'streamdeck' | 'multiview' | 'escalar';
+export type Modal = null | 'attendance' | 'tools' | 'media' | 'shortcuts' | 'remote' | 'plays' | 'ndi' | 'version' | 'sala' | 'announce' | 'custommsg' | 'countdown' | 'links' | 'lowerthirds' | 'streamdeck' | 'multiview' | 'escalar';
 
 /** Primera vez en este navegador (sin idioma guardado): se adopta el idioma que quedó en los ajustes (settings.uiLang). */
 function adoptSavedLang(saved: unknown) {
@@ -95,6 +95,18 @@ function useOperatorState() {
   const reloadSongs = useCallback(() => api.songs().then(setSongs), []);
   // Marcas "aquí entra otra canción": los slides la buscan en esta lista.
   useEffect(() => { const byId = new Map(songs.map(x => [x.id, x])); setSongLookup(id => byId.get(id)); }, [songs]);
+
+  // Asistencia: aviso cuando quien cuenta entra o termina (el detalle está en Ferramentas → Assistência).
+  useEffect(() => {
+    const on = (e: Event) => {
+      const m = (e as CustomEvent).detail as { event: string; by?: string; total?: number };
+      if (m.event === 'done') toastMsg(`${m.by || tr('Contagem', 'Conteo')} ${tr('terminou a contagem', 'terminó el conteo')}: ${m.total ?? 0}`, { label: tr('Ver', 'Ver'), run: () => setModal('attendance') });
+      else if (m.event === 'join') toastMsg(`${m.by} ${tr('começou a contagem', 'empezó el conteo')}`);
+      else if (m.event === 'rotated') toastMsg(tr('Muitos códigos errados na contagem: o código foi trocado. Passe o novo para quem conta.', 'Muchos códigos equivocados en el conteo: se cambió el código. Pasa el nuevo a quien cuenta.'), { label: tr('Ver', 'Ver'), run: () => setModal('attendance') });
+    };
+    window.addEventListener('avivo-att', on);
+    return () => window.removeEventListener('avivo-att', on);
+  }, [toastMsg]);
 
   // Recuperación tras un cierre: si al arrancar el servidor volvió a poner lo que estaba al aire, se avisa.
   useEffect(() => {

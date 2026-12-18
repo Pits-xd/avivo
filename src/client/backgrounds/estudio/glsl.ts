@@ -1,5 +1,30 @@
 // Generado desde demo/fondos-prueba.html (GLSL propio de Avivo). Los ids no cambian aunque cambie el nombre.
-export const VERT = `attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
+// Cámara en vivo (visuales "Câmera"): CAM(uv, zoom) la llena a lo ancho sin deformar (recorta como "cover"); sin
+// imagen todavía (o fuera de la PC de Avivo) muestra una silueta oscura. CAMB la desenfoca con 13 muestras.
+const CAM_GLSL = `
+uniform sampler2D uCam; uniform vec2 uCamRes; uniform float uCamOn, uCamMir;
+vec3 CAM0(vec2 uv){
+  vec2 q = (uv - .5) * vec2(AR, 1.);
+  float d = min(length(q - vec2(0., .1)) - .12, rbox(q - vec2(0., -.42), vec2(.27, .24), .17));
+  return mix(vec3(.025, .03, .05), vec3(.07, .08, .11), uv.y) + vec3(.09, .1, .13) * smoothstep(.006, 0., d);
+}
+vec3 CAM(vec2 uv, float z){
+  if (uCamOn < .5) return CAM0(uv);
+  vec2 q = uv - .5; if (uCamMir > .5) q.x = -q.x;
+  float r = AR / max(uCamRes.x / max(uCamRes.y, 1.), .01);
+  q *= (r > 1. ? vec2(1., 1. / r) : vec2(r, 1.)) / max(z, .2);
+  q += .5;
+  if (q.x < 0. || q.x > 1. || q.y < 0. || q.y > 1.) return vec3(0.);
+  return texture2D(uCam, clamp(vec2(q.x, 1. - q.y), 0., 1.)).rgb;
+}
+vec3 CAMB(vec2 uv, float z, float r){
+  vec3 c = CAM(uv, z) * .2; float s = .2;
+  for (int i = 0; i < 12; i++) { float a = float(i) * .5236 + float(i / 6) * .26; float k = i < 6 ? .5 : 1.;
+    vec2 o = vec2(cos(a), sin(a)) * r * k / vec2(AR, 1.); float w = 1.2 - k * .4; c += CAM(uv + o, z) * w; s += w; }
+  return c / s;
+}
+`;
+export const VERT =`attribute vec2 a; void main(){ gl_Position = vec4(a, 0., 1.); }`;
 export const COMMON = `
 precision highp float;
 uniform vec2 uRes; uniform float uTime, uS, uW, uK1, uK2; uniform sampler2D uTex;
@@ -22,7 +47,7 @@ float stars(vec2 p, float dens, float t){ vec2 g = floor(p); vec2 f = fract(p) -
 vec3 blobs(vec2 p, float t){ return vec3(1., .7, .35) * B(p, vec2(-.35 + .1 * sin(t * .3), .2), .03) * 1.3
   + vec3(.35, .45, 1.) * B(p, vec2(.4, -.15 + .1 * cos(t * .25)), .04) * 1.2 + vec3(.04, .03, .07); }
 vec3 S(vec2 u){ return texture2D(uTex, clamp(u, 0., 1.)).rgb; }
-`;
+` + CAM_GLSL;
 export const LOOK_HEAD = `
 uniform float uB, uPM; uniform vec3 c0, c1, c2, c3;
 vec3 ramp(float x){ if (x < .35) return mix(c0, c1, x / .35); if (x < .7) return mix(c1, c2, (x - .35) / .35); return mix(c2, c3, (x - .7) / .3); }

@@ -5,6 +5,8 @@
 // Así todas las iglesias ven NAA, ARA, ARC, NVT y NVI sin tener su propia clave. Solo deja pasar lecturas (GET) de las
 // versiones con licencia y guarda las respuestas en la caché de Cloudflare para gastar pocas consultas del plan.
 
+import { att } from './att.js';
+
 const UPSTREAM = 'https://rest.api.bible/v1';
 // Versiones con licencia en la cuenta (src/server/apiBible.ts API_VERSIONS).
 const BIBLES = new Set(['1368c5774fbd64c0-01', 'afc24de218ef6e38-01', '3129f41d6c0103b0-01', '41a6caa722a21d88-01', '35b94e98b2e3a01a-01']);
@@ -75,7 +77,7 @@ const DOWNLOADS = {
   'mac-intel': 'Avivo-x64.dmg',
   connect: 'AvivoConnect-Setup.exe',
 };
-const TYPES = { exe: 'application/vnd.microsoft.portable-executable', dmg: 'application/x-apple-diskimage', mp4: 'video/mp4', vtt: 'text/vtt; charset=utf-8', jpg: 'image/jpeg' };
+const TYPES = { exe: 'application/vnd.microsoft.portable-executable', dmg: 'application/x-apple-diskimage', mp4: 'video/mp4', vtt: 'text/vtt; charset=utf-8', jpg: 'image/jpeg', json: 'application/json; charset=utf-8' };
 
 async function fromR2(req, env, key, download) {
   if (!env.DESCARGAS) return new Response('Sem armazenamento', { status: 503 });
@@ -139,14 +141,17 @@ function secure(res) {
 }
 
 // Páginas sem extensão (html_handling = "none" não resolve /privacidade → /privacidade.html).
-const PAGES = { '/': '/index.html', '': '/index.html', '/privacidade': '/privacidade.html', '/termos': '/termos.html' };
+const PAGES = { '/': '/index.html', '': '/index.html', '/privacidade': '/privacidade.html', '/termos': '/termos.html', '/contagem': '/contagem/index.html' };
 
 async function route(req, env, ctx, url) {
   const dl = url.pathname.match(/^\/baixar\/([a-z-]+)\/?$/);
   if (dl) return DOWNLOADS[dl[1]] ? fromR2(req, env, DOWNLOADS[dl[1]], true) : env.ASSETS.fetch(new Request(new URL('/404.html', url), req)).then(r => new Response(r.body, { status: 404, headers: r.headers }));
   if (url.pathname.startsWith('/video/')) return fromR2(req, env, url.pathname.slice(1), false);
+  // /recursos/: Biblias con permiso y banco en español que la app baja sola (la OTA no trae resources/). Solo para la app.
+  if (url.pathname.startsWith('/recursos/')) return req.headers.get('x-avivo') === '1' ? fromR2(req, env, url.pathname.slice(1), false) : new Response('Não', { status: 403 });
   if (url.pathname.startsWith('/_subir/')) return upload(req, env, url);
   if (url.pathname === '/stt/v1') return req.method === 'POST' && (await limited(env.LIMITE_STT, req)) ? TOO_MANY() : stt(req, env, url);
+  if (url.pathname.startsWith('/att/v1/')) return (await limited(env.LIMITE_ASSIST, req)) ? TOO_MANY() : att(req, env, url);
   if (url.pathname.startsWith('/bible/v1/')) return (await limited(env.LIMITE_BIBLIA, req)) ? TOO_MANY() : bible(req, env, url, ctx);
   const page = PAGES[url.pathname.replace(/\/$/, '') || '/'];
   if (page) return env.ASSETS.fetch(new Request(new URL(page, url), req));

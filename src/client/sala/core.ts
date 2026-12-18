@@ -1,6 +1,7 @@
 // Parte pura de la sala (sin React ni red): armar el estado a publicar, elegir canción, limitar la frecuencia
 // y despachar los pedidos que llegan de los controles. Todo probado en tests/sala.test.ts.
 import { REMOTE_CMDS, type SalaRequest, type SalaState } from '../../shared/sala';
+import { stripKw } from '../../shared/theme';
 import type { Background, Command, LiveItem, LiveState, Playlist, PlaylistEntry, Song } from '../../shared/types';
 import { fullTheme, type Theme } from '../../shared/theme';
 import { textItem } from '../resolve';
@@ -53,7 +54,7 @@ export function buildSalaState(live: LiveState, playlist: Pick<Playlist, 'items'
     title: item?.title ?? null,
     kind: item?.kind ?? null,
     index: live.index,
-    slides: (item?.slides ?? []).slice(0, MAX_SLIDES).map(s => ({ label: s.label, text: s.lines.join('\n') })),
+    slides: (item?.slides ?? []).slice(0, MAX_SLIDES).map(s => ({ label: s.label, text: stripKw(s.lines.join('\n')) })),
     mode: live.mode,
     playlist: (playlist?.items ?? []).map(e => ({ id: e.id, title: e.title, kind: e.kind })),
   };

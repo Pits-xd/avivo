@@ -18,5 +18,5 @@ export default defineConfig({
       '^/ws(\\?|$)': { target: 'ws://localhost:3000', ws: true },
     },
   },
-  test: { root: '.', include: ['tests/**/*.test.ts'], env: { AVIVO_MDNS: '0' } },
+  test: { root: '.', include: ['tests/**/*.test.ts'], env: { AVIVO_MDNS: '0', AVIVO_ATT_CLOUD: '0' } },
 } as any);

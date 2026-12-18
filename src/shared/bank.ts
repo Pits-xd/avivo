@@ -1,5 +1,5 @@
 import { tidySong } from './songTidy';
-import type { Song, SongBank } from './types';
+import type { BankLang, Song, SongBank } from './types';
 import { fixSongCase } from './textCase';
 
 /**
@@ -19,25 +19,28 @@ export function driveDownloadUrl(link: string): string {
 const isSong = (x: any): x is Song =>
   x && typeof x.id === 'string' && /^[\w-]{1,64}$/.test(x.id) && typeof x.title === 'string' && Array.isArray(x.sections);
 
+/** Idioma de un banco: 'es' solo si lo dice; cualquier otro (o ninguno) es el de portugués. */
+export const bankLangOf = (b: { lang?: unknown } | null | undefined): BankLang => (b?.lang === 'es' ? 'es' : 'pt');
+
 /** Lee y limpia un archivo de banco. Lanza un error claro si no es un banco de Avivo. */
 export function parseBank(raw: unknown): SongBank {
   const b = raw as Partial<SongBank> | null;
   if (!b || b.format !== 'avivo-banco' || !Array.isArray(b.songs)) throw new Error('El archivo no es un banco de letras de Avivo');
   const songs = b.songs.filter(isSong).map(s => {
-    const { fromBank: _f, bank: _b, favorite: _fav, bg: _bg, themeId: _t, ...rest } = s;
+    const { fromBank: _f, bank: _b, bankLang: _l, favorite: _fav, bg: _bg, themeId: _t, ...rest } = s;
     // Mismo formato en todas: ninguna línea toda en mayúsculas (ver textCase.ts).
     return fixSongCase({ ...rest, order: Array.isArray(s.order) ? s.order : [] });
   });
-  return { format: 'avivo-banco', version: Number(b.version) || 0, name: String(b.name ?? 'Banco'), updatedAt: Number(b.updatedAt) || 0, songs };
+  return { format: 'avivo-banco', version: Number(b.version) || 0, name: String(b.name ?? 'Banco'), updatedAt: Number(b.updatedAt) || 0, songs, lang: bankLangOf(b) };
 }
 
 /** Arma el archivo del banco con las canciones que ve el administrador (sin datos de su iglesia: favoritos, fondos, temas). */
-export function buildBank(songs: Song[], name: string, prevVersion: number, now: number): SongBank {
+export function buildBank(songs: Song[], name: string, prevVersion: number, now: number, lang: BankLang = 'pt'): SongBank {
   const clean = songs.map(s => {
-    const { fromBank: _f, bank: _b, favorite: _fav, bg: _bg, themeId: _t, ...rest } = s;
+    const { fromBank: _f, bank: _b, bankLang: _l, favorite: _fav, bg: _bg, themeId: _t, ...rest } = s;
     return rest as Song;
   });
-  return { format: 'avivo-banco', version: prevVersion + 1, name, updatedAt: now, songs: clean };
+  return { format: 'avivo-banco', version: prevVersion + 1, name, updatedAt: now, songs: clean, ...(lang === 'es' ? { lang } : {}) };
 }
 
 /**
@@ -56,7 +59,7 @@ export type BankOp = { op: 'upsert'; song: Song } | { op: 'delete'; id: string }
 
 /** Quita lo propio de cada iglesia (favorito, fondo, tema, marcas de banco) de una letra antes de publicarla. */
 export function cleanBankSong(s: Song): Song {
-  const { fromBank: _f, bank: _b, favorite: _fav, bg: _bg, themeId: _t, ...rest } = s;
+  const { fromBank: _f, bank: _b, bankLang: _l, favorite: _fav, bg: _bg, themeId: _t, ...rest } = s;
   // Todo lo que entra al banco va con el formato unificado (songTidy.ts): títulos parejos, líneas limpias.
   return tidySong({ ...rest, order: Array.isArray(s.order) ? s.order : [] } as Song);
 }

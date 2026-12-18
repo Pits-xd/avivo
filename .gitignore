@@ -23,9 +23,16 @@ capturas-palco/
 banco-subir/
 
 web/updates/site/video/
+dist-contagem/
 
 # No va en el repositorio público
 /resources/banco
+/resources/bibles/rvr1960.json
+/resources/bibles/nvi-es.json
+/resources/bibles/ntv.json
+/resources/bibles/lbla.json
+/resources/bibles/dhh.json
+/resources/bibles/tla.json
 /docs/holyrics-estudio
 /reports
 /research_notes

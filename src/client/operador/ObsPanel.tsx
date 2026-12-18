@@ -3,7 +3,7 @@ import { useOp } from './ctx';
 import { tr } from '../i18n';
 import { fmtMs, useObs } from '../ws';
 import { askConfirm } from './dialogs';
-import { liveObsAuto } from './obsRules';
+import { liveObsAuto, obsManyText } from './obsRules';
 import { createPtzHold, type PtzHold, type PtzMotion } from './ptzHold';
 import { type ObsAutoRule, type ObsAutoSettings, type ObsCmd, type OnAirKind, type PtzCamera } from '../../shared/obsBridge';
 import { openMenu, type MenuItem } from './ContextMenu';
@@ -37,20 +37,13 @@ const OPEN_KEY = 'avivo.obsPanel.open';
 const PAN_SPEED = 12;
 const ZOOM_SPEED = 4;
 
-/**
- * OBS arriba de la columna del culto: escenas, transmitir, grabar, escenas automáticas y cámaras PTZ.
- * Solo aparece con el plugin de OBS conectado.
- */
-export function ObsPanel() {
+/** Estado y órdenes de OBS compartidos por el panel y la tira de estado (mismo plugin, mismas confirmaciones). */
+function useObsCtl() {
   const op = useOp();
   const obs = useObs();
   const st = obs.state;
-  const [open, setOpen] = useState(() => { try { return localStorage.getItem(OPEN_KEY) !== '0'; } catch { return true; } });
   const [err, setErr] = useState('');
-  useEffect(() => { try { localStorage.setItem(OPEN_KEY, open ? '1' : '0'); } catch { /* sin almacenamiento */ } }, [open]);
   useEffect(() => { if (!err) return; const tm = setTimeout(() => setErr(''), 6000); return () => clearTimeout(tm); }, [err]);
-  if (!obs.connected) return null;
-
   const run = async (cmd: ObsCmd) => {
     const r = await op.sendObs(cmd);
     if (r.ok) setErr(''); else setErr(r.error || tr('O OBS não respondeu', 'OBS no respondió'));
@@ -61,8 +54,50 @@ export function ObsPanel() {
     if (!(await askConfirm(tr('Parar a transmissão ao vivo?', '¿Detener la transmisión en directo?'), { ok: tr('Parar', 'Detener'), danger: true }))) return;
     return run({ t: 'stream', on: false, confirm: true });
   };
+  const stopRec = async () => {
+    if (!st?.recording) return;
+    if (!(await askConfirm(tr('Parar a gravação?', '¿Detener la grabación?'), { ok: tr('Parar', 'Detener'), danger: true }))) return;
+    return run({ t: 'record', on: false });
+  };
+  return { op, obs, st, err, run, stream, stopRec };
+}
+
+/**
+ * Tira fija arriba de la columna 4 (solo con OBS conectado): al aire, REC, escena actual y el rótulo al aire.
+ * Los ■ paran transmisión o grabación (con confirmación); un clic en el resto abre la pestaña OBS.
+ */
+export function ObsStrip({ onOpen }: { onOpen: () => void }) {
+  const { op, obs, st, err, stream, stopRec } = useObsCtl();
+  if (!obs.connected) return null;
+  const stop = (e: React.MouseEvent, f: () => Promise<void>) => { e.stopPropagation(); void f(); };
+  // Mismos estilos que el encabezado del panel OBS (rdock-head, rdock-onair, obsp-rec): nada de estilo nuevo.
+  return (
+    <div className="rdock-head obs-strip" onClick={onOpen} title={err || tr('OBS · clique para abrir', 'OBS · clic para abrir')} onContextMenu={e => openMenu(e, [{ title: 'OBS' }, ...moreItems(op)])}>
+      <b className="obsp-title">OBS</b>
+      <span className="obs-strip-scene dim">{st ? st.current : '…'}</span>
+      {st?.streaming && <span className="rdock-onair" title={tr('Transmitindo', 'Transmitiendo')}>● {fmtMs(st.streamTimeMs)}</span>}
+      {st?.streaming && <button className="btn ghost xs" onClick={e => stop(e, stream)} title={tr('Parar transmissão', 'Detener transmisión')}>■</button>}
+      {st?.recording && <span className="obsp-rec" title={tr('Gravando', 'Grabando')}>● REC {fmtMs(st.recordTimeMs)}</span>}
+      {st?.recording && <button className="btn ghost xs" onClick={e => stop(e, stopRec)} title={tr('Parar gravação', 'Detener grabación')}>■</button>}
+    </div>
+  );
+}
+
+/**
+ * OBS: escenas, transmitir, grabar, escenas automáticas y cámaras PTZ. Solo aparece con el plugin de OBS conectado.
+ * `embedded`: dentro de la pestaña OBS de la columna 4, a toda la altura y sin encabezado plegable
+ * (el estado ya está en la tira de arriba).
+ */
+export function ObsPanel({ embedded }: { embedded?: boolean } = {}) {
+  const { op, obs, st, err, run, stream } = useObsCtl();
+  const [openState, setOpen] = useState(() => { try { return localStorage.getItem(OPEN_KEY) !== '0'; } catch { return true; } });
+  const open = embedded || openState;
+  useEffect(() => { if (!embedded) try { localStorage.setItem(OPEN_KEY, openState ? '1' : '0'); } catch { /* sin almacenamiento */ } }, [openState, embedded]);
+  if (!obs.connected) return null;
+
   const cfg: ObsAutoSettings = liveObsAuto(op.settings.obsAuto, obs.autoOn);
   const toggleAuto = () => op.saveSettings({ obsAuto: { ...cfg, on: !obs.autoOn } });
+  const many = obsManyText(obs);
   const ptz = obs.caps.includes('ptz') ? st?.ptz?.cameras ?? [] : [];
   const rec = () => void run({ t: 'record', on: !st?.recording });
   const common = (): MenuItem[] => [
@@ -83,16 +118,17 @@ export function ObsPanel() {
   const ctlMenu = (e: React.MouseEvent, title: string) => openMenu(e, [{ title }, ...common()]);
 
   return (
-    <div className={`obsp ${open ? '' : 'closed'}`} onContextMenu={e => ctlMenu(e, 'OBS')}>
-      <div className="rdock-head">
+    <div className={`obsp ${open ? '' : 'closed'} ${embedded ? 'embedded' : ''}`} onContextMenu={e => ctlMenu(e, 'OBS')}>
+      {!embedded && <div className="rdock-head">
         <span className="rdock-caret" onClick={() => setOpen(v => !v)}>{open ? '▾' : '▸'}</span>
         <b className="obsp-title" onClick={() => setOpen(v => !v)}>OBS</b>
         <span className="grow" onClick={() => setOpen(v => !v)} />
         {st?.streaming && <span className="rdock-onair" title={tr('Transmitindo', 'Transmitiendo')}>● {fmtMs(st.streamTimeMs)}</span>}
         {st?.recording && <span className="obsp-rec" title={tr('Gravando', 'Grabando')}>● REC {fmtMs(st.recordTimeMs)}</span>}
-      </div>
+      </div>}
       {open && (
         <div className="obsp-body">
+          {many && <div className="dim obsp-line">{many}</div>}
           {!st && <div className="dim obsp-line">{tr('Esperando o estado do OBS…', 'Esperando el estado de OBS…')}</div>}
           {st && (
             <>

@@ -13,6 +13,14 @@ const PUBLIC_REPO = 'https://github.com/Pits-xd/avivo.git';
 /** Lo que nunca sale público. */
 const EXCLUDE = [
   'resources/banco', // banco de letras: muchas tienen derechos de autor
+  // Biblias con permiso escrito: el permiso es para usarlas en Avivo, no para publicar el texto.
+  // Avivo las baja solo de /recursos/bibles/ (src/server/remoteBibles.ts).
+  'resources/bibles/rvr1960.json',
+  'resources/bibles/nvi-es.json',
+  'resources/bibles/ntv.json',
+  'resources/bibles/lbla.json',
+  'resources/bibles/dhh.json',
+  'resources/bibles/tla.json',
   'docs/holyrics-estudio',
   'reports',
   'research_notes',

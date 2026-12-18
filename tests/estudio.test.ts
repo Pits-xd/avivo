@@ -7,7 +7,7 @@ import { findGenerator, defaultsFor } from '../src/client/backgrounds/generators
 
 describe('Estudio de fondos: catálogo', () => {
   it('trae 95 visuales, 48 acabados y 15 paletas con ids únicos', () => {
-    expect(LOOKS).toHaveLength(95);
+    expect(LOOKS).toHaveLength(102); // 95 + 7 de cámara
     expect(FINISHES).toHaveLength(48);
     expect(PALETTES).toHaveLength(15);
     for (const list of [LOOKS, FINISHES, PALETTES]) expect(new Set(list.map(x => x.id)).size).toBe(list.length);

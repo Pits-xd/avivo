@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { rulesRows } from '../src/client/operador/obsRules';
+import { obsManyText, rulesRows } from '../src/client/operador/obsRules';
 import { DEFAULT_OBS_AUTO, type ObsAutoSettings, type ObsCmd } from '../src/shared/obsBridge';
 import type { PtzMotion } from '../src/client/operador/ptzHold';
 
@@ -7,6 +7,16 @@ const SCENES = ['MINIATURA', 'CAMERA', 'CAMERA COM LETRAS'];
 const ORDER = ['song', 'bible', 'text', 'media', 'logo', 'black', 'none', 'countdown'];
 
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
+
+describe('obsManyText', () => {
+  const info = { connected: true, caps: [], state: null, autoOn: false };
+  it('solo habla con más de un OBS y dice cuál recibe las órdenes', () => {
+    expect(obsManyText({ ...info, count: 1, local: true })).toBe('');
+    expect(obsManyText({ ...info, connected: false, count: 2 })).toBe('');
+    expect(obsManyText({ ...info, count: 2, local: true })).toBe('2 OBS conectados · os comandos vão para o deste PC');
+    expect(obsManyText({ ...info, count: 3, local: false })).toContain('outro PC');
+  });
+});
 
 describe('rulesRows', () => {
   it('8 filas en orden fijo, sin reglas: escena vacía y nada falta', () => {

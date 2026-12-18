@@ -23,6 +23,8 @@ export interface Song {
   themeId?: string;
   /** Viene del banco central de letras (solo lectura: al editarla se guarda una copia propia). */
   bank?: boolean;
+  /** Banco del que viene: 'pt' (el de la INJ) o 'es' (canciones en español). Solo en las del banco. */
+  bankLang?: BankLang;
   /** Copia propia de una canción del banco (mismo id): tapa la del banco sin cambiarla. */
   /**
    * Marcas dentro de la canción (automáticas al proyectar). `at` = posición en el orden de reproducción
@@ -33,7 +35,12 @@ export interface Song {
 }
 
 /** Archivo del banco central de letras (el que el administrador sube a Google Drive). */
-export interface SongBank { format: 'avivo-banco'; version: number; name: string; updatedAt: number; songs: Song[] }
+/** Idioma de un banco de letras: cada iglesia elige cuáles recibe (store.bankLangs). */
+export type BankLang = 'pt' | 'es';
+export const BANK_LANGS: BankLang[] = ['pt', 'es'];
+
+/** `lang`: qué banco es (sin él, el de portugués). */
+export interface SongBank { format: 'avivo-banco'; version: number; name: string; updatedAt: number; songs: Song[]; lang?: BankLang }
 
 /** role: 'title' = slide 0 de título de una canción; 'blank' = slide final vacío (→ sobre él termina la presentación). */
 export type SlideRole = 'title' | 'blank';

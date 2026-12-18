@@ -10,6 +10,7 @@ import { getAudioLevel } from '../audioLevel';
 import { smoothLevel } from '../../../shared/audioReactive';
 import { VERT, COMMON, LOOK_HEAD, LOOK_MAIN, FIN_HEAD, FIN_MAIN } from './glsl';
 import { findLook, findFinish, findPalette, estValues, type EstValues } from './catalog';
+import { acquireCamera } from './camera';
 
 type Vec3 = [number, number, number];
 const GREY: Vec3[] = [[0, 0, 0], [0.33, 0.33, 0.33], [0.66, 0.66, 0.66], [1, 1, 1]];
@@ -45,6 +46,8 @@ class Ctx {
   progs = new Map<string, Prog | null>();
   buf: WebGLBuffer | null;
   tex: WebGLTexture | null = null;
+  /** Textura de la cámara en vivo (unidad 1), solo para los visuales "Câmera". */
+  cam: WebGLTexture | null = null;
   fbo: WebGLFramebuffer | null = null;
   fw = 0; fh = 0;
   constructor(public gl: WebGLRenderingContext) {
@@ -74,6 +77,25 @@ class Ctx {
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tex, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }
+  /** Sube el cuadro actual del <video> de la cámara. false si todavía no hay imagen. */
+  camFrame(video: HTMLVideoElement | null | undefined): boolean {
+    const gl = this.gl;
+    if (!video || video.readyState < 2 || !video.videoWidth) return false;
+    if (!this.cam) {
+      this.cam = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE1);
+      gl.bindTexture(gl.TEXTURE_2D, this.cam);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, this.cam);
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); } catch { gl.activeTexture(gl.TEXTURE0); return false; }
+    gl.activeTexture(gl.TEXTURE0);
+    return true;
+  }
   draw(pr: Prog) {
     const gl = this.gl;
     gl.useProgram(pr.p);
@@ -89,11 +111,12 @@ class Ctx {
     if (this.buf) gl.deleteBuffer(this.buf);
     if (this.tex) gl.deleteTexture(this.tex);
     if (this.fbo) gl.deleteFramebuffer(this.fbo);
-    this.buf = this.tex = this.fbo = null;
+    if (this.cam) gl.deleteTexture(this.cam);
+    this.buf = this.tex = this.fbo = this.cam = null;
   }
 }
 
-export interface FrameState { t: number; pal: Vec3[]; pm: number; boost: number }
+export interface FrameState { t: number; pal: Vec3[]; pm: number; boost: number; cam?: HTMLVideoElement | null }
 
 /** Dibuja un cuadro completo (look + acabado) en el canvas del contexto, a w×h; el look a w*k × h*k. */
 function render(c: Ctx, v: EstValues, s: FrameState, w: number, h: number, k: number): boolean {
@@ -117,6 +140,14 @@ function render(c: Ctx, v: EstValues, s: FrameState, w: number, h: number, k: nu
     gl.uniform1f(U(gl, pl, 'uB'), v.bright * (1 + s.boost));
     gl.uniform1f(U(gl, pl, 'uPM'), s.pm);
     ['c0', 'c1', 'c2', 'c3'].forEach((n, i) => gl.uniform3fv(U(gl, pl, n), s.pal[i]));
+    if (look.cam) {
+      const on = c.camFrame(s.cam);
+      gl.useProgram(pl.p);
+      gl.uniform1i(U(gl, pl, 'uCam'), 1);
+      gl.uniform1f(U(gl, pl, 'uCamOn'), on ? 1 : 0);
+      gl.uniform2f(U(gl, pl, 'uCamRes'), s.cam?.videoWidth || 16, s.cam?.videoHeight || 9);
+      gl.uniform1f(U(gl, pl, 'uCamMir'), v.camMirror ? 1 : 0);
+    }
     c.draw(pl);
   } else { gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); }
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -159,7 +190,11 @@ export function runEstudio(canvas: HTMLCanvasElement, raw: Record<string, number
   const prev0 = last.get(canvas);
   const target = palOf(v);
   const from = prev0 ? { pal: prev0.pal, pm: prev0.pm } : target;
-  const s: FrameState = { t: prev0?.t ?? 0, pal: from.pal, pm: from.pm, boost: 0 };
+  // Visual de cámara: engancha la cámara de esta PC (compartida con los otros fondos de esta ventana).
+  const camera = findLook(v.look).cam ? acquireCamera(v.cam, v.camLabel) : null;
+  // La cámara trae 30 cuadros por segundo: dibujar a 60 solo copiaba dos veces la misma imagen a la placa de video.
+  const fps = () => (camera ? Math.min(30, fpsFor(canvas.width)) : fpsFor(canvas.width));
+  const s: FrameState = { t: prev0?.t ?? 0, pal: from.pal, pm: from.pm, boost: 0, cam: camera?.video ?? null };
   // Resolución interna del look: 1 normal, 0.5 en modo liviano; baja sola si la PC no llega (y sube si sobra).
   let k = prev0?.k ?? (isLight() ? 0.5 : 1);
   const born = performance.now();
@@ -178,7 +213,7 @@ export function runEstudio(canvas: HTMLCanvasElement, raw: Record<string, number
     if (!alive || lost || !ctx) return;
     if (drawn && !vis.showing()) { paused = true; return; }
     const now = performance.now();
-    const budget = 1000 / fpsFor(canvas.width);
+    const budget = 1000 / fps();
     const left = budget - (now - prev);
     if (left > 2) { wait = window.setTimeout(() => { raf = requestAnimationFrame(frame); }, left - 1); return; }
     const gap = now - prev;
@@ -204,7 +239,7 @@ export function runEstudio(canvas: HTMLCanvasElement, raw: Record<string, number
     const st = { ...s, pal, pm: from.pm + (target.pm - from.pm) * e };
     if (render(ctx, v, st, canvas.width, canvas.height, k)) drawn = true;
     last.set(canvas, { t: s.t, pal, pm: st.pm, k });
-    const ms = 1000 / fpsFor(canvas.width);
+    const ms = 1000 / fps();
     if (ms > 20) wait = window.setTimeout(() => { raf = requestAnimationFrame(frame); }, ms - 8);
     else raf = requestAnimationFrame(frame);
   };
@@ -217,6 +252,7 @@ export function runEstudio(canvas: HTMLCanvasElement, raw: Record<string, number
     alive = false;
     cancelAnimationFrame(raf); clearTimeout(wait);
     vis.stop();
+    camera?.release();
     canvas.removeEventListener(PULSE, onPulse);
     canvas.removeEventListener('webglcontextlost', onLost);
     canvas.removeEventListener('webglcontextrestored', onRestored);

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { stripKw } from '../../shared/theme';
 import { useOp, sameItem } from './ctx';
 import { api } from '../api';
 import { songItem } from '../resolve';
@@ -245,7 +246,7 @@ export function PresentBar() {
               ])}>
               {sl.img ? <img className="pb-img" src={sl.thumb ?? sl.img} alt="" loading="lazy" />
                 : view === 'image' ? <SlidePreview item={item} index={i} />
-                  : <span className="pb-t">{sl.role === 'blank' ? '' : sl.lines.map((l, k) => <span key={k}>{l}<br /></span>)}</span>}
+                  : <span className="pb-t">{sl.role === 'blank' ? '' : sl.lines.map((l, k) => <span key={k}>{stripKw(l)}<br /></span>)}</span>}
               <span className="pb-n">{slideNumber(item, i)}</span>
               {i === s.index && !sl.role && !sl.img && (
                 <button className="pb-pen" title={tr('Editar o texto deste slide', 'Editar el texto de este slide')}

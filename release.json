@@ -1,6 +1,197 @@
 {
-  "version": "2.2.2",
+  "version": "2.4.6",
   "notes": [
+    {
+      "version": "2.4.6",
+      "date": "2026-12-18",
+      "items": [
+        "Ao salvar a assistência, os grupos (Homens, Mulheres, Crianças…) com seus números também vão para a Secretaria do portal, junto com os totais."
+      ]
+    },
+    {
+      "version": "2.4.5",
+      "date": "2026-12-17",
+      "items": [
+        "Assistência ligada à Secretaria do portal (opcional): na aba \"Secretaria\" cole a chave gerada em Secretaria › Agenda › Conectar Avivo. A chave fica só neste computador.",
+        "Com a chave, a contagem mostra a lista de nomes (foto ou iniciais, busca): tocar marca presença no culto de hoje e soma no total. Visitantes novos aparecem primeiro e as marcações dos porteiros chegam a cada 4 s.",
+        "Ao salvar, os totais (presentes, visitantes, quem dirige e quem prega) vão sozinhos para a Secretaria.",
+        "Botão \"Boas-vindas\" para visitantes novos: projeta só o primeiro nome no telão, quando o operador quiser. Dá para desligar.",
+        "Sem chave, a contagem funciona igual a antes."
+      ]
+    },
+    {
+      "version": "2.4.4",
+      "date": "2026-12-11",
+      "items": [
+        "Dois ou mais OBS conectados ao mesmo tempo: um não derruba mais o outro. Os comandos e as cenas automáticas vão só para o OBS deste PC; se ele fechar, passam para o outro."
+      ]
+    },
+    {
+      "version": "2.4.3",
+      "date": "2026-12-11",
+      "items": [
+        "Câmera como fundo (inclusive a câmera virtual do OBS): mexer nos ajustes não fecha e reabre mais a câmera, o que travava o computador. Também ficou mais leve.",
+        "Se a câmera não abrir na primeira vez, o Avivo tenta de novo quando você a escolhe outra vez ou mexe em um ajuste."
+      ]
+    },
+    {
+      "version": "2.4.2",
+      "date": "2026-12-11",
+      "items": [
+        "INJ TV 1.0: cada televisor lembra o último link escolhido no Avivo. Ao ligar de novo, a TV da Projeção volta para a Projeção e a do Palco volta para o Palco."
+      ]
+    },
+    {
+      "version": "2.4.1",
+      "date": "2026-12-11",
+      "items": [
+        "O vídeo do YouTube no telão agora acompanha o som do painel de música: corrige a partir de 0,3 s de diferença e, se o painel travar carregando, o telão espera junto."
+      ]
+    },
+    {
+      "version": "2.4.0",
+      "date": "2026-12-11",
+      "items": [
+        "Na Bíblia o chat virou um botão \"Chat\" na barra de cima (ao lado de Favoritos e Histórico): fechado não tapa nada, com número vermelho quando chegam mensagens.",
+        "A caixinha do YouTube que flutua fora do painel de música agora fica embaixo à direita e pode ser arrastada pela faixa \"⠿ YouTube\"; o Avivo lembra onde você deixou."
+      ]
+    },
+    {
+      "version": "2.3.9",
+      "date": "2026-12-11",
+      "items": [
+        "Projetar no telão um vídeo do YouTube da música não corta mais o som: o áudio continua no painel e o telão mostra o vídeo sem som, entrando com fundido quando já está tocando.",
+        "Novo botão \"Tirar do telão (som continua)\": tira o vídeo do telão e a música segue tocando. Pausar, tocar ou avançar a música faz o mesmo no telão."
+      ]
+    },
+    {
+      "version": "2.3.8",
+      "date": "2026-12-11",
+      "items": [
+        "Com um vídeo no ar, o player de música continua aparecendo embaixo: dá para tocar um áudio ou um link do YouTube (use \"Só áudio\") junto com o vídeo. Se o vídeo tem som, a música abaixa sozinha; silenciando o vídeo, ela fica no volume normal."
+      ]
+    },
+    {
+      "version": "2.3.7",
+      "date": "2026-12-11",
+      "items": [
+        "Controle remoto do celular mais simples: só Ao vivo, Bíblia e Chat; o resto (Mídias, Avisos, Culto, Temas) fica no menu ⋯. Uma busca só para \"música ou jo 3 16\".",
+        "Chat do celular em tela cheia: a caixa de escrever sempre aparece, a lista desce sozinha e nenhuma mensagem se perde sem aviso (\"Tentar de novo\").",
+        "Celulares: o perfil Música agora vê a letra; o nome é pedido antes de entrar (também pelo QR); PIN errado, segunda aba ou celular removido mostram o motivo em vez de ficar reconectando.",
+        "Operador: a coluna da direita mostra uma aba por vez (Culto, Rótulos, OBS, Temas, Chat) com toda a altura, e uma linha fixa do OBS em cima. O chat não flutua mais por cima do culto."
+      ]
+    },
+    {
+      "version": "2.3.6",
+      "date": "2026-12-11",
+      "items": [
+        "Televisores: em \"TV\" aparece cada televisor com INJ TV, com nome (toque em ✎ para dar um nome, como Entrada ou Salão), o que está mostrando e o volume. Dá para escolher qual link do Avivo ele abre (Palco, Projeção, Só texto…), mandar HDMI ou Início, e subir, baixar ou silenciar o som.",
+        "INJ TV 0.9: se a página do Palco travar, ela recarrega sozinha."
+      ]
+    },
+    {
+      "version": "2.3.5",
+      "date": "2026-12-11",
+      "items": [
+        "Televisor da igreja (INJ TV): no alto aparece \"TV\" com um ponto verde quando o televisor está ligado e o que ele está mostrando. Toque e escolha Palco, HDMI ou Início: o televisor troca sozinho em até 2 segundos. Quando o Avivo liga, o televisor abre o Palco sozinho, e o INJ TV se atualiza junto com o Avivo."
+      ]
+    },
+    {
+      "version": "2.3.4",
+      "date": "2026-12-10",
+      "items": [
+        "Temas prontos com letra animada: 8 combinações de letras (Adoração, Celebração, Palavra por palavra, Santa Ceia, Jovens, Clássico, Manuscrito e Pôster). Em Temas toque em \"+ Temas prontos\". A letra entra animada e uma palavra escrita entre *asteriscos* aparece em destaque. No editor de temas dá para escolher a entrada, o destaque e o modo palavra por palavra."
+      ]
+    },
+    {
+      "version": "2.3.3",
+      "date": "2026-12-10",
+      "items": [
+        "Permissões por celular: um celular novo pede acesso com o seu nome e o operador aprova com um perfil (Operador, Pastor, Música ou Só chat). Em Ferramentas → Celulares dá para mudar o que cada um pode fazer, bloquear ou remover. Quem entra com o PIN continua podendo tudo."
+      ]
+    },
+    {
+      "version": "2.3.2",
+      "date": "2026-12-10",
+      "items": [
+        "Controle de telas no Mac: o Avivo avisa quando o projetor está duplicando a tela e com um toque estende e abre a projeção. Em Janelas → Telas dá para trocar entre Estender e Duplicar."
+      ]
+    },
+    {
+      "version": "2.3.1",
+      "date": "2026-12-10",
+      "items": [
+        "Controle de telas (Windows): se o projetor estiver duplicando a sua tela, o Avivo avisa e com um toque estende e abre a projeção nele.",
+        "Tela nova conectada: o Avivo pergunta se é a Projeção ou o Palco e lembra pelo nome do monitor. Ao reconectar, a saída volta sozinha para ela.",
+        "Janelas → Telas: dê nomes às telas (ex.: Projeção, Palco) e troque o modo do Windows (Estender, Duplicar, Só o PC, Só o projetor).",
+        "A caixa do chat não fica mais por cima das janelas e menus."
+      ]
+    },
+    {
+      "version": "2.3.0",
+      "date": "2026-12-09",
+      "items": [
+        "Câmera como fundo: no Estúdio de fundos, categoria Câmera, a imagem ao vivo de uma webcam, placa de captura ou da Câmera virtual do OBS fica atrás da letra. São 7 visuais (suave, com luzes, estrelas, névoa, P&B, de lado) e funcionam com todas as máscaras, efeitos e cores do Estúdio.",
+        "A câmera só aparece nas telas do PC do Avivo. No Mac precisa do próximo instalador."
+      ]
+    },
+    {
+      "version": "2.2.9",
+      "date": "2026-12-09",
+      "items": [
+        "Mensagem nova do chat aparece como um aviso grande no alto da tela, com quem mandou e respostas rápidas. Fica até responder ou fechar.",
+        "A caixa do chat pode ser arrastada para qualquer lugar e lembra onde ficou."
+      ]
+    },
+    {
+      "version": "2.2.8",
+      "date": "2026-12-09",
+      "items": [
+        "Chat do culto: quem está no celular (Controle remoto → aba Chat) fala com o operador, com mensagens rápidas («Próxima música», «Tira a letra»…) ou escritas. O operador vê e responde numa caixa sempre visível no canto, nas letras e na Bíblia.",
+        "PIN «só chat» (Ferramentas → Celular): quem entra com ele vê só o chat e não mexe na projeção."
+      ]
+    },
+    {
+      "version": "2.2.7",
+      "date": "2026-12-09",
+      "items": [
+        "Assistência por qualquer internet: com o Avivo conectado, o link e o QR da contagem funcionam também com os dados do celular (não precisa do Wi-Fi da igreja). Sem internet, continua o link da rede local."
+      ]
+    },
+    {
+      "version": "2.2.6",
+      "date": "2026-12-09",
+      "items": [
+        "Assistência no telão com desenho próprio (não usa tema nem fundo): logo da igreja, título, cada grupo com o seu número (os que ficaram em 0 não aparecem) e o total grande."
+      ]
+    },
+    {
+      "version": "2.2.5",
+      "date": "2026-12-09",
+      "items": [
+        "Assistência: o operador passa um link e um código do dia; quem conta abre no celular (mesmo Wi-Fi), conta por grupos (homens, mulheres, crianças, simpatizantes, visitantes…) e toca «Terminei». O operador recebe o aviso.",
+        "Os grupos podem ser renomeados, tirados ou adicionados. Se ninguém contar, o operador faz tudo na mesma janela (Ferramentas → Assistência).",
+        "Imagem ou PDF com o logo da igreja, título e data, «Mostrar no telão» e histórico em Relatórios → Assistência."
+      ]
+    },
+    {
+      "version": "2.2.4",
+      "date": "2026-12-09",
+      "items": [
+        "Música: uma fila com áudios do computador e links do YouTube (vídeo ou playlist). Passa sozinha para a próxima com fundido, tem «Fundir e parar» (3 s), repetir, aleatório e baixa sozinha quando um vídeo com som é projetado.",
+        "YouTube: cada link pode tocar como vídeo ou só áudio. Em vídeo, «Projetar no telão» manda para o projetor com os mesmos controles dos vídeos.",
+        "No app de computador os anúncios do YouTube são bloqueados (pode desligar no menu do painel Música)."
+      ]
+    },
+    {
+      "version": "2.2.3",
+      "date": "2026-12-09",
+      "items": [
+        "Bíblias em espanhol: Reina-Valera 1960, NVI, NTV, LBLA, Dios Habla Hoy e TLA, usadas com permissão. Chegam sozinhas pela internet.",
+        "Banco de músicas em espanhol (Corario, Manantial de Inspiración, Lluvias de Bendición e infantis), separado do banco da igreja: ative em Músicas e banco de letras.",
+        "Com os dois bancos ativos, a lista de letras mostra uma aba para cada um. As letras da própria igreja aparecem nas duas."
+      ]
+    },
     {
       "version": "2.2.2",
       "date": "2026-12-08",

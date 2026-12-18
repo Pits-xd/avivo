@@ -44,13 +44,18 @@ export class Bibles {
   private cache = new Map<string, BibleData>();
   private normCache = new Map<string, string[][][]>();
   private meta = new Map<string, Meta | null>();
-  constructor(private builtinDir: string, private userDir: string) { mkdirSync(userDir, { recursive: true }); }
+  private builtinDirs: string[];
+  /** builtinDir: una carpeta o varias (las incluidas y las que llegan por internet, data/bibles-rede). */
+  constructor(builtinDir: string | string[], private userDir: string) {
+    this.builtinDirs = Array.isArray(builtinDir) ? builtinDir : [builtinDir];
+    mkdirSync(userDir, { recursive: true });
+  }
 
   private files(): { id: string; path: string; builtin: boolean }[] {
     const read = (dir: string, builtin: boolean) => existsSync(dir)
       ? readdirSync(dir).filter(f => f.endsWith('.json')).map(f => ({ id: f.slice(0, -5), path: join(dir, f), builtin }))
       : [];
-    return [...read(this.builtinDir, true), ...read(this.userDir, false)];
+    return [...this.builtinDirs.flatMap(d => read(d, true)), ...read(this.userDir, false)];
   }
 
   list(): BibleMeta[] {

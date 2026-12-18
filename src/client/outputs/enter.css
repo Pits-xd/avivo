@@ -1,0 +1,39 @@
+/* Entrada animada de la letra (tema → enter), palabra destacada (tema → kw) y palabra por palabra (tema → kinetic).
+   --i = número de la pieza, --ent-s = escalón, --ent-d = duración. Todo el código es propio de Avivo. */
+.ent-u { display: inline-block; white-space: pre; }
+.ent-wd { display: inline-block; white-space: pre; }
+.ent .ent-u { animation-duration: var(--ent-d, .8s); animation-fill-mode: both; animation-delay: calc(var(--i, 0) * var(--ent-s, .1s)); }
+.ent-fade .ent-u { animation-name: ent-fade; animation-timing-function: ease-out; }
+.ent-fadeup .ent-u { animation-name: ent-fadeup; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.ent-pop .ent-u { animation-name: ent-pop; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
+.ent-blur .ent-u { animation-name: ent-blur; animation-timing-function: ease-out; }
+.ent-slide .ent-u { animation-name: ent-slide; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+/* Lineal y muy corta: con steps() el redondeo dejaba letras invisibles al final. */
+.ent-type .ent-u { animation-name: ent-type; animation-timing-function: linear; }
+.ent-zoom .ent-u { animation-name: ent-zoom; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@keyframes ent-fade { from { opacity: 0; } }
+@keyframes ent-fadeup { from { opacity: 0; transform: translateY(.45em); } }
+@keyframes ent-pop { from { opacity: 0; transform: scale(.3); } }
+@keyframes ent-blur { from { opacity: 0; filter: blur(.25em); } }
+@keyframes ent-slide { from { opacity: 0; transform: translateX(-1.2em) skewX(-12deg); } }
+@keyframes ent-type { from { opacity: 0; } }
+@keyframes ent-zoom { from { opacity: 0; transform: scale(2.2); } }
+/* Mientras se mide el tamaño, nada se mueve (si no, la letra se achica de más). */
+.tfx-m .ent-u { animation: none !important; }
+
+/* Palabra destacada */
+.kw-color .kw, .kw-color .kw .ent-u { color: var(--kw-c); }
+.kw-block .kw { background: var(--kw-c); color: #1b1000; padding: 0 .14em; text-shadow: none; }
+.kw-block .ent-wd.kw .ent-u { color: #1b1000; }
+.kw-glow .kw, .kw-glow .kw .ent-u { color: #fff; text-shadow: 0 0 .12em var(--kw-c), 0 0 .4em var(--kw-c), 0 0 .8em var(--kw-c) !important; }
+.kw-script .kw { font-family: var(--kw-f); color: var(--kw-c); font-size: 1.45em; line-height: .8; font-weight: 600; font-style: normal; text-transform: none; display: inline-block; transform: rotate(-3deg); }
+.kw-serif .kw { font-family: var(--kw-f); color: var(--kw-c); font-size: 1.35em; line-height: .9; font-weight: 600; font-style: italic; text-transform: none; text-shadow: 0 0 .3em color-mix(in srgb, var(--kw-c) 55%, transparent); }
+
+/* Palabra por palabra: cada golpe entra con un zoom corto. */
+.kin { animation: kin-in .32s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes kin-in { from { opacity: 0; transform: scale(1.35); } }
+/* Destacado con pantalla partida: mitad clara a la derecha y la letra se invierte sobre ella. */
+.kin-split { position: relative; isolation: isolate; color: #fff !important; text-shadow: none !important; }
+.kin-split::before { content: ''; position: absolute; z-index: -1; left: 50%; top: -3000px; width: 6000px; height: 6000px; background: #f5f5f5; }
+.kin-split .kin-t { mix-blend-mode: difference; }
+.tfx-m.kin, .tfx-m .kin { animation: none !important; }

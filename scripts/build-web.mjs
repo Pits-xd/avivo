@@ -12,11 +12,16 @@ import { join, relative, resolve } from 'node:path';
 const OUT = 'dist/web';
 await vite({ configFile: 'vite.web.config.ts', mode: 'web' });
 
-// Biblias incluidas (todas de dominio público o licencia abierta) + índice sin el texto.
+// Biblias incluidas: solo las de dominio público o licencia abierta + índice sin el texto.
+// Las que tienen permiso escrito ("Usada con permiso": RVR1960, NVI, NTV, LBLA, DHH, TLA) son para Avivo
+// instalado; la versión web es pública, así que quedan fuera hasta que Camilo confirme que el permiso la cubre.
 mkdirSync(join(OUT, 'bibles'), { recursive: true });
 const index = [];
+// Las de licencia abierta (CC) también dicen "usado con permiso": esas sí van.
+const withPermission = b => { const l = String(b.license ?? ''); return !/\bCC\b|dominio p|domínio p|public domain/i.test(l) && /con permiso|com permiss[aã]o|used by permission/i.test(l); };
 for (const f of readdirSync('resources/bibles').filter(f => f.endsWith('.json')).sort()) {
   const b = JSON.parse(readFileSync(join('resources/bibles', f), 'utf8'));
+  if (withPermission(b)) continue;
   const id = f.slice(0, -5);
   index.push({ id, abbr: b.abbr, name: b.name, lang: b.lang, license: b.license });
   writeFileSync(join(OUT, 'bibles', f), JSON.stringify({ ...b, id }));

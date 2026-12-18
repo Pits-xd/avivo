@@ -9,6 +9,9 @@ import { useShortcuts } from './Shortcuts';
 import { PlaylistPanel } from './Playlist';
 import { ThemesColumn } from './Themes';
 import { Modals } from './Modals';
+import { ChatAlerts, ChatDock } from '../chat/ChatDock';
+import { ScreensWatch } from './ScreensWatch';
+import { DevicesWatch } from './DevicesWatch';
 import { CountdownFloat, PreServiceAuto } from './Countdown';
 import { LowerThirdsFloat } from './LowerThirdsPanel';
 import { SalaProvider } from '../sala/host';
@@ -100,6 +103,7 @@ function dropLeft(box: HTMLElement | null, rects: { left: number; width: number 
 function Layout() {
   const op = useOp();
   const bus = useMacroBus();
+  const cols = useColumns();
   useShortcuts(op, bus.runKey);
   // Cada canción que sale al aire suma uso (la búsqueda sube las que se cantan).
   const liveIt = op.live.state.item;
@@ -127,6 +131,13 @@ function Layout() {
       <EscalarWatch />
       <EscalarMediaSync />
       <SetupWizard />
+      {/* Chat del culto (celulares y OBS): vive en la pestaña Chat de la columna 4; las alertas grandes siempre.
+          Si la columna 4 está oculta (o en la vista Bíblia, que no la muestra) queda la caja flotante de antes.
+          La versión web no tiene servidor. */}
+      {import.meta.env.MODE !== 'web' && <ChatAlerts />}
+      {import.meta.env.MODE !== 'web' && op.tab !== 'bible' && cols.hidden.includes('playlist') && <ChatDock />}
+      {import.meta.env.MODE !== 'web' && <DevicesWatch />}
+      {window.avivo && <ScreensWatch />}
       {op.toast && <div className="toast">{op.toast}{op.toastAction && <button className="btn xs toast-act" onClick={() => { op.toastAction!.run(); op.toastMsg(tr('Desfeito', 'Deshecho')); }}>{op.toastAction.label}</button>}</div>}
       <UpdateNotice />
       <WhatsNew />

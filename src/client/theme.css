@@ -3,6 +3,17 @@
 @import '@fontsource/montserrat/600.css';
 @import '@fontsource/montserrat/700.css';
 @import '@fontsource/montserrat/800.css';
+@import '@fontsource/montserrat/300.css';
+/* Letras de los temas listos (solo alfabeto latino: entran con la OTA y funcionan sin internet). */
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/archivo-black/latin-400.css';
+@import '@fontsource/bebas-neue/latin-400.css';
+@import '@fontsource/caveat/latin-600.css';
+@import '@fontsource/cormorant-garamond/latin-600-italic.css';
+@import '@fontsource/oswald/latin-300.css';
+@import '@fontsource/oswald/latin-600.css';
+@import '@fontsource/playfair-display/latin-500-italic.css';
+@import '@fontsource/playfair-display/latin-700.css';
 
 :root {
   --bg: #0b0f19;
@@ -314,8 +325,8 @@ textarea.input { height: auto; padding: 10px; resize: vertical; line-height: 1.5
 
 .bv-right { background: var(--k-26282d, #26282d); display: grid; grid-template-rows: 30px auto auto 1fr 26px; min-height: 0; position: relative; }
 .bv-top { display: flex; justify-content: center; gap: 30px; align-items: center; background: var(--k-1e2024, #1e2024); }
-.bv-top button { background: none; border: 0; color: var(--k-e6e8ec, #e6e8ec); cursor: pointer; font-size: 12.5px; padding: 3px 8px; border-radius: 4px; }
-.bv-top button.on, .bv-top button:hover { background: var(--k-33363d, #33363d); }
+.bv-top > button, .bv-top > .chat-top > button { background: none; border: 0; color: var(--k-e6e8ec, #e6e8ec); cursor: pointer; font-size: 12.5px; padding: 3px 8px; border-radius: 4px; }
+.bv-top > button.on, .bv-top > button:hover, .bv-top > .chat-top > button.on, .bv-top > .chat-top > button:hover { background: var(--k-33363d, #33363d); }
 .bv-books { display: grid; grid-template-columns: repeat(11, 1fr); gap: 1px; background: var(--k-1b1c20, #1b1c20); }
 .bv-book { aspect-ratio: 1.5; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; color: #fff; min-height: 52px; position: relative; }
 .bv-book b { font-size: clamp(16px, 1.9vw, 28px); font-weight: 400; line-height: 1; }
@@ -830,6 +841,15 @@ body.float-dragging iframe { pointer-events: none; }
 .col4-tabs button.on { color: #fff; border-bottom-color: var(--blue); }
 .col4-tabs .grow { flex: 1; }
 .col4 > .col5.embedded { flex: 1 1 0; min-height: 0; width: auto; border: 0; }
+/* Columna 4 con una pestaña a la vez (Culto | Rótulos | OBS | Temas | Chat), cada una a toda la altura. */
+.col4-tabs button { flex: 0 1 auto; min-width: 0; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.col4-badge { margin-left: 4px; background: #d9483b; color: #fff; border-radius: 9px; padding: 0 5px; font-size: 10px; }
+.col4-pane { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.col4 > .rdock.embedded, .col4 > .obsp.embedded { flex: 1 1 0; max-height: none; border-bottom: 0; }
+.obsp.embedded .obsp-body { flex: 1; }
+/* Tira de estado de OBS arriba de la columna 4 (mismo encabezado que el panel OBS). */
+.rdock-head.obs-strip { flex: none; cursor: pointer; border-bottom: 1px solid var(--k-1b1c20, #1b1c20); white-space: nowrap; }
+.obs-strip-scene { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* 1.8.9 · Panel rápido: pestañas Rótulos | Letras OBS; 14 estilos en grilla que se desplaza. */
 .rdock-head { cursor: default; }
 .rdock-caret { cursor: pointer; }
@@ -928,6 +948,17 @@ label.lk-sw { position: relative; display: flex !important; flex-direction: colu
 .stagenote-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .stagenote-x { color: #fdb913; }
 .stagenote-pop { left: auto; right: 0; width: 340px; padding: 8px; }
+/* Televisor con INJ TV: punto de estado + lo que muestra. */
+.tvbtn-btn { gap: 6px; display: flex; align-items: center; white-space: nowrap; height: 24px; padding: 0 10px; font-size: 12px; font-weight: 800; }
+.tvbtn-dot { width: 7px; height: 7px; border-radius: 7px; flex-shrink: 0; }
+.tvbtn-now { font-weight: 600; opacity: .75; }
+.tvbtn-pop { width: 380px; padding: 6px 8px; }
+.tvrow { display: grid; gap: 4px; padding: 6px 0; }
+.tvrow + .tvrow { border-top: 1px solid var(--k-3c4048, #3c4048); }
+.tvrow-head { gap: 6px; align-items: center; font-size: 12px; }
+.tvrow-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tvrow-vol { gap: 4px; align-items: center; font-size: 12px; }
+.tvrow-level { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; }
 
 /* Panel OBS arriba de la columna del culto (solo con el plugin conectado). */
 .obsp { flex: none; display: flex; flex-direction: column; max-height: 55%; min-height: 0; overflow: hidden; background: var(--k-26282d, #26282d); border-bottom: 1px solid var(--k-1b1c20, #1b1c20); }
@@ -958,3 +989,22 @@ label.lk-sw { position: relative; display: flex !important; flex-direction: colu
 .obs-rules td .select { width: 100%; }
 .obs-rules-k { white-space: nowrap; color: var(--muted); width: 1%; padding-right: 8px !important; }
 .select.obs-missing { border-color: #e5484d; color: #ff8a8e; }
+
+/* Música (lista de audios y YouTube) */
+.audio-panel.music { gap: 5px; }
+.audio-panel.drop { outline: 1px dashed var(--k-5b8def, #5b8def); outline-offset: -2px; }
+.music-top { display: flex; gap: 8px; align-items: stretch; }
+.music-yt { width: 160px; height: 90px; flex: none; background: #000; border-radius: 6px; }
+.music-yt.mini { width: 80px; height: 45px; }
+.music-yt.off { display: none; }
+.music-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.music-opts { gap: 10px; font-size: 11px; color: var(--k-9aa0aa, #9aa0aa); flex-wrap: wrap; }
+.music-opts label { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+.music-list { max-height: 150px; overflow: auto; border-top: 1px solid var(--k-1b1c20, #1b1c20); }
+.music-row { display: flex; align-items: center; gap: 6px; padding: 2px 4px; font-size: 11.5px; cursor: default; border-radius: 3px; }
+.music-row:hover { background: rgba(255, 255, 255, 0.04); }
+.music-row.cur { background: rgba(91, 141, 239, 0.16); }
+.music-row.err .name { color: #e06c6c; text-decoration: line-through; }
+.music-row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music-row .mono { width: 18px; text-align: right; }
+.tbtn.xs { padding: 0 5px; font-size: 10.5px; min-height: 18px; }

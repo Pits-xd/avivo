@@ -37,3 +37,9 @@ simple = { limit = 40, period = 60 }
 name = "LIMITE_BIBLIA"
 namespace_id = "2202"
 simple = { limit = 120, period = 60 }
+
+# Asistencia por internet (/att/v1 en att.js): cada toque del celular y la lectura de Avivo cada 4 s.
+[[ratelimits]]
+name = "LIMITE_ASSIST"
+namespace_id = "2203"
+simple = { limit = 240, period = 60 }

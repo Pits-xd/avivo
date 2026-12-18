@@ -10,7 +10,9 @@ import './media-lib.css';
 import { openMenu } from './ContextMenu';
 import { removeEntry, playlistMenu, moreItems } from './menus';
 import { RotulosDock } from './RotulosDock';
-import { ObsPanel } from './ObsPanel';
+import { ObsPanel, ObsStrip } from './ObsPanel';
+import { useObs } from '../ws';
+import { ChatPanel, OPEN_CHAT_EVENT, useChatUnread } from '../chat/ChatDock';
 import { ThemesColumn } from './Themes';
 import { useColumns } from './columnsStore';
 import { EscalarBanner } from '../escalar/EscalarWatch';
@@ -22,41 +24,65 @@ export const PL_DRAG = 'application/x-avivo-entry';
 
 const TAB_KEY = 'avivo.col4.tab';
 
+const HAS_CHAT = import.meta.env.MODE !== 'web';
+type Col4Tab = 'culto' | 'rotulos' | 'obs' | 'temas' | 'chat';
+const TABS: Col4Tab[] = ['culto', 'rotulos', 'obs', 'temas', 'chat'];
+
 /**
- * Columna 4: rótulos arriba y, abajo, pestañas Culto | Temas (los temas viven aquí como pestaña; si se prende
- * la columna "Temas" en Ventanas, la pestaña se quita para no tener dos veces lo mismo).
+ * Columna 4: una pestaña a la vez, a toda la altura: Culto | Rótulos | OBS (con el plugin conectado) |
+ * Temas (si la columna "Temas" está oculta, para no tenerlos dos veces) | Chat (no en la versión web).
+ * Con OBS conectado, arriba queda fija una tira con el estado (al aire, REC, escena).
  */
 export function PlaylistPanel() {
   const cols = useColumns();
+  const obs = useObs();
+  const unread = useChatUnread();
   const themesCol = !cols.hidden.includes('themes');
-  const [tab, setTab] = useState<'culto' | 'temas'>(() => { try { return localStorage.getItem(TAB_KEY) === 'temas' ? 'temas' : 'culto'; } catch { return 'culto'; } });
-  const go = (k: 'culto' | 'temas') => { setTab(k); try { localStorage.setItem(TAB_KEY, k); } catch { /* sin almacenamiento */ } };
-  const showThemes = !themesCol && tab === 'temas';
+  const [tab, setTab] = useState<Col4Tab>(() => { try { const v = localStorage.getItem(TAB_KEY) as Col4Tab; return TABS.includes(v) ? v : 'culto'; } catch { return 'culto'; } });
+  const go = (k: Col4Tab) => { setTab(k); try { localStorage.setItem(TAB_KEY, k); } catch { /* sin almacenamiento */ } };
+  // La pestaña guardada puede no estar disponible ahora (OBS desconectado, columna Temas visible): se muestra Culto
+  // sin borrar la elección, así vuelve sola cuando OBS se conecte.
+  const ok = (k: Col4Tab) => (k === 'obs' ? obs.connected : k === 'temas' ? !themesCol : k === 'chat' ? HAS_CHAT : true);
+  const cur: Col4Tab = ok(tab) ? tab : 'culto';
   // Abrir el editor de temas (menú, atajos) muestra la pestaña Temas, que es donde vive el editor.
   useEffect(() => {
     const h = () => { if (!themesCol) go('temas'); };
     window.addEventListener('avivo:open-themes', h);
     return () => window.removeEventListener('avivo:open-themes', h);
   }, [themesCol]);
+  // Un clic en la alerta del chat abre la pestaña Chat.
+  useEffect(() => {
+    if (!HAS_CHAT) return;
+    const h = () => go('chat');
+    window.addEventListener(OPEN_CHAT_EVENT, h);
+    return () => window.removeEventListener(OPEN_CHAT_EVENT, h);
+  }, []);
+  const btn = (k: Col4Tab, label: string) => ok(k) && (
+    <button className={cur === k ? 'on' : ''} onClick={() => go(k)}>{label}{k === 'chat' && cur !== 'chat' && unread > 0 && <span className="col4-badge">{unread}</span>}</button>
+  );
   return (
     <div className="col4">
-      <ObsPanel />
-      <RotulosDock />
-      {!themesCol && (
-        <div className="col4-tabs">
-          <button className={tab === 'culto' ? 'on' : ''} onClick={() => go('culto')}>{tr('Culto', 'Culto')}</button>
-          <button className={tab === 'temas' ? 'on' : ''} onClick={() => go('temas')}>{tr('Temas', 'Temas')}</button>
-          <span className="grow" />
-          <PanelHandle id="playlist" />
-        </div>
-      )}
-      {showThemes ? <ThemesColumn embedded /> : <CultoList handle={themesCol} />}
+      <ObsStrip onOpen={() => go('obs')} />
+      <div className="col4-tabs">
+        {btn('culto', tr('Culto', 'Culto'))}
+        {btn('rotulos', tr('Rótulos', 'Rótulos'))}
+        {btn('obs', 'OBS')}
+        {btn('temas', tr('Temas', 'Temas'))}
+        {btn('chat', tr('Chat', 'Chat'))}
+        <span className="grow" />
+        <PanelHandle id="playlist" />
+      </div>
+      {cur === 'culto' && <div className="col4-pane"><CultoList /></div>}
+      {cur === 'rotulos' && <RotulosDock embedded />}
+      {cur === 'obs' && <ObsPanel embedded />}
+      {cur === 'temas' && <ThemesColumn embedded />}
+      {cur === 'chat' && <ChatPanel />}
     </div>
   );
 }
 
 /** El culto de hoy con pestañas Letras | Medios. */
-function CultoList({ handle }: { handle: boolean }) {
+function CultoList() {
   const op = useOp();
   const [drag, setDrag] = useState<number | null>(null);
   const [filter, setFilter] = useState<'letras' | 'medios'>('letras');
@@ -138,7 +164,6 @@ function CultoList({ handle }: { handle: boolean }) {
           {!op.playlist.id && <option value="">{op.playlist.name}</option>}
           {op.playlists.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
         </select>
-        {handle && <PanelHandle id="playlist" />}
       </div>
       <EscalarBanner />
       <div className="notes-head" onClick={() => setShowNotes(v => !v)}>✎ {tr('Anotações', 'Anotaciones')} {op.playlist.notes ? '•' : ''}</div>

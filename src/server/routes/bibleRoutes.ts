@@ -2,6 +2,7 @@ import multer from 'multer';
 import { join, resolve } from 'node:path';
 import type { RouteModule } from '../server';
 import { Bibles } from '../bibles';
+import { fetchMissingBibles } from '../remoteBibles';
 import { ApiBible, isApiId } from '../apiBible';
 import { resolveRef } from '../../shared/bible/reference';
 import { parseReference } from '../../shared/bible/reference';
@@ -9,7 +10,11 @@ import { versesToSlides } from '../../shared/bible/slides';
 import { parseOpenSong, parseZefania } from '../../shared/bible/importers';
 
 export const bibleRoutes: RouteModule = (app, { opts }) => {
-  const bibles = new Bibles(join(opts.resourcesDir ?? resolve('resources'), 'bibles'), join(opts.root, 'bibles'));
+  const builtin = join(opts.resourcesDir ?? resolve('resources'), 'bibles');
+  const fromNet = join(opts.root, 'bibles-rede');
+  const bibles = new Bibles([builtin, fromNet], join(opts.root, 'bibles'));
+  // Las Biblias con permiso que no vinieron en el instalador se bajan del servidor de Avivo (la OTA no trae resources/).
+  if (!process.env.VITEST) void fetchMissingBibles([builtin, fromNet], fromNet).then(ids => { if (ids.length) console.log(`[bibles] bajadas: ${ids.join(', ')}`); });
   // Biblias con derechos por internet (API.Bible): NAA, ARA, ARC, NVT, NVI. La estructura de capítulos sale de una Biblia incluida en portugués.
   const online = new ApiBible(opts.root, () => bibles.get('blivre') ?? bibles.get('nbv-pt'));
   const up = multer({ storage: multer.memoryStorage(), limits: { fileSize: 60 * 1024 * 1024 } });

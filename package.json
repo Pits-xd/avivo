@@ -1,6 +1,6 @@
 {
   "name": "avivo",
-  "version": "2.2.2",
+  "version": "2.4.6",
   "description": "Avivo - proyección para la Igreja do Nome de Jesus",
   "main": "dist/electron/main.cjs",
   "scripts": {
@@ -20,7 +20,15 @@
   "license": "GPL-3.0-only",
   "type": "module",
   "dependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
     "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@ghostery/adblocker-electron": "^2.20.3",
     "@stagetimerio/grandiose": "^0.2.1",
     "express": "^5.3.0",
     "fast-xml-parser": "^5.12.1",
@@ -91,7 +99,8 @@
       "icon": "build/icon-mac.png",
       "identity": null,
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Avivo usa el micrófono para la Lectura por voz: pasa los versículos escuchando a quien lee."
+        "NSMicrophoneUsageDescription": "Avivo usa el micrófono para la Lectura por voz: pasa los versículos escuchando a quien lee.",
+        "NSCameraUsageDescription": "Avivo usa la cámara solo si eliges un fondo de cámara en el Estudio de fondos."
       }
     },
     "win": {

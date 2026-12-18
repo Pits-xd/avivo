@@ -11,8 +11,14 @@ import { Stage1080 } from '../outputs/Stage1080';
 import { initialState } from '../../shared/live';
 import {
   fullTheme, newTheme, setThemeDefault, dropThemeFromDefaults, themeFromSettings, uniqueThemeName,
-  type Theme, type ThemeDefaults, type Align, type VAlign,
+  type Theme, type ThemeDefaults, type Align, type VAlign, type EnterId, ENTERS, FONTS,
 } from '../../shared/theme';
+
+const ENTER_NAME: Record<EnterId, () => string> = {
+  fade: () => tr('Aparecer', 'Aparecer'), fadeup: () => tr('Subir suave', 'Subir suave'), pop: () => tr('Saltar', 'Saltar'),
+  blur: () => tr('Desfoque', 'Desenfoque'), slide: () => tr('Entrar de lado', 'Entrar de lado'), type: () => tr('Máquina de escrever', 'Máquina de escribir'),
+  zoom: () => tr('Zoom', 'Zoom'),
+};
 import type { Background as Bg, LiveItem, LiveState } from '../../shared/types';
 import './theme-editor.css';
 import { FontPicker } from './FontPicker';
@@ -290,6 +296,33 @@ export function ThemeEditor({ onClose, startNew, startId }: { onClose: () => voi
                         <Num label={tr('Velocidade', 'Velocidad')} v={x.fx.speed} min={0.2} max={3} step={0.1} on={n => edit(t => { t.text.fx!.speed = n; })} />
                         <Num label={tr('Seguir música', 'Seguir música')} v={x.fx.music} min={0} max={1} step={0.05} on={n => edit(t => { t.text.fx!.music = n; })} />
                         <Color label={tr('Destaque', 'Acento')} v={x.fx.color} on={c => edit(t => { t.text.fx!.color = c; })} />
+                      </>}
+                    </Grp>
+                    <Grp title={tr('Entrada animada', 'Entrada animada')} on={!!x.enter} set={b => edit(t => { if (b) t.text.enter = { id: 'fadeup', by: 'word', speed: 1 }; else delete t.text.enter; })}>
+                      {x.enter && <>
+                        <label className="te-row"><span>{tr('Efeito', 'Efecto')}</span>
+                          <select value={x.enter.id} onChange={e => edit(t => { t.text.enter!.id = e.target.value as EnterId; })}>
+                            {ENTERS.map(id => <option key={id} value={id}>{ENTER_NAME[id]()}</option>)}
+                          </select></label>
+                        <Seg v={x.enter.by} opts={[['line', tr('Linha', 'Línea')], ['word', tr('Palavra', 'Palabra')], ['char', tr('Letra', 'Letra')]]} on={v => edit(t => { t.text.enter!.by = v; })} />
+                        <Num label={tr('Velocidade', 'Velocidad')} v={x.enter.speed} min={0.3} max={3} step={0.1} on={n => edit(t => { t.text.enter!.speed = n; })} />
+                      </>}
+                    </Grp>
+                    <Grp title={tr('Palavra destacada (*assim*)', 'Palabra destacada (*así*)')} on={!!x.kw} set={b => edit(t => { if (b) t.text.kw = { style: 'color', color: '#ffd77a' }; else delete t.text.kw; })}>
+                      {x.kw && <>
+                        <Seg v={x.kw.style} opts={[['color', tr('Cor', 'Color')], ['block', tr('Bloco', 'Bloque')], ['glow', 'Neon'], ['serif', tr('Itálica', 'Itálica')], ['script', tr('À mão', 'A mano')]]} on={v => edit(t => { t.text.kw!.style = v; if (v === 'script' && !t.text.kw!.font) t.text.kw!.font = 'Caveat'; if (v === 'serif' && !t.text.kw!.font) t.text.kw!.font = 'Cormorant Garamond'; })} />
+                        <Color label={tr('Cor', 'Color')} v={x.kw.color} on={c => edit(t => { t.text.kw!.color = c; })} />
+                        <label className="te-row"><span>{tr('Letra', 'Letra')}</span>
+                          <select value={x.kw.font ?? ''} onChange={e => edit(t => { if (e.target.value) t.text.kw!.font = e.target.value; else delete t.text.kw!.font; })}>
+                            <option value="">{tr('A do tema', 'La del tema')}</option>
+                            {FONTS.map(f => <option key={f} value={f}>{f}</option>)}
+                          </select></label>
+                      </>}
+                    </Grp>
+                    <Grp title={tr('Palavra por palavra', 'Palabra por palabra')} on={!!x.kinetic} set={b => edit(t => { if (b) t.text.kinetic = { beatMs: 700, split: true }; else delete t.text.kinetic; })}>
+                      {x.kinetic && <>
+                        <Num label={tr('Tempo por palavra (ms)', 'Tiempo por palabra (ms)')} v={x.kinetic.beatMs} min={250} max={2000} step={50} on={n => edit(t => { t.text.kinetic!.beatMs = n; })} />
+                        <label className="te-row"><span>{tr('Tela partida no destaque', 'Pantalla partida en el destacado')}</span><input type="checkbox" checked={x.kinetic.split} onChange={e => edit(t => { t.text.kinetic!.split = e.target.checked; })} /></label>
                       </>}
                     </Grp>
                   </>}

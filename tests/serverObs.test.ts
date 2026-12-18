@@ -107,14 +107,16 @@ describe('server: plugin de OBS', () => {
     expect(op.obs.at(-1)?.state).toBeNull();
   });
 
-  it('un plugin nuevo reemplaza al anterior (código 4002)', async () => {
+  it('un plugin nuevo no cierra al anterior ni le quita las órdenes', async () => {
     const { port } = await start();
     const { op, pl } = await withPlugin(port);
     const pl2 = connect(port, 'role=obsplugin');
-    await until(() => pl.code() === 4002);
     await until(() => pl2.msgs.length > 0);
     op.send({ type: 'obs.cmd', id: 'x1', cmd: { t: 'scene', name: 'CAMERA' } });
-    await until(() => pl2.of('obs.cmd').length === 1);
+    await until(() => pl.of('obs.cmd').length === 1);
+    await wait(50);
+    expect(pl2.of('obs.cmd')).toHaveLength(0);
+    expect([pl.code(), pl2.code()]).toEqual([null, null]);
     expect(op.obs.at(-1)?.connected).toBe(true);
   });
 

@@ -4,6 +4,8 @@ import type { MediaAction, MediaState } from '../../shared/types';
 import { mediaPosMs } from '../../shared/media';
 import { serverNow } from '../ws';
 import { registerAudioSource } from '../backgrounds/audioLevel';
+import { ytIdOf } from '../../shared/youtube';
+import { YouTubeVideo } from './YouTubeVideo';
 
 /** Diferencia tolerada antes de corregir la posición (más chico = saltos visibles). */
 const DRIFT_S = 0.35;
@@ -33,7 +35,12 @@ if (typeof window !== 'undefined') {
  * `sound`: solo una pantalla suena (el proyector); las demás van mudas para no duplicar el audio.
  * `report`: la pantalla que avisa la duración del archivo (el monitor del operador, que sí puede mandar comandos).
  */
-export function MediaVideo({ url, media, sound, report }: { url: string; media: MediaState; sound: boolean; report?: (a: MediaAction) => void }) {
+export function MediaVideo(props: { url: string; media: MediaState; sound: boolean; report?: (a: MediaAction) => void }) {
+  // Link de YouTube ('yt:<id>'): mismo reproductor, otro motor.
+  return ytIdOf(props.url) ? <YouTubeVideo {...props} /> : <FileVideo {...props} />;
+}
+
+function FileVideo({ url, media, sound, report }: { url: string; media: MediaState; sound: boolean; report?: (a: MediaAction) => void }) {
   const ref = useRef<HTMLVideoElement>(null);
   const mediaRef = useRef(media);
   mediaRef.current = media;

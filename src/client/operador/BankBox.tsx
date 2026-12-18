@@ -4,7 +4,12 @@ import { useOp } from './ctx';
 import { tr } from '../i18n';
 import { BankAdminBox } from './BankAdminMenu';
 
-interface BankStatus { url: string; at: number | null; ok: boolean; error?: string; version: number | null; count: number; name: string | null; updatedAt: number | null }
+interface OneBank { url: string; at: number | null; ok: boolean; error?: string; version: number | null; count: number; name: string | null; updatedAt: number | null }
+/** Los campos sueltos son los del banco en portugués; `es` el de español y `langs` cuáles recibe esta compu. */
+interface BankStatus extends OneBank { langs?: { pt: boolean; es: boolean }; es?: OneBank }
+
+const summary = (b: OneBank | undefined) =>
+  b?.count ? `${b.name ?? tr('Banco', 'Banco')} v${b.version} · ${b.count} ${tr('músicas', 'canciones')}` : tr('Sem banco ainda', 'Sin banco todavía');
 
 const when = (ms: number | null) => (ms ? new Date(ms).toLocaleString() : '—');
 
@@ -16,10 +21,11 @@ export function BankBox() {
   const op = useOp();
   const [st, setSt] = useState<BankStatus | null>(null);
   const [url, setUrl] = useState('');
+  const [urlEs, setUrlEs] = useState('');
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    pinFetch('/api/bank').then(r => r.json()).then((s: BankStatus) => { setSt(s); setUrl(s.url); }).catch(() => {});
+    pinFetch('/api/bank').then(r => r.json()).then((s: BankStatus) => { setSt(s); setUrl(s.url); setUrlEs(s.es?.url ?? ''); }).catch(() => {});
   }, []);
 
   const run = async (path: string, body?: unknown) => {
@@ -29,7 +35,8 @@ export function BankBox() {
       const s = (await r.json()) as BankStatus;
       setSt(s);
       await op.reloadSongs();
-      op.toastMsg(s.ok ? `${tr('Banco atualizado', 'Banco actualizado')}: ${s.count} ${tr('músicas', 'canciones')}` : (s.error ?? tr('Erro', 'Error')));
+      const n = (s.langs?.pt === false ? 0 : s.count ?? 0) + (s.langs?.es ? s.es?.count ?? 0 : 0);
+      op.toastMsg(s.ok !== false ? `${tr('Banco atualizado', 'Banco actualizado')}: ${n} ${tr('músicas', 'canciones')}` : (s.error ?? tr('Erro', 'Error')));
     } finally { setBusy(false); }
   };
 
@@ -40,17 +47,33 @@ export function BankBox() {
         {tr('As letras do banco chegam sozinhas e não se misturam com as suas: se você editar uma, fica uma cópia sua.',
           'Las letras del banco llegan solas y no se mezclan con las tuyas: si editas una, queda una copia tuya.')}
       </div>
+      <div className="col" style={{ gap: 3, fontSize: 11.5 }}>
+        {([['pt', tr('Músicas em português', 'Canciones en portugués'), st ?? undefined] as const, ['es', tr('Músicas em espanhol', 'Canciones en español'), st?.es] as const]).map(([lang, label, b]) => (
+          <label key={lang} className="row" style={{ gap: 6, cursor: 'pointer' }}>
+            <input type="checkbox" disabled={busy || !st} checked={st?.langs?.[lang] ?? lang === 'pt'}
+              onChange={e => run('/api/bank/langs', { [lang]: e.target.checked })} />
+            <span>{label}</span>
+            <span className="dim">· {summary(b)}</span>
+          </label>
+        ))}
+      </div>
+      {st?.langs?.es && (
+        <div className="row" style={{ gap: 6 }}>
+          <input className="input xs grow" placeholder={tr('Link do Google Drive do banco em espanhol', 'Enlace de Google Drive del banco en español')} value={urlEs} onChange={e => setUrlEs(e.target.value)} />
+          <button className="btn xs" disabled={busy || urlEs.trim() === (st?.es?.url ?? '')} onClick={() => run('/api/bank', { url: urlEs, lang: 'es' })}>{tr('Salvar', 'Guardar')}</button>
+        </div>
+      )}
       <div className="row" style={{ gap: 6 }}>
         <input className="input xs grow" placeholder={tr('Link do Google Drive do banco', 'Enlace de Google Drive del banco')} value={url} onChange={e => setUrl(e.target.value)} />
         <button className="btn xs" disabled={busy || url.trim() === (st?.url ?? '')} onClick={() => run('/api/bank', { url })}>{tr('Salvar', 'Guardar')}</button>
       </div>
       <div className="row" style={{ gap: 8, fontSize: 11.5 }}>
         <span className={st?.ok ? '' : 'warn-text'}>
-          {st?.count ? `${st.name ?? tr('Banco', 'Banco')} v${st.version} · ${st.count} ${tr('músicas', 'canciones')}` : tr('Sem banco ainda', 'Sin banco todavía')}
+          {summary(st ?? undefined)}
         </span>
         <span className="dim">· {mine} {tr('suas', 'tuyas')}</span>
         <span className="grow" />
-        <button className="btn xs" disabled={busy || !st?.url} onClick={() => run('/api/bank/sync')}>{busy ? '…' : tr('Atualizar agora', 'Actualizar ahora')}</button>
+        <button className="btn xs" disabled={busy || !(st?.url || (st?.langs?.es && st?.es?.url))} onClick={() => run('/api/bank/sync')}>{busy ? '…' : tr('Atualizar agora', 'Actualizar ahora')}</button>
       </div>
       <div className="dim" style={{ fontSize: 11 }}>
         {tr('Última verificação', 'Última revisión')}: {when(st?.at ?? null)}{st?.error ? ` · ${st.error}` : ''}

@@ -1,5 +1,6 @@
 import { MultiviewPanel, StreamDeckPanel, LowerThirdsPanel, LinksPanel, NdiPanel, ToolsPanel, MediaPanel, VersionPanel, SalaPanel, EscalarPanel, AnnounceDialog, CustomMessageDialog, CountdownDialog } from './lazy';
 import { setFloatOpen } from './FloatWindow';
+import { AssistenciaPanel } from './Assistencia';
 import { useEffect, useState } from 'react';
 import { useOp } from './ctx';
 import { api } from '../api';
@@ -59,6 +60,15 @@ function Remote() {
       <div>{t.top.pin}: <b style={{ fontSize: 26, letterSpacing: '.2em', color: 'var(--gold)' }}>{info.pin}</b></div>
       <div className="muted">{tr('Escaneie o QR com a câmera do celular (mesmo Wi-Fi): entra direto, sem digitar o PIN. Dá para buscar músicas, Bíblia, fotos, vídeos e fundos.', 'Escanea el QR con la cámara del celular (mismo Wi-Fi): entra directo, sin escribir el PIN. Se pueden buscar canciones, Biblia, fotos, videos y fondos.')}</div>
       <div className="dim">{sala.lanRemotes ? `${sala.lanRemotes} ${sala.lanRemotes === 1 ? tr('celular conectado', 'celular conectado') : tr('celulares conectados', 'celulares conectados')}` : tr('Nenhum celular conectado', 'Ningún celular conectado')}</div>
+      {(info as { chatPin?: string }).chatPin && (
+        <div className="row" style={{ gap: 10, alignItems: 'center', borderTop: '1px solid var(--line)', paddingTop: 8, marginTop: 4, textAlign: 'left' }}>
+          <img src={(info as { chatQr?: string }).chatQr} alt="QR" style={{ width: 96, borderRadius: 6, background: '#fff' }} />
+          <div className="col" style={{ gap: 2 }}>
+            <div>{tr('PIN só chat', 'PIN solo chat')}: <b style={{ fontSize: 20, letterSpacing: '.15em' }}>{(info as { chatPin?: string }).chatPin}</b></div>
+            <div className="muted" style={{ fontSize: 12 }}>{tr('Para quem só precisa falar com o operador (pastor, louvor): entra no mesmo link, vê só o chat e não mexe na projeção.', 'Para quien solo necesita hablar con el operador (pastor, alabanza): entra al mismo link, ve solo el chat y no toca la proyección.')}</div>
+          </div>
+        </div>
+      )}
       <div className="dim" style={{ fontSize: 11 }}>OBS: {info.lanUrl}/obs</div>
     </div>
   );
@@ -67,8 +77,8 @@ function Remote() {
 export function Modals() {
   const op = useOp();
   if (!op.modal) return null;
-  const title = { multiview: 'Multiview', streamdeck: tr('Stream Deck / Companion (API)', 'Stream Deck / Companion (API)'), lowerthirds: tr('Rótulos para a transmissão', 'Rótulos para la transmisión'), tools: tr('Ferramentas e configurações', 'Herramientas y configuración'), media: tr('Fundos e gerador', 'Fondos y generador'), shortcuts: tr('Atalhos de teclado', 'Atajos de teclado'), remote: t.top.remote, plays: tr('Músicas tocadas', 'Canciones tocadas'), ndi: tr('Saídas NDI', 'Salidas NDI'), version: tr('Novidades e versão', 'Novedades y versión'), sala: tr('Controle pela internet', 'Control por internet'), escalar: tr('Escalar — cultos do organizador', 'Escalar — cultos del organizador'), announce: tr('Apresentar avisos', 'Presentar anuncios'), custommsg: tr('Mensagem personalizada', 'Mensaje personalizado'), countdown: tr('Contagem regressiva', 'Cuenta regresiva'), links: tr('Links na rede (projeção, palco, texto, imagens, vídeos)', 'Links en la red (proyección, escenario, texto, imágenes, videos)') }[op.modal];
-  const wide = op.modal === 'tools' || op.modal === 'media' || op.modal === 'plays' || op.modal === 'ndi' || op.modal === 'links' || op.modal === 'lowerthirds';
+  const title = { attendance: tr('Assistência', 'Asistencia'), multiview: 'Multiview', streamdeck: tr('Stream Deck / Companion (API)', 'Stream Deck / Companion (API)'), lowerthirds: tr('Rótulos para a transmissão', 'Rótulos para la transmisión'), tools: tr('Ferramentas e configurações', 'Herramientas y configuración'), media: tr('Fundos e gerador', 'Fondos y generador'), shortcuts: tr('Atalhos de teclado', 'Atajos de teclado'), remote: t.top.remote, plays: tr('Músicas tocadas', 'Canciones tocadas'), ndi: tr('Saídas NDI', 'Salidas NDI'), version: tr('Novidades e versão', 'Novedades y versión'), sala: tr('Controle pela internet', 'Control por internet'), escalar: tr('Escalar — cultos do organizador', 'Escalar — cultos del organizador'), announce: tr('Apresentar avisos', 'Presentar anuncios'), custommsg: tr('Mensagem personalizada', 'Mensaje personalizado'), countdown: tr('Contagem regressiva', 'Cuenta regresiva'), links: tr('Links na rede (projeção, palco, texto, imagens, vídeos)', 'Links en la red (proyección, escenario, texto, imágenes, videos)') }[op.modal];
+  const wide = op.modal === 'tools' || op.modal === 'media' || op.modal === 'plays' || op.modal === 'attendance' || op.modal === 'ndi' || op.modal === 'links' || op.modal === 'lowerthirds';
   return (
     <div className="modal-bg" onMouseDown={() => op.setModal(null)}>
       <div className="modal" style={{ width: op.modal === 'lowerthirds' || op.modal === 'countdown' || op.modal === 'streamdeck' || op.modal === 'multiview' ? 'min(900px, 96vw)' : op.modal === 'ndi' ? 'min(1040px, 96vw)' : wide || op.modal === 'sala' || op.modal === 'escalar' || op.modal === 'announce' ? 'min(560px, 94vw)' : op.modal === 'custommsg' ? 'min(640px, 94vw)' : 420, height: wide ? '86vh' : undefined, display: 'flex', flexDirection: 'column' }} onMouseDown={e => e.stopPropagation()}>
@@ -78,6 +88,7 @@ export function Modals() {
           {op.modal === 'media' && <MediaPanel />}
           {op.modal === 'remote' && <div className="body"><Remote /></div>}
           {op.modal === 'plays' && <div className="body"><Plays /></div>}
+          {op.modal === 'attendance' && <AssistenciaPanel />}
           {op.modal === 'ndi' && <NdiPanel />}
           {op.modal === 'links' && <LinksPanel />}
           {op.modal === 'lowerthirds' && <LowerThirdsPanel />}

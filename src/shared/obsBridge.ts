@@ -35,6 +35,10 @@ export interface ObsInfo {
   state: ObsState | null;
   /** settings.obsAuto.on: el dock de OBS y el Operador muestran el mismo interruptor. */
   autoOn: boolean;
+  /** Cuántos OBS hay conectados. Lo demás de aquí es del principal, el único que recibe las órdenes. */
+  count?: number;
+  /** El principal está en la PC de Avivo. */
+  local?: boolean;
 }
 
 export type ObsCmd =

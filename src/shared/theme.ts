@@ -26,6 +26,58 @@ export interface ThemeText {
   margin: { x: number; top: number; bottom: number };
   /** Estilo animado de la letra (solo proyector y NDI). Sin él, la letra va quieta como siempre. */
   fx?: ThemeFx;
+  /** Entrada animada al cambiar de diapositiva (solo proyector y NDI). */
+  enter?: ThemeEnter;
+  /** Cómo se ve la palabra destacada (*palabra* en la letra). Sin él, se ve igual que el resto. */
+  kw?: ThemeKeyword;
+  /** Palabra por palabra: la diapositiva sale en golpes de 1 o 2 palabras gigantes (solo proyector y NDI). */
+  kinetic?: ThemeKinetic;
+}
+
+export type EnterId = 'fade' | 'fadeup' | 'pop' | 'blur' | 'slide' | 'type' | 'zoom';
+export type EnterBy = 'line' | 'word' | 'char';
+export interface ThemeEnter { id: EnterId; by: EnterBy; /** 0.3..3: más alto, más rápido. */ speed: number }
+export const ENTERS: EnterId[] = ['fade', 'fadeup', 'pop', 'blur', 'slide', 'type', 'zoom'];
+
+export type KeywordStyle = 'color' | 'block' | 'glow' | 'script' | 'serif';
+export interface ThemeKeyword { style: KeywordStyle; color: string; /** Letra propia de la palabra (vacío = la del tema). */ font?: string }
+
+export interface ThemeKinetic { /** ms por golpe. */ beatMs: number; /** Pantalla partida negro/blanco en la palabra destacada. */ split: boolean }
+
+/** Tramos de una línea: texto normal y *destacado*. */
+export interface KwPart { text: string; kw: boolean }
+/** Parte una línea en tramos normales y destacados (*así*). Un asterisco sin cerrar queda como texto. */
+export function kwParts(line: string): KwPart[] {
+  const out: KwPart[] = [];
+  const re = /\*([^*\n]+)\*/g;
+  let last = 0;
+  for (let m = re.exec(line); m; m = re.exec(line)) {
+    if (m.index > last) out.push({ text: line.slice(last, m.index), kw: false });
+    out.push({ text: m[1], kw: true });
+    last = m.index + m[0].length;
+  }
+  if (last < line.length) out.push({ text: line.slice(last), kw: false });
+  return out.length ? out : [{ text: line, kw: false }];
+}
+/** La línea sin las marcas de destacado (para el palco, el celular, la búsqueda…). */
+export const stripKw = (s: string) => s.replace(/\*([^*\n]+)\*/g, '$1');
+
+/** Golpes de "palabra por palabra": 1 palabra, o 2 si la primera es corta (de, o, é…). El destacado va solo. */
+export function kineticBeats(lines: string[]): { words: string; kw: boolean }[] {
+  const toks: { w: string; kw: boolean }[] = [];
+  for (const line of lines) for (const p of kwParts(line)) for (const w of p.text.split(/\s+/)) {
+    if (!w) continue;
+    // Puntuación suelta (la coma después de un *destacado*) se pega a la palabra anterior: nunca sale sola.
+    if (!/[\p{L}\p{N}]/u.test(w) && toks.length) toks[toks.length - 1].w += w;
+    else toks.push({ w, kw: p.kw });
+  }
+  const out: { words: string; kw: boolean }[] = [];
+  for (let i = 0; i < toks.length;) {
+    const a = toks[i], b = toks[i + 1];
+    if (!a.kw && b && !b.kw && a.w.replace(/[^\p{L}]/gu, '').length <= 3) { out.push({ words: `${a.w} ${b.w}`, kw: false }); i += 2; }
+    else { out.push({ words: a.w, kw: a.kw }); i += 1; }
+  }
+  return out;
 }
 
 /** Estilo animado: id del catálogo (src/client/outputs/textfx/catalog.ts) y sus 4 ajustes. */
@@ -73,7 +125,7 @@ export const DEFAULT_TEXT: ThemeText = {
 };
 export const DEFAULT_FOOTER: ThemeFooter = { show: true, color: '#ffffff', size: 36, align: 'right' };
 
-export const FONTS = ['Montserrat', 'Arial', 'Helvetica', 'Georgia', 'Times New Roman', 'Verdana', 'Trebuchet MS', 'Impact', 'Tahoma', 'Courier New'];
+export const FONTS = ['Montserrat', 'Anton', 'Archivo Black', 'Bebas Neue', 'Caveat', 'Cormorant Garamond', 'Oswald', 'Playfair Display', 'Arial', 'Helvetica', 'Georgia', 'Times New Roman', 'Verdana', 'Trebuchet MS', 'Impact', 'Tahoma', 'Courier New'];
 
 /** Completa un tema guardado (quizás de una versión vieja, con campos de menos) con los valores por defecto. */
 export function fullTheme(t: Partial<Theme> & { id: string; name: string }): Theme {

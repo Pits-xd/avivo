@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { stripKw } from '../../shared/theme';
 import { useLive } from '../ws';
 import { t } from '../i18n';
 import { APP_NAME } from '../../shared/brand';
@@ -62,7 +63,7 @@ export function Remote() {
       </div>
       <div className="box" style={{ minHeight: 120 }}>
         <div className="row"><span className="sect-title grow">{item?.title ?? t.panes.nothingLive}</span>{item && <span className="dim">{state.index + 1}/{item.slides.length}</span>}</div>
-        <div style={{ marginTop: 8, fontSize: 17, fontWeight: 600, whiteSpace: 'pre-line' }}>{cur?.lines.join('\n') ?? ''}</div>
+        <div style={{ marginTop: 8, fontSize: 17, fontWeight: 600, whiteSpace: 'pre-line' }}>{stripKw(cur?.lines.join('\n') ?? '')}</div>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.4fr', gap: 10 }}>
         <button className="btn" style={big} onClick={() => send({ t: 'prev' })}>◀</button>

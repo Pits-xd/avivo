@@ -109,5 +109,5 @@ export async function fromImage(file: File, looks: EstItem[]) {
   const { frames, thumb } = await framesOf(file);
   const feat = analyze(frames);
   const cols = imagePalette(feat.palette);
-  return { thumb, pal: imgPalId(cols), colors: cols, looks: await rankLooks(feat, cols, looks) };
+  return { thumb, pal: imgPalId(cols), colors: cols, looks: await rankLooks(feat, cols, looks.filter(l => !l.cam)) };
 }

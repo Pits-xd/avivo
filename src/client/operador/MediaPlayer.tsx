@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useOp } from './ctx';
-import { AudioPlayer } from './AudioPlayer';
+import { AudioPlayer, useMusicDuck } from './AudioPlayer';
 import { Icon } from './icons';
 import { tr } from '../i18n';
 import { openMenu } from './ContextMenu';
@@ -12,10 +12,11 @@ import type { MediaAction, MediaEnd, MediaOpts, PlaylistEntry } from '../../shar
 
 /**
  * Reproductor arriba de la columna en vivo (como el panel del reproductor de video de Holyrics, sin VLC):
- * con un video en vivo controla el video; si no, es el reproductor de audio.
+ * con un video en vivo controla el video y, debajo, sigue el reproductor de audio/YouTube; sin video, solo el de audio.
  */
 export function MediaPlayer({ card = false }: { card?: boolean }) {
   const op = useOp();
+  useMusicDuck();
   const s = op.live.state;
   const video = s.item?.kind === 'video' && !!s.item.mediaUrl;
   if (!video) {
@@ -33,7 +34,14 @@ export function MediaPlayer({ card = false }: { card?: boolean }) {
       </>
     );
   }
-  return <VideoControls />;
+  // Con un video al aire sigue la música debajo (audio o YouTube como fondo sonoro del video). Si el video
+  // tiene sonido, la música baja sola (useMusicDuck); silenciando el video, la música queda a volumen normal.
+  return (
+    <>
+      <VideoControls />
+      <AudioPlayer card={card} />
+    </>
+  );
 }
 
 const END_LABEL: Record<MediaEnd, () => string> = {

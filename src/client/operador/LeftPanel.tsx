@@ -6,7 +6,7 @@ import { readLyricsPref, writeLyricsPref, SONG_SAVED_EVENT } from './songSearchU
 import { useOp, songItem, sameItem, textItem, type Tab } from './ctx';
 import { api } from '../api';
 import { t, tr } from '../i18n';
-import type { LiveItem } from '../../shared/types';
+import type { BankLang, LiveItem } from '../../shared/types';
 import { audio } from './audio';
 import { PanelHandle } from './PanelHandle';
 import { PresentationsPanel } from './PresentationsPanel';
@@ -24,6 +24,10 @@ const ROW_H = 24, ROW_H2 = 38; // px; iguales a .lib-list.virt .lib-row en theme
 
 type Media = Awaited<ReturnType<typeof api.media>>[number];
 
+const BANK_VIEW_KEY = 'avivo.bankView';
+const readBankView = (): BankLang => { try { return localStorage.getItem(BANK_VIEW_KEY) === 'es' ? 'es' : 'pt'; } catch { return 'pt'; } };
+const writeBankView = (v: BankLang) => { try { localStorage.setItem(BANK_VIEW_KEY, v); } catch { /* sin almacenamiento */ } };
+
 function Songs() {
   const op = useOp();
   const [q, setQ] = useState('');
@@ -38,15 +42,21 @@ function Songs() {
   // Origen: todas, solo el banco central o solo las letras propias de esta iglesia.
   const [src, setSrc] = useState<'all' | 'bank' | 'mine'>('all');
   const hasBank = op.songs.some(s => s.bank || s.fromBank);
+  // Con los dos bancos activos (INJ y español), cada uno en su pestaña: nunca se mezclan en la misma lista.
+  // Las letras propias de la iglesia salen en las dos.
+  const bothBanks = useMemo(() => op.songs.some(s => s.bankLang === 'es') && op.songs.some(s => (s.bank || s.fromBank) && s.bankLang !== 'es'), [op.songs]);
+  const [bankView, setBankView] = useState<BankLang>(readBankView);
+  const pickBankView = (v: BankLang) => { setBankView(v); writeBankView(v); };
   const list = useMemo(() => {
-    const bySrc = src === 'bank' ? op.songs.filter(s => s.bank || s.fromBank) : src === 'mine' ? op.songs.filter(s => !s.bank) : op.songs;
+    const byBank = bothBanks ? op.songs.filter(s => !(s.bank || s.fromBank) || (s.bankLang === 'es' ? 'es' : 'pt') === bankView) : op.songs;
+    const bySrc = src === 'bank' ? byBank.filter(s => s.bank || s.fromBank) : src === 'mine' ? byBank.filter(s => !s.bank) : byBank;
     const base = favOnly ? bySrc.filter(s => s.favorite) : bySrc;
     // Las del culto de hoy y las que más se proyectan suben dentro de cada escalón.
     const inCulto = new Set(op.playlist.items.filter(x => x.kind === 'song' && x.refId).map(x => x.refId!));
     return searchSongs(base, q, { lyrics: inLyrics, boost: songBoost(inCulto) });
-  }, [op.songs, q, favOnly, src, inLyrics, op.playlist.items]);
+  }, [op.songs, q, favOnly, src, inLyrics, op.playlist.items, bothBanks, bankView]);
   const cur = Math.min(hi, Math.max(0, list.length - 1));
-  useEffect(() => { setHi(0); }, [q, favOnly, src, inLyrics]);
+  useEffect(() => { setHi(0); }, [q, favOnly, src, inLyrics, bankView]);
   // Tras guardar o crear una canción se vacía la búsqueda: la lista no queda filtrada por lo que se escribió antes.
   useEffect(() => {
     const clear = () => { setQ(''); setHi(0); };
@@ -88,6 +98,13 @@ function Songs() {
         <input type="checkbox" checked={inLyrics} onChange={e => toggleLyrics(e.target.checked)} />
         <span>{tr('buscar também na letra', 'buscar también en la letra')}</span>
       </label>
+      {bothBanks && (
+        <div className="src-chips bank-tabs" role="tablist">
+          {([['pt', tr('Banco INJ', 'Banco INJ')], ['es', tr('Banco em espanhol', 'Banco en español')]] as const).map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={bankView === k} className={`chip ${bankView === k ? 'on' : ''}`} onClick={() => pickBankView(k)}>{label}</button>
+          ))}
+        </div>
+      )}
       {hasBank && (
         <div className="src-chips">
           {([['all', tr('Todas', 'Todas')], ['bank', tr('Banco', 'Banco')], ['mine', tr('Minhas', 'Mis letras')]] as const).map(([k, label]) => (
@@ -127,7 +144,7 @@ function Songs() {
                 <span><Marked text={s.title} q={q} /></span>
                 {line && <span className="r-sub"><Marked text={line} q={q} /></span>}
               </span>
-              {s.bank && <span className="src-tag" title={tr('Do banco de letras', 'Del banco de letras')}>B</span>}
+              {s.bank && <span className="src-tag" title={s.bankLang === 'es' ? tr('Do banco de músicas em espanhol', 'Del banco de canciones en español') : tr('Do banco de letras', 'Del banco de letras')}>{s.bankLang === 'es' ? 'ES' : 'B'}</span>}
               {s.fromBank && <span className="src-tag mine" title={tr('Sua cópia de uma letra do banco', 'Tu copia de una letra del banco')}>B✎</span>}
               <BankRowAction song={s} />
             </div>

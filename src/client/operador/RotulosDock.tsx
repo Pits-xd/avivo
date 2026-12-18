@@ -24,11 +24,13 @@ const strip = ({ id: _i, name: _n, ...lt }: Saved): LowerThird => lt;
  * Rótulos a mano, arriba de la columna del culto (la columna queda dividida: rótulos arriba, culto abajo).
  * Un clic muestra el rótulo; clic en el que está al aire lo quita. Ahí mismo se edita, se borra y se elige el estilo.
  */
-export function RotulosDock() {
+export function RotulosDock({ embedded }: { embedded?: boolean } = {}) {
   const op = useOp();
   const list: Saved[] = op.settings.lowerThirds ?? [];
   const live = op.live.state.lowerThird;
-  const [open, setOpen] = useState(read(OPEN_KEY, '1') === '1');
+  // `embedded`: pestaña Rótulos de la columna 4, a toda la altura; sin plegar ni divisor.
+  const [openState, setOpen] = useState(read(OPEN_KEY, '1') === '1');
+  const open = embedded || openState;
   const [ratio, setRatio] = useState(() => Math.min(0.8, Math.max(0.15, Number(read(RATIO_KEY, '0.5')) || 0.5)));
   const [l1, setL1] = useState('');
   const [l2, setL2] = useState('');
@@ -37,7 +39,7 @@ export function RotulosDock() {
   const [tab, setTab] = useState<'rotulos' | 'letras'>(() => (read(TAB_KEY, 'rotulos') === 'letras' ? 'letras' : 'rotulos'));
   const goTab = (t: 'rotulos' | 'letras') => { setTab(t); write(TAB_KEY, t); if (!open) setOpen(true); };
   const box = useRef<HTMLDivElement>(null);
-  useEffect(() => write(OPEN_KEY, open ? '1' : '0'), [open]);
+  useEffect(() => { if (!embedded) write(OPEN_KEY, openState ? '1' : '0'); }, [openState, embedded]);
   useEffect(() => write(RATIO_KEY, String(ratio)), [ratio]);
   const secs: number = op.settings.lowerThirdSecs ?? 0;
   const liveSaved = list.find(x => same(live, x));
@@ -111,12 +113,12 @@ export function RotulosDock() {
 
   return (
     <>
-      <div ref={box} className={`rdock ${open ? '' : 'closed'}`} style={open ? { flex: `0 0 ${ratio * 100}%` } : undefined}>
+      <div ref={box} className={`rdock ${open ? '' : 'closed'} ${embedded ? 'embedded' : ''}`} style={open && !embedded ? { flex: `0 0 ${ratio * 100}%` } : undefined}>
         <div className="rdock-head">
-          <span className="rdock-caret" onClick={() => setOpen(v => !v)} title={open ? tr('Recolher', 'Recoger') : tr('Mostrar', 'Mostrar')}>{open ? '▾' : '▸'}</span>
+          {!embedded && <span className="rdock-caret" onClick={() => setOpen(v => !v)} title={open ? tr('Recolher', 'Recoger') : tr('Mostrar', 'Mostrar')}>{open ? '▾' : '▸'}</span>}
           <button className={`rdock-tab ${tab === 'rotulos' ? 'on' : ''}`} onClick={() => goTab('rotulos')}>{tr('Rótulos', 'Rótulos')}</button>
           <button className={`rdock-tab ${tab === 'letras' ? 'on' : ''}`} onClick={() => goTab('letras')}>{tr('Letras OBS', 'Letras OBS')}</button>
-          <span className="grow" onClick={() => setOpen(v => !v)} />
+          <span className="grow" onClick={embedded ? undefined : () => setOpen(v => !v)} />
           {live && <span className="rdock-onair" title={live.line2 || live.line1}>● {tr('NO AR', 'AL AIRE')}</span>}
           <button className="btn ghost xs" title={tab === 'letras' ? tr('Mais ajustes das letras no OBS', 'Más ajustes de las letras en OBS') : tr('Editor completo (texto, logos, cores, lugar…)', 'Editor completo (texto, logos, colores, lugar…)')} onClick={() => openRotulosWindow(tab)}>⚙</button>
         </div>
@@ -180,7 +182,7 @@ export function RotulosDock() {
           </>
         )}
       </div>
-      {open && <div className="rdock-split" onPointerDown={drag} onDoubleClick={() => setRatio(0.5)} title={tr('Arraste para dividir (duplo clique: metade)', 'Arrastra para dividir (doble clic: mitad)')} />}
+      {open && !embedded && <div className="rdock-split" onPointerDown={drag} onDoubleClick={() => setRatio(0.5)} title={tr('Arraste para dividir (duplo clique: metade)', 'Arrastra para dividir (doble clic: mitad)')} />}
     </>
   );
 }

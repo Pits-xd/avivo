@@ -15,6 +15,7 @@ import '../backgrounds/estudio/estudio.css';
 import { EstLayer } from '../backgrounds/estudio/EstLayer';
 import { bakeLoop, canBake } from '../backgrounds/estudio/bake';
 import { fromImage } from '../backgrounds/estudio/fromImage';
+import { camAllowed, listCameras, type CamInfo } from '../backgrounds/estudio/camera';
 import { api } from '../api';
 import { GENERATORS, defaultsFor, findGenerator, type GenValues } from '../backgrounds/generators';
 import { Background } from '../outputs/Background';
@@ -124,6 +125,16 @@ export function EstudioFondos({ value, applyLabel, onApply, onClose, remember, i
     } catch { setBake('error'); }
   }
   const set = (patch: Vals) => { setGen(null); setVals(v => ({ ...v, ...patch })); };
+
+  // Visual de cámara: lista de cámaras de esta PC (pide permiso una vez para leer los nombres).
+  const camLook = !gen && !!findLook(String(vals.look)).cam;
+  const [cams, setCams] = useState<CamInfo[] | null>(null);
+  useEffect(() => {
+    if (!camLook || cams || !camAllowed()) return;
+    let on = true;
+    listCameras(true).then(l => { if (on) setCams(l); }).catch(() => { if (on) setCams([]); });
+    return () => { on = false; };
+  }, [camLook, cams]);
 
   // "Cores de uma imagem": paleta propia + visuales ordenados por parecido (chip "Da imagem").
   const [img, setImg] = useState<null | 'busy' | 'error' | { thumb: string; pal: string; looks: string[] }>(null);
@@ -241,7 +252,7 @@ export function EstudioFondos({ value, applyLabel, onApply, onClose, remember, i
               </button>
               <label className={`btn sm ${lyric ? 'on' : ''}`}><input type="checkbox" hidden checked={lyric} onChange={e => setLyric(e.target.checked)} />{tr('Ver com letra', 'Ver con letra')}</label>
               <button className="btn sm" onClick={() => setVals({ ...EST_DEFAULTS, look: vals.look })}>{tr('Ajustes de fábrica', 'Ajustes de fábrica')}</button>
-              {canBake() && <button className="btn sm" disabled={typeof bake === 'number'} onClick={doBake} title={tr('Grava 12 segundos em vídeo que repete sem emenda. Use em computadores fracos.', 'Graba 12 segundos en un video que se repite sin corte. Úsalo en computadoras débiles.')}>
+              {canBake() && !camLook && <button className="btn sm" disabled={typeof bake === 'number'} onClick={doBake} title={tr('Grava 12 segundos em vídeo que repete sem emenda. Use em computadores fracos.', 'Graba 12 segundos en un video que se repite sin corte. Úsalo en computadoras débiles.')}>
                 {typeof bake === 'number' ? `${tr('Gravando', 'Grabando')} ${Math.round(bake * 100)}%` : tr('Gravar vídeo (PC fraca)', 'Grabar video (PC débil)')}
               </button>}
             </div>
@@ -250,6 +261,26 @@ export function EstudioFondos({ value, applyLabel, onApply, onClose, remember, i
                 {bake === 'error' ? tr('Não foi possível gravar o vídeo.', 'No se pudo grabar el video.') : tr('Vídeo salvo em Mídias.', 'Video guardado en Medios.')}
                 {bake !== 'error' && <button className="btn sm" onClick={() => { onApply({ type: 'video', value: bake }); onClose(); }}>{tr('Usar o vídeo', 'Usar el video')}</button>}
                 <button className="btn sm" onClick={() => setBake(null)}>OK</button>
+              </div>
+            )}
+            {camLook && (
+              <div className="est-cam">
+                <span>{tr('Câmera', 'Cámara')}</span>
+                {!camAllowed() ? (
+                  <em>{tr('A câmera só aparece nas telas do PC do Avivo.', 'La cámara solo aparece en las pantallas de la PC de Avivo.')}</em>
+                ) : cams === null ? (
+                  <em>{tr('Procurando câmeras…', 'Buscando cámaras…')}</em>
+                ) : cams.length === 0 ? (
+                  <em>{tr('Nenhuma câmera neste PC. Ligue uma webcam ou a Câmera virtual do OBS e toque em Atualizar.', 'Ninguna cámara en esta PC. Conecta una webcam o la Cámara virtual de OBS y toca Actualizar.')}</em>
+                ) : (
+                  <select value={String(vals.cam ?? '')} onChange={e => { const c = cams.find(x => x.id === e.target.value); set({ cam: c?.id ?? '', camLabel: c?.label ?? '' }); }}>
+                    <option value="">{tr('A primeira que houver', 'La primera que haya')}</option>
+                    {cams.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
+                  </select>
+                )}
+                {camAllowed() && <button className="btn sm" onClick={() => setCams(null)}>{tr('Atualizar', 'Actualizar')}</button>}
+                <button className={`btn sm ${Number(vals.camMirror) === 1 ? 'on' : ''}`} onClick={() => set({ camMirror: Number(vals.camMirror) === 1 ? 0 : 1 })}>{tr('Espelhar', 'Espejar')}</button>
+                <small>{tr('Dica: para usar a saída do OBS, toque em "Iniciar câmera virtual" no OBS e escolha "OBS Virtual Camera". Máscaras e efeitos estão na aba Acabamento.', 'Consejo: para usar la salida de OBS, toca "Iniciar cámara virtual" en OBS y elige "OBS Virtual Camera". Las máscaras y efectos están en la pestaña Acabado.')}</small>
               </div>
             )}
             <div className="est-layer">

@@ -10,6 +10,9 @@ import { presentationRoutes } from './routes/presentationRoutes';
 import { webLyricsRoutes } from './webLyrics';
 import { maximizeOperatorOnOpen, desktopWindowRoutes } from './desktopWindow';
 import { ndiOutputRoutes } from './ndiOutputs';
+import { adblockRoutes } from './adblock';
+import { attendanceRoutes } from './attendance';
+import { displayRoutes } from './displays';
 
 let loaded = false;
 export async function startAvivo(opts: ServerOptions) {
@@ -24,9 +27,16 @@ export async function startAvivo(opts: ServerOptions) {
     registerRoutes(webLyricsRoutes);
     registerRoutes(ndiOutputRoutes);
     registerRoutes(desktopWindowRoutes);
+    registerRoutes(adblockRoutes);
+    registerRoutes(attendanceRoutes);
+    registerRoutes(displayRoutes);
     loaded = true;
   }
   // App de escritorio: el operador abre maximizado (llega por la actualización automática, sin instalador nuevo).
   void maximizeOperatorOnOpen();
-  return createServer(opts);
+  // Asistencia por internet: la sala vive en el mismo dominio de las actualizaciones (AVIVO_ATT_CLOUD=0 la apaga).
+  const attCloud = opts.attCloud ?? (process.env.AVIVO_ATT_CLOUD === '0' ? '' : process.env.AVIVO_ATT_CLOUD || 'https://avivo.igrejadonomedejesus.com');
+  // Portal de la Secretaría (AVIVO_PORTAL_URL lo cambia, p. ej. un portal de prueba).
+  const portalUrl = opts.portalUrl ?? process.env.AVIVO_PORTAL_URL ?? undefined;
+  return createServer({ ...opts, attCloud, portalUrl });
 }

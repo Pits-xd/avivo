@@ -2,8 +2,9 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, w
 import { dirname, join } from 'node:path';
 import yazl from 'yazl';
 import yauzl from 'yauzl';
-import type { Playlist, PlayLog, Song, SongBank } from '../shared/types';
-import { mergeSongs } from '../shared/bank';
+import type { BankLang, Playlist, PlayLog, Song, SongBank } from '../shared/types';
+import { BANK_LANGS } from '../shared/types';
+import { bankLangOf, mergeSongs } from '../shared/bank';
 
 export interface Settings {
   maxLines: number;
@@ -102,13 +103,13 @@ export class Store {
   }
   /** Lo que ve la iglesia: sus letras + el banco central (src/shared/bank.ts). */
   listSongs(): Song[] {
-    return mergeSongs(this.localSongs(), this.bank()?.songs ?? [], this.bankHidden());
+    return mergeSongs(this.localSongs(), this.bankSongs(), this.bankHidden());
   }
   getSong(id: string): Song | null {
     assertId(id);
     const mine = readJson<Song>(join(this.profileDir(), 'songs', `${id}.json`));
     if (mine) return mine;
-    const b = this.bank()?.songs.find(s => s.id === id);
+    const b = this.bankSongs().find(s => s.id === id);
     return b && !this.bankHidden().includes(id) ? { ...b, bank: true } : null;
   }
   /** Guardar una del banco crea una copia propia con el mismo id: el banco no se toca. */
@@ -122,14 +123,26 @@ export class Store {
     assertId(id);
     const file = join(this.profileDir(), 'songs', `${id}.json`);
     if (existsSync(file)) { rmSync(file, { force: true }); return; }
-    if (this.bank()?.songs.some(s => s.id === id)) writeJson(this.hiddenFile(), [...new Set([...this.bankHidden(), id])]);
+    if (BANK_LANGS.some(l => this.bank(l)?.songs.some(s => s.id === id))) writeJson(this.hiddenFile(), [...new Set([...this.bankHidden(), id])]);
   }
 
-  // Banco central de letras: uno solo para todos los perfiles de esta compu.
-  private bankFile() { return join(this.root, 'banco', 'banco.json'); }
+  // Bancos centrales de letras (uno por idioma), los mismos para todos los perfiles de esta compu.
+  // banco.json = portugués (el de la INJ, el de siempre); banco-es.json = español.
+  private bankFile(lang: BankLang = 'pt') { return join(this.root, 'banco', lang === 'es' ? 'banco-es.json' : 'banco.json'); }
   private hiddenFile() { return join(this.profileDir(), 'bank-hidden.json'); }
-  bank(): SongBank | null { return readJson<SongBank>(this.bankFile()); }
-  saveBank(b: SongBank) { mkdirSync(join(this.root, 'banco'), { recursive: true }); writeJson(this.bankFile(), b); }
+  bank(lang: BankLang = 'pt'): SongBank | null { return readJson<SongBank>(this.bankFile(lang)); }
+  saveBank(b: SongBank, lang: BankLang = bankLangOf(b)) { mkdirSync(join(this.root, 'banco'), { recursive: true }); writeJson(this.bankFile(lang), b); }
+  /** Qué bancos recibe esta compu. Sin elegir: solo el de portugués. */
+  bankLangs(): Record<BankLang, boolean> {
+    const v = this.app().bankLangs as Partial<Record<BankLang, boolean>> | undefined;
+    return { pt: v?.pt ?? true, es: v?.es ?? false };
+  }
+  saveBankLangs(v: Partial<Record<BankLang, boolean>>) { this.saveApp({ bankLangs: { ...this.bankLangs(), ...v } }); }
+  /** Las letras de los bancos activos, cada una con el idioma de su banco. */
+  bankSongs(): Song[] {
+    const on = this.bankLangs();
+    return BANK_LANGS.filter(l => on[l]).flatMap(l => (this.bank(l)?.songs ?? []).map(s => ({ ...s, bankLang: l })));
+  }
   bankHidden(): string[] { return readJson<string[]>(this.hiddenFile()) ?? []; }
   unhideBank() { rmSync(this.hiddenFile(), { force: true }); }
 

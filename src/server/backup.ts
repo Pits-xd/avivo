@@ -56,7 +56,8 @@ function walk(dir: string, rel = '', out: { abs: string; rel: string; size: numb
 /** Escribe la copia del perfil en `file`. Devuelve el manifiesto. */
 export async function writeBackup(store: Store, profileId: string, file: string, appVersion?: string): Promise<BackupManifest> {
   const base = store.profileDir(profileId);
-  const files = walk(base).filter(f => f.rel !== 'profile.json');
+  // La clave de la Secretaría (secretaria.json) no sale del PC: no va en la copia.
+  const files = walk(base).filter(f => f.rel !== 'profile.json' && !/(^|[\\/])secretaria\.json$/.test(f.rel));
   const profileName = store.profiles().find(p => p.id === profileId)?.name ?? 'Avivo';
   const manifest: BackupManifest = {
     app: 'avivo', format: BACKUP_VERSION, createdAt: Date.now(), profileName, appVersion,

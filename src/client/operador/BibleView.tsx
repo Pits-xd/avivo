@@ -20,6 +20,7 @@ import './search-ui.css';
 import { ThemePicker, ThemeThumb } from './ThemePicker';
 import { fullTheme, setThemeDefault, type Theme } from '../../shared/theme';
 import { HISTORY_EVENT, readHistory } from '../bibleHistory';
+import { ChatTopButton } from '../chat/ChatDock';
 
 type Meta = Awaited<ReturnType<typeof api.bibles>>[number];
 
@@ -364,6 +365,7 @@ export function BibleView() {
         <div className="bv-top">
           <button className={overlay === 'fav' ? 'on' : ''} onClick={() => setOverlay(o => (o === 'fav' ? null : 'fav'))}>♥ {tr('Favoritos', 'Favoritos')}</button>
           <button className={overlay === 'hist' ? 'on' : ''} onClick={() => setOverlay(o => (o === 'hist' ? null : 'hist'))}>⟲ {t.bible.history}</button>
+          {import.meta.env.MODE !== 'web' && <ChatTopButton />}
         </div>
         {/* Favoritos / Histórico: una tira chiquita arriba con las citas (no tapa los libros), como en Holyrics. */}
         {/* Siempre presente (vacía y sin alto cuando está cerrada) para no correr las filas de la grilla. */}

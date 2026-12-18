@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Store } from './store';
 import type { RouteModule } from './server';
-import type { Song, SongBank } from '../shared/types';
+import type { BankLang, Song, SongBank } from '../shared/types';
 import { BANK_REMOVE } from '../shared/bankCleanup';
 import { applyBankOps, buildBank, cleanBankSong, driveDownloadUrl, parseBank, type BankOp } from '../shared/bank';
 
@@ -18,23 +18,30 @@ const EVERY_MS = 6 * 60 * 60_000;
 // 1/12/2026: el banco organizado (v2) en el Drive de la iglesia (decominj). El viejo (1ciPvUo…) quedó en la papelera.
 export const DEFAULT_BANK_URL = 'https://drive.google.com/file/d/1lJTbVhXtinN5ovLEN-9BIL6rFtjYB-ta/view';
 /** Enlace del banco: el que guardó la iglesia o, si nunca lo tocó, el de la INJ. */
-export const bankUrlOf = (store: Store): string => {
-  const v = store.app().bankUrl;
-  return v === undefined || v === null ? DEFAULT_BANK_URL : String(v);
+/**
+ * Banco de canciones en español (Corario, Manantial de Inspiración, Lluvias de Bendición, infantiles), en el servidor de
+ * Avivo (R2 avivo-descargas, /recursos/ en web/updates/worker.js): así llega también a las iglesias que solo reciben OTA.
+ */
+export const DEFAULT_BANK_ES_URL = 'https://avivo.igrejadonomedejesus.com/recursos/banco-es.json';
+export const bankUrlOf = (store: Store, lang: BankLang = 'pt'): string => {
+  const v = store.app()[lang === 'es' ? 'bankEsUrl' : 'bankUrl'];
+  return v === undefined || v === null ? (lang === 'es' ? DEFAULT_BANK_ES_URL : DEFAULT_BANK_URL) : String(v);
 };
+const syncKey = (lang: BankLang) => (lang === 'es' ? 'bankSyncEs' : 'bankSync');
 
 /** Baja el banco desde el enlace (Google Drive u otro) y lo guarda si cambió. */
-export async function syncBank(store: Store, fetchImpl: typeof fetch = fetch): Promise<BankStatus> {
-  const url = bankUrlOf(store);
+export async function syncBank(store: Store, fetchImpl: typeof fetch = fetch, lang: BankLang = 'pt'): Promise<BankStatus> {
+  const url = bankUrlOf(store, lang);
   const status = (patch: Partial<BankStatus>): BankStatus => {
-    const b = store.bank();
+    const b = store.bank(lang);
     const st: BankStatus = { url, at: Date.now(), ok: true, version: b?.version ?? null, count: b?.songs.length ?? 0, name: b?.name ?? null, updatedAt: b?.updatedAt ?? null, ...patch };
-    store.saveApp({ bankSync: st });
+    store.saveApp({ [syncKey(lang)]: st });
     return st;
   };
   if (!url) return status({ ok: false, error: 'Falta el enlace del banco' });
   try {
-    const res = await fetchImpl(driveDownloadUrl(url), { redirect: 'follow' });
+    // x-avivo: el servidor de Avivo solo entrega /recursos/ a la app (Drive la ignora).
+    const res = await fetchImpl(driveDownloadUrl(url), { redirect: 'follow', headers: { 'x-avivo': '1' } });
     if (!res.ok) return status({ ok: false, error: `El enlace respondió ${res.status}` });
     const text = await res.text();
     let json: unknown;
@@ -43,7 +50,8 @@ export async function syncBank(store: Store, fetchImpl: typeof fetch = fetch): P
     }
     const bank = parseBank(json);
     // Solo se cambia por uno MÁS NUEVO: si el enlace todavía tiene el banco viejo, no pisa el que se instaló a mano.
-    if (isNewer(bank, store.bank())) store.saveBank(bank);
+    // Va al banco del enlace aunque el archivo diga otro idioma: cada enlace es de un banco.
+    if (isNewer(bank, store.bank(lang))) store.saveBank({ ...bank, lang }, lang);
     return status({});
   } catch (e: any) {
     return status({ ok: false, error: String(e?.message ?? e) });
@@ -218,6 +226,8 @@ export async function unpublishSongs(store: Store, ids: string[], fetchImpl: typ
  */
 export async function publishEdited(store: Store, song: Song, fetchImpl: typeof fetch = fetch): Promise<{ published: boolean; warn?: string }> {
   if (!bankAdminActive(store) || !song?.id || !(song.bank || song.fromBank)) return { published: false };
+  // El modo administrador publica solo en el banco en portugués: las del banco en español quedan como copia local.
+  if (song.bankLang === 'es' || store.bank('es')?.songs.some(s => s.id === song.id)) return { published: false };
   const cur = store.getSong(song.id);
   if (cur && lyricsOf(cur) === lyricsOf(song)) return { published: false };
   const ops: BankOp[] = [{ op: 'upsert', song: cleanBankSong(song) }];
@@ -233,10 +243,10 @@ export async function publishEdited(store: Store, song: Song, fetchImpl: typeof 
   }
 }
 
-export function bankStatus(store: Store): BankStatus {
-  const saved = store.app().bankSync as BankStatus | undefined;
-  const b = store.bank();
-  return { url: bankUrlOf(store), at: saved?.at ?? null, ok: saved?.ok ?? !!b, error: saved?.error, version: b?.version ?? null, count: b?.songs.length ?? 0, name: b?.name ?? null, updatedAt: b?.updatedAt ?? null };
+export function bankStatus(store: Store, lang: BankLang = 'pt'): BankStatus {
+  const saved = store.app()[syncKey(lang)] as BankStatus | undefined;
+  const b = store.bank(lang);
+  return { url: bankUrlOf(store, lang), at: saved?.at ?? null, ok: saved?.ok ?? !!b, error: saved?.error, version: b?.version ?? null, count: b?.songs.length ?? 0, name: b?.name ?? null, updatedAt: b?.updatedAt ?? null };
 }
 
 /** ¿El banco `b` es más nuevo que el instalado? */
@@ -252,7 +262,8 @@ const normLyrics = (s: Song) => s.sections.flatMap(x => x.lines).join(' ').norma
  * Pasa cuando se importa el archivo del banco como canciones. Las copias editadas a propósito (fromBank) y las distintas no se tocan.
  */
 export function removeBankDuplicates(store: Store): number {
-  const bank = store.bank()?.songs ?? [];
+  // Solo contra los bancos activos: una copia propia de un banco apagado es la única que la iglesia ve.
+  const bank = store.bankSongs();
   const keys = new Set(bank.map(s => `${normTitle(s.title)}|${normLyrics(s)}`));
   const titles = new Set(bank.map(s => normTitle(s.title)));
   let n = 0;
@@ -279,30 +290,49 @@ export function installBank(store: Store, bank: SongBank): { version: number; co
  * aunque no haya internet. Solo se instala si es más nuevo que el que ya hay.
  */
 export function installBundledBank(store: Store, resourcesDir?: string) {
-  try {
-    const file = join(resourcesDir ?? 'resources', 'banco', 'banco.json');
-    if (!existsSync(file)) return;
-    const bank = parseBank(JSON.parse(readFileSync(file, 'utf8')));
-    if (isNewer(bank, store.bank())) store.saveBank(bank);
-  } catch { /* archivo dañado: se sigue con el que hay */ }
+  for (const [lang, name] of [['pt', 'banco.json'], ['es', 'banco-es.json']] as const) {
+    try {
+      const file = join(resourcesDir ?? 'resources', 'banco', name);
+      if (!existsSync(file)) continue;
+      const bank = parseBank(JSON.parse(readFileSync(file, 'utf8')));
+      if (isNewer(bank, store.bank(lang))) store.saveBank({ ...bank, lang }, lang);
+    } catch { /* archivo dañado: se sigue con el que hay */ }
+  }
+}
+
+/** Estado de los dos bancos y cuáles recibe esta compu. Los campos sueltos son los del banco en portugués (como antes). */
+const allStatus = (store: Store) => ({ ...bankStatus(store, 'pt'), langs: store.bankLangs(), es: bankStatus(store, 'es') });
+/** Sincroniza los bancos activos que tienen enlace. */
+async function syncActive(store: Store) {
+  const on = store.bankLangs();
+  for (const lang of ['pt', 'es'] as const) if (on[lang] && bankUrlOf(store, lang)) await syncBank(store, fetch, lang);
 }
 
 export const bankRoutes: RouteModule = (app, { store, opts }) => {
   installBundledBank(store, opts.resourcesDir);
-  app.get('/api/bank', (_q, res) => res.json(bankStatus(store)));
+  app.get('/api/bank', (_q, res) => res.json(allStatus(store)));
   app.post('/api/bank', async (q, res) => {
-    store.saveApp({ bankUrl: String(q.body?.url ?? '').trim() });
-    res.json(await syncBank(store));
+    const lang: BankLang = q.body?.lang === 'es' ? 'es' : 'pt';
+    store.saveApp({ [lang === 'es' ? 'bankEsUrl' : 'bankUrl']: String(q.body?.url ?? '').trim() });
+    await syncBank(store, fetch, lang);
+    res.json(allStatus(store));
   });
-  app.post('/api/bank/sync', async (_q, res) => res.json(await syncBank(store)));
+  app.post('/api/bank/sync', async (_q, res) => { await syncActive(store); res.json(allStatus(store)); });
+  /** Qué bancos recibe esta compu: {pt?: boolean, es?: boolean}. Al encender uno, se baja si tiene enlace. */
+  app.post('/api/bank/langs', async (q, res) => {
+    const b = q.body ?? {};
+    store.saveBankLangs({ ...(typeof b.pt === 'boolean' ? { pt: b.pt } : {}), ...(typeof b.es === 'boolean' ? { es: b.es } : {}) });
+    await syncActive(store).catch(() => {});
+    res.json(allStatus(store));
+  });
   /** Vuelve a mostrar las del banco que esta iglesia había quitado. */
   app.post('/api/bank/unhide', (_q, res) => { store.unhideBank(); res.json({ ok: true }); });
   /** Quita las letras propias que son copia exacta de una del banco. */
-  app.post('/api/bank/dedupe', (_q, res) => res.json({ ...bankStatus(store), removed: removeBankDuplicates(store) }));
+  app.post('/api/bank/dedupe', (_q, res) => res.json({ ...allStatus(store), removed: removeBankDuplicates(store) }));
   /** Para el administrador: todas las letras que ve, listas para subir a Drive como el banco nuevo. */
   app.get('/api/bank/export', (_q, res) => {
     const prev = store.bank();
-    const bank = buildBank(store.listSongs(), prev?.name ?? 'Banco INJ', prev?.version ?? 0, Date.now());
+    const bank = buildBank(store.listSongs().filter(s => s.bankLang !== 'es'), prev?.name ?? 'Banco INJ', prev?.version ?? 0, Date.now());
     res.setHeader('content-type', 'application/json; charset=utf-8');
     res.setHeader('content-disposition', 'attachment; filename="banco-avivo.json"');
     res.end(JSON.stringify(bank));
@@ -318,7 +348,7 @@ export const bankRoutes: RouteModule = (app, { store, opts }) => {
 
   // Al abrir y en cada revisión: sincroniza y limpia las copias del banco que quedaron como canciones propias.
   const clean = () => { try { removeBankDuplicates(store); } catch { /* nada */ } };
-  const run = () => { if (bankUrlOf(store)) syncBank(store).then(clean, clean); else clean(); };
+  const run = () => { syncActive(store).then(clean, clean); };
   setTimeout(run, 3000).unref?.();
   setInterval(run, EVERY_MS).unref?.();
 };

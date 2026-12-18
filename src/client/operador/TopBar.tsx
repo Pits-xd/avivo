@@ -1,5 +1,6 @@
 import { askChoice, askConfirm, askText } from './dialogs';
 import { StageNoteButton } from './StageNoteButton';
+import { TvButton } from './TvButton';
 import { useEffect, useRef, useState } from 'react';
 import { pinFetch, api } from '../api';
 import { useOp, songItem } from './ctx';
@@ -13,6 +14,9 @@ import './layout.css';
 import { focusSongSearch } from './songSearchUi';
 import { openThemeEditor } from './themeEvents';
 import { openSetup } from './SetupWizard';
+import { openScreens } from './ScreensWatch';
+import { openDevices } from './DevicesWatch';
+import { displayName, type MonitorPrefs } from '../../shared/monitors';
 import { useBackupNow } from './Backup';
 import { restoreBackup, backupAccept } from './backupFile';
 import { UI_THEMES, applyUiTheme, currentUiTheme } from '../uiTheme';
@@ -100,7 +104,14 @@ export function TopBar() {
     op.toastMsg(r.error ? r.error : `${tr('Bíblia importada', 'Biblia importada')}: ${name}`);
   }
 
-  useEffect(() => { api.profiles().then(setProfiles); window.avivo?.displays().then(setDisplays); }, []);
+  useEffect(() => {
+    api.profiles().then(setProfiles);
+    const load = () => { window.avivo?.displays().then(setDisplays); };
+    load();
+    // Se conectó o desconectó un monitor (lo ve ScreensWatch): el menú Janelas se actualiza.
+    window.addEventListener('avivo-displays', load);
+    return () => window.removeEventListener('avivo-displays', load);
+  }, []);
   // Eventos de la configuración inicial: importar canciones (abre el selector) y refrescar el nombre del perfil.
   useEffect(() => {
     const imp = () => songsRef.current?.click();
@@ -164,7 +175,7 @@ export function TopBar() {
   }
   const selectedSong = op.preview.item?.kind === 'song' ? op.songs.find(s => s.id === op.preview.item!.refId) : undefined;
   const outItems = (kind: Out): Item[] => window.avivo
-    ? [...displays.map(d => ({ label: `${t.top[kind === 'proyector' ? 'projector' : kind === 'escenario' ? 'stage' : 'obs']} → ${d.label} (${d.width}×${d.height})`, run: () => openOut(kind, d.id) })),
+    ? [...displays.map(d => ({ label: `${t.top[kind === 'proyector' ? 'projector' : kind === 'escenario' ? 'stage' : 'obs']} → ${displayName(d, (op.settings as { monitors?: MonitorPrefs }).monitors)} (${d.width}×${d.height})`, run: () => openOut(kind, d.id) })),
       { label: `${kind === 'proyector' ? t.top.projector : kind === 'escenario' ? t.top.stage : t.top.obs} → ${t.top.windowed}`, run: () => openOut(kind, null) }]
     : [{ label: kind === 'proyector' ? t.top.projector : kind === 'escenario' ? t.top.stage : `${t.top.obs} (${tr('janela', 'ventana')})`, run: () => openOut(kind) }];
 
@@ -211,6 +222,7 @@ export function TopBar() {
       { label: tr('Escalar: cultos do organizador…', 'Escalar: cultos del organizador…'), run: () => op.setModal('escalar') },
       { label: tr('Rótulos para a transmissão…', 'Rótulos para la transmisión…'), run: () => op.setModal('lowerthirds') },
       { label: tr('Stream Deck / Companion…', 'Stream Deck / Companion…'), run: () => op.setModal('streamdeck') },
+      ...(WEB ? [] : [{ label: tr('Assistência (contagem de pessoas)…', 'Asistencia (conteo de personas)…'), run: () => op.setModal('attendance') }]),
       { label: tr('Tamanho da interface', 'Tamaño de la interfaz'), sub: [
         { label: `${tr('Automático (se adapta à tela)', 'Automático (se adapta a la pantalla)')} · ${Math.round(autoScale(innerWidth, innerHeight) * 100)}%`, key: 'Ctrl+0', checked: getUiScale() === 'auto', run: () => setUiScale('auto') },
         ...[0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3].map(n => ({ label: `${Math.round(n * 100)}%`, checked: getUiScale() === n, run: () => setUiScale(n) })),
@@ -237,8 +249,9 @@ export function TopBar() {
       { label: tr('Mensagem, temporizador, macros, MIDI, ajustes…', 'Mensaje, temporizador, macros, MIDI, ajustes…'), run: () => op.setModal('tools') },
       { label: t.timer.start + ' / ' + t.timer.pause, key: 'T', run: () => op.live.send({ t: 'timer', action: op.live.state.timer.startedAt == null ? 'start' : 'pause' }) },
     ]],
-    [tr('Relatórios', 'Reportes'), [{ label: tr('Músicas tocadas', 'Canciones tocadas'), run: () => op.setModal('plays') }]],
+    [tr('Relatórios', 'Reportes'), [{ label: tr('Músicas tocadas', 'Canciones tocadas'), run: () => op.setModal('plays') }, ...(WEB ? [] : [{ label: tr('Assistência', 'Asistencia'), run: () => op.setModal('attendance') }])]],
     [tr('Janelas', 'Ventanas'), [...outItems('proyector'), ...outItems('escenario'), ...outItems('obs'),
+      ...(window.avivo ? [{ label: tr('Telas: nomes, uso e modo (estender/duplicar)…', 'Pantallas: nombres, uso y modo (extender/duplicar)…'), run: openScreens }] : []),
       ...(window.avivo?.projectorShow ? [
         { sep: true, label: '' },
         { label: tr('Mostrar projetor agora', 'Mostrar proyector ahora'), run: () => { window.avivo?.projectorShow?.(); } },
@@ -249,6 +262,7 @@ export function TopBar() {
       ...(WEB ? [] : [{ label: tr('Multiview (várias saídas numa tela)…', 'Multiview (varias salidas en una pantalla)…'), run: () => op.setModal('multiview') }]),
       ...(WEB ? [] : [{ label: tr('Links na rede (projeção, palco, texto, imagens, vídeos)…', 'Links en la red (proyección, escenario, texto, imágenes, videos)…'), run: () => op.setModal('links') }]),
       { label: `${t.top.remote} (${tr('QR e PIN', 'QR y PIN')})…`, run: () => op.setModal('remote') },
+      ...(WEB ? [] : [{ label: tr('Celulares: aprovar e permissões…', 'Celulares: aprobar y permisos…'), run: openDevices }]),
       { label: tr('Controle pela internet (sala)…', 'Control por internet (sala)…'), run: () => op.setModal('sala') },
       { sep: true, label: '' },
       ...(['left', 'slides', 'playlist', 'themes'] as ColId[]).map(id => ({ label: `${tr('Mostrar painel', 'Mostrar panel')}: ${COL_LABEL[id]}`, checked: !cols.hidden.includes(id), run: () => columnActions.toggle(id) })),
@@ -272,6 +286,7 @@ export function TopBar() {
       <div className="menubar">
         {menus.map(([label, items]) => <Menu key={label} label={label} items={items} open={open} setOpen={setOpen} />)}
         <span className="grow" />
+        <TvButton />
         <StageNoteButton />
         <VideoControls />
         <select className="select xs" value={profiles.active} onChange={e => changeProfile(e.target.value)} title={t.top.profile}>

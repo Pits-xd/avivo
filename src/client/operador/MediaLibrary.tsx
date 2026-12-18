@@ -4,7 +4,7 @@ import { useOp, sameItem } from './ctx';
 import { api, type MediaFile } from '../api';
 import { tr } from '../i18n';
 import type { LiveItem } from '../../shared/types';
-import { audio } from './audio';
+import { audio, music } from './audio';
 import { PL_DRAG } from './Playlist';
 import { useVideoOpt, OptOverlay } from './videoOpt';
 import { acceptFor, fmtBytes, fmtDuration, mediaKind } from '../../shared/mediaFormats';
@@ -170,8 +170,8 @@ export function MediaLibrary({ kind }: { kind: Kind }) {
               title={`${f.name}\n${kind === 'audio' ? tr('Duplo clique: tocar', 'Doble clic: reproducir') : tr('Clique: ver · Duplo clique: ao vivo', 'Clic: ver · Doble clic: al vivo')}`}
               onClick={() => preview(f)} onDoubleClick={() => goLive(f)}
               // Arrastrar a la lista del culto (pestaña Mídias) lo agrega ahí.
-              draggable={kind !== 'audio'}
-              onDragStart={e => { if (kind === 'audio') return; e.dataTransfer.setData(PL_DRAG, JSON.stringify({ kind, title: f.name, data: { url: f.url } })); if (kind === 'video') e.dataTransfer.setData(GROUP_DRAG, f.url); e.dataTransfer.effectAllowed = 'copyMove'; }}
+              draggable
+              onDragStart={e => { if (kind === 'audio') { e.dataTransfer.setData('application/x-avivo-audio', JSON.stringify({ url: f.url, name: f.name })); e.dataTransfer.effectAllowed = 'copy'; return; }e.dataTransfer.setData(PL_DRAG, JSON.stringify({ kind, title: f.name, data: { url: f.url } })); if (kind === 'video') e.dataTransfer.setData(GROUP_DRAG, f.url); e.dataTransfer.effectAllowed = 'copyMove'; }}
               onContextMenu={e => { e.preventDefault(); e.stopPropagation(); preview(f); setMenu({ x: toPage(e.clientX), y: toPage(e.clientY), f }); }}>
               <div className="ml-thumb">
                 {kind === 'audio' ? <span className="ml-note">♪</span>
@@ -204,6 +204,7 @@ export function MediaLibrary({ kind }: { kind: Kind }) {
       {menu && menuF && (
         <div className="pres-menu ml-menu" style={{ left: Math.min(menu.x, pageW() - 220), top: Math.min(menu.y, pageH() - 260) }} onMouseDown={e => e.stopPropagation()}>
           <div onClick={() => { goLive(menuF); setMenu(null); }}>{kind === 'audio' ? `▶ ${tr('Tocar', 'Reproducir')}` : `▶ ${tr('Ao vivo', 'Al vivo')}`}<kbd>Enter</kbd></div>
+          {kind === 'audio' && <div onClick={() => { music.add({ kind: 'file', url: menuF.url, title: menuF.name, mode: 'audio' }, !music.source()); op.toastMsg(tr('Adicionado à fila', 'Agregado a la lista')); setMenu(null); }}>{tr('Adicionar à fila', 'Agregar a la lista')}</div>}
           {kind !== 'audio' && <div onClick={() => { preview(menuF); setMenu(null); }}>{tr('Ver na prévia', 'Ver en vista previa')}</div>}
           {kind !== 'audio' && <div onClick={() => { addToCulto(menuF); setMenu(null); }}>{tr('Adicionar ao culto', 'Agregar al culto')}</div>}
           {kind === 'video' && <div onClick={() => { toggleLoop(menuF.url); setMenu(null); }}>{looped(menuF) ? `▶ ${tr('Mover para «Para apresentar»', 'Mover a «Para presentar»')}` : `⟲ ${tr('Mover para «Loop / fundo»', 'Mover a «Loop / fondo»')}`}</div>}

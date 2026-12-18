@@ -1,4 +1,5 @@
 import { askConfirm, askText } from './dialogs';
+import { stripKw } from '../../shared/theme';
 import { useEffect, useRef, useState } from 'react';
 import { useOp, sameItem } from './ctx';
 import { t, tr, lang } from '../i18n';
@@ -10,6 +11,7 @@ import { slideNumber } from '../../shared/slides';
 import { askRemoveFromBank } from './bankAdmin';
 import { openMenu } from './ContextMenu';
 import { slideMenu, songMenu } from './menus';
+import { ytIdOf, ytThumb } from '../../shared/youtube';
 
 function kindColor(label: string) {
   const l = label.toLowerCase();
@@ -105,7 +107,7 @@ export function SlideGrid() {
           {item.slides.map((s, i) => grid ? (
             <div key={i} className={`card ${op.preview.index === i ? 'sel' : ''} ${live(i) ? 'live' : ''}`} onClick={() => click(i)} onDoubleClick={() => dbl(i)} onContextMenu={e => { click(i); openMenu(e, slideMenu(op, item, i)); }}>
               <div className="lab" style={{ color: kindColor(s.label) }}><span>{s.label}</span><span className="num">{num(i)}</span></div>
-              <div className="txt">{s.img ? <img className="pres-img" src={s.thumb ?? s.img} alt="" loading="lazy" /> : body(s) ?? s.lines.join('\n')}</div>
+              <div className="txt">{s.img ? <img className="pres-img" src={s.thumb ?? s.img} alt="" loading="lazy" /> : body(s) ?? stripKw(s.lines.join('\n'))}</div>
             </div>
           ) : (
             <div key={i} className={`srow ${op.preview.index === i ? 'sel' : ''} ${live(i) ? 'live' : ''} ${s.role ?? ''}`} onClick={() => click(i)} onDoubleClick={() => dbl(i)} onContextMenu={e => { click(i); openMenu(e, slideMenu(op, item, i)); }}>
@@ -114,8 +116,8 @@ export function SlideGrid() {
               {isLive && item.kind !== 'bible' && <span className="snum">{num(i)}</span>}
               <div className="srow-txt">
                 {s.img ? <img className="pres-img" src={s.thumb ?? s.img} alt="" loading="lazy" /> : item.mediaUrl && !s.lines.length
-                  ? (item.kind === 'video' ? <video src={item.mediaUrl} muted style={{ width: '100%', borderRadius: 4 }} /> : <img src={item.mediaUrl} alt="" style={{ width: '100%', borderRadius: 4 }} />)
-                  : body(s) ?? s.lines.map((l, k) => <div key={k} className={k && item.kind === 'bible' ? 'v2' : ''}>{l}</div>)}
+                  ? (item.kind === 'video' ? (ytIdOf(item.mediaUrl) ? <img src={ytThumb(ytIdOf(item.mediaUrl)!)} alt="" style={{ width: '100%', borderRadius: 4 }} /> : <video src={item.mediaUrl} muted style={{ width: '100%', borderRadius: 4 }} />) : <img src={item.mediaUrl} alt="" style={{ width: '100%', borderRadius: 4 }} />)
+                  : body(s) ?? s.lines.map((l, k) => <div key={k} className={k && item.kind === 'bible' ? 'v2' : ''}>{stripKw(l)}</div>)}
               </div>
             </div>
           ))}

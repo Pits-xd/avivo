@@ -1,5 +1,5 @@
 import { tr } from '../i18n';
-import { DEFAULT_OBS_AUTO, type ObsAutoSettings, type OnAirKind } from '../../shared/obsBridge';
+import { DEFAULT_OBS_AUTO, type ObsAutoSettings, type ObsInfo, type OnAirKind } from '../../shared/obsBridge';
 
 /** Orden fijo de las filas de escenas automáticas. */
 export const OBS_KINDS: OnAirKind[] = ['song', 'bible', 'text', 'media', 'logo', 'black', 'none', 'countdown'];
@@ -23,6 +23,14 @@ export function rulesRows(scenes: string[], cfg: ObsAutoSettings): { kind: OnAir
     const scene = cfg.rules[kind]?.scene ?? '';
     return { kind, label: kindLabel(kind), scene, missing: !!scene && !scenes.includes(scene) };
   });
+}
+
+/** Con más de un OBS conectado: cuántos hay y cuál recibe las órdenes. '' si hay uno solo. */
+export function obsManyText(o: ObsInfo): string {
+  if (!o.connected || (o.count ?? 1) < 2) return '';
+  return o.local
+    ? tr(`${o.count} OBS conectados · os comandos vão para o deste PC`, `${o.count} OBS conectados · las órdenes van al de esta PC`)
+    : tr(`${o.count} OBS conectados · os comandos vão para um de outro PC`, `${o.count} OBS conectados · las órdenes van a uno de otra PC`);
 }
 
 /** Ajustes de escenas automáticas con el interruptor en vivo (obs.autoOn): settings.obsAuto.on se carga una vez y puede estar viejo. */

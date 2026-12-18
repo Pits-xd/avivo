@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { stripKw } from '../../shared/theme';
 import { useLive, useNow, fmtMs } from '../ws';
 import { timerDisplayMs } from '../../shared/live';
 import { idleMedia, mediaEndMs, mediaPosMs } from '../../shared/media';
@@ -40,7 +41,7 @@ function SlideBlock({ slide, chords, maxH = '55vh' }: { slide: Slide; chords: bo
   // Página de apresentação: se ve la miniatura en vez del texto.
   if (slide.img) return <img src={slide.thumb ?? slide.img} alt="" style={{ display: 'block', width: '100%', maxHeight: maxH, objectFit: 'contain' }} />;
   const lines = chords && slide.chordLines?.length ? slide.chordLines : slide.lines;
-  return <>{lines.map((l, i) => (chords ? <ChordLine key={i} line={l} /> : <div key={i} style={{ lineHeight: 1.18 }}>{l}</div>))}</>;
+  return <>{lines.map((l, i) => (chords ? <ChordLine key={i} line={l} /> : <div key={i} style={{ lineHeight: 1.18 }}>{stripKw(l)}</div>))}</>;
 }
 
 /** Etiqueta de sección con su color (Estrofa azul, Coro dorado, Puente verde…). */

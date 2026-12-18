@@ -22,6 +22,8 @@ const routes: Record<string, [Loader, string]> = {
   '/rotulo': [() => import('./outputs/Rotulo').then(m => m.Rotulo), tr('Rótulo', 'Rótulo')],
   '/multiview': [() => import('./outputs/Multiview').then(m => m.Multiview), 'Multiview'],
   '/sala': [() => import('./sala/SalaRemote').then(m => m.SalaRemote), tr('Controle pela internet', 'Control por internet')],
+  // Quien cuenta la asistencia: solo esta pantalla, con el código del día (sin el PIN del control remoto).
+  '/contagem': [() => import('./contagem/Contagem').then(m => m.Contagem), tr('Contagem', 'Conteo')],
 };
 // Links de salida por la red: /l/<slug> (proyección, solo texto, solo imágenes, solo videos…).
 const linkSlug = path.startsWith('/l/') ? decodeURIComponent(path.slice(3)) : null;

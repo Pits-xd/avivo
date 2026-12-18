@@ -50,3 +50,10 @@
 .est-bg { z-index: 90; }
 .est-imgchip { display: inline-flex; align-items: center; gap: 5px; }
 .est-imgchip img { height: 14px; aspect-ratio: 16 / 9; border-radius: 2px; object-fit: cover; }
+
+/* Visual de cámara: elegir la cámara de la PC. */
+.est-cam { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.est-cam > span { font-weight: 600; }
+.est-cam select { max-width: 240px; }
+.est-cam em { opacity: .8; }
+.est-cam small { flex-basis: 100%; opacity: .65; font-size: 11px; }

@@ -4,5 +4,6 @@ Disallow: /ota/
 Disallow: /bible/
 Disallow: /stt/
 Disallow: /baixar/
+Disallow: /recursos/
 
 Sitemap: https://avivo.igrejadonomedejesus.com/sitemap.xml

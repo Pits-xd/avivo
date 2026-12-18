@@ -11,6 +11,17 @@ export function getPin(store: Store): string {
   return pin;
 }
 
+/** Segundo PIN, solo para el chat del culto: quien entra con él no puede tocar la proyección. Nunca igual al PIN. */
+export function getChatPin(store: Store): string {
+  const main = getPin(store);
+  let pin = String(store.app().chatPin ?? '');
+  if (!pin || !/^\d{4}$/.test(pin) || pin === main) {
+    do pin = String(randomInt(1000, 10000)); while (pin === main);
+    store.saveApp({ chatPin: pin });
+  }
+  return pin;
+}
+
 export const PIN_MAX_FAILS = 5;
 export const PIN_LOCK_MS = 60_000;
 export const PIN_LOCK_MSG = 'Muitas tentativas de PIN, espere 1 minuto / Demasiados intentos de PIN, espera 1 minuto';

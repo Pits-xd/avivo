@@ -18,6 +18,8 @@ import type { ObsLyrics } from '../../shared/types';
 import { ObsLyricsText } from './ObsLyricsText';
 import { messageVisible } from '../../shared/alert';
 import { AlertBar, FullMessage, useAlertStyle } from './AlertBar';
+import { AttScreen } from './AttScreen';
+import { ATT_REF } from '../../shared/attendance';
 
 export interface ScreenOpts {
   variant?: 'projector' | 'obs';
@@ -65,7 +67,9 @@ export function Screen({ state, opts = {} }: { state: LiveState; opts?: ScreenOp
   const ly = obs ? opts.obsLyrics : undefined;
   const box = lower ? { w: W - 300, h: 250, top: H - 330 } : { w: W - 240, h: H - 220, top: 90 };
   const countdown = !!state.timer.onScreen && mode !== 'black';
-  const showText = mode === 'normal' && slide && !isMedia;
+  // La asistencia sale con su propio diseño (sin tema ni fondo) en el proyector; OBS la muestra como texto.
+  const att = state.item?.refId === ATT_REF && !obs;
+  const showText = mode === 'normal' && slide && !isMedia && !att;
   // Cuenta regresiva independiente: grande sobre el fondo (o el video), o chica arriba si hay letra o logo al aire.
   const cdCompact = countdown && (!!showText || mode === 'logo');
   // Con tema propio la cuenta grande tapa el fondo y el video que estén al aire (no los usa).
@@ -121,6 +125,7 @@ export function Screen({ state, opts = {} }: { state: LiveState; opts?: ScreenOp
           </div>
         </div>
       )}
+      {att && mode === 'normal' && slide && <AttScreen slide={slide} />}
       {countdown && <Countdown state={state} compact={cdCompact} />}
       {withLt && (opts.ltSide
         ? <div ref={ltRef} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', transform: ltScale !== 1 ? `scale(${ltScale})` : undefined, transformOrigin: `0 ${H - 70 * kk}px` }}><LowerThirdLayer lt={state.lowerThird} /></div>
@@ -156,7 +161,7 @@ function ThemedText({ slide, theme, steady, style }: { slide: NonNullable<Return
     <div style={{ position: 'absolute', left: t.margin.x, top: t.margin.top, width: w, height: h, display: 'flex', alignItems: items, justifyContent: justify }}>
       <div style={{ position: 'relative', padding: t.band.on ? '18px 36px' : 0, borderRadius: t.band.radius, background: t.band.on ? hexToRgba(t.band.color, t.band.opacity) : 'transparent' }}>
         {/* Biblia: tamaño parejo entre versículos (como Holyrics); solo se achica el que no entra. */}
-        <SlideText slide={slide} width={w - (t.band.on ? 72 : 0)} height={h - (t.band.on ? 36 : 0) - footerSpace} theme={t} style={style} fx={t.fx} cap={steady ? Math.round(Math.min(W, H) * 0.1) : undefined} />
+        <SlideText slide={slide} width={w - (t.band.on ? 72 : 0)} height={h - (t.band.on ? 36 : 0) - footerSpace} theme={t} style={style} fx={t.fx} anim cap={steady ? Math.round(Math.min(W, H) * 0.1) : undefined} />
         {ref && (
           <div style={{ marginTop: Math.round(fSize * 0.45), textAlign: t.align, fontSize: fSize, fontWeight: 700, lineHeight: 1.1, color: theme.footer.color,
             opacity: 0.92, textShadow: '0 2px 8px rgba(0,0,0,.7)', fontFamily: `${t.font}, Montserrat, sans-serif` }}>{ref}</div>

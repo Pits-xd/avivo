@@ -6,7 +6,8 @@ import { PanelHandle } from './PanelHandle';
 import { openThemeEditor, openNewTheme } from './themeEvents';
 import { ThemeEditor } from './lazy';
 import { fullTheme, setThemeDefault, tabThemeKind, themeInTab, type Theme } from '../../shared/theme';
-import { tr } from '../i18n';
+import { tr, lang } from '../i18n';
+import { PRESETS, addPresets } from '../../shared/themePresets';
 import { THEME_DRAG } from './PresentBar';
 import { openMenu } from './ContextMenu';
 import { themeMenu } from './menus';
@@ -46,6 +47,13 @@ export function ThemesColumn({ embedded = false }: { embedded?: boolean }) {
   const saved: Theme[] = ((op.settings.themes ?? []) as Theme[]).map(t => fullTheme(t));
   const liveThemeId = op.live.state.item?.theme?.id;
   const general = saved.find(t => t.id === op.settings.themeGeneral);
+  // Temas listos (shared/themePresets.ts): se agregan los que falten, con ids fijos.
+  const missingPresets = PRESETS.filter(p => !saved.some(t => t.id === p.id)).length;
+  const addReady = () => {
+    const r = addPresets((op.settings.themes ?? []) as Theme[], lang === 'es' ? 'es' : 'pt');
+    op.saveSettings({ themes: r.themes });
+    op.toastMsg(tr(`${r.added} temas prontos adicionados. Destaque uma palavra com *asteriscos* na letra.`, `${r.added} temas listos agregados. Destaca una palabra con *asteriscos* en la letra.`));
+  };
   const applyTheme = (theme: Theme) => {
     const st = op.live.state;
     // Solo cambia lo que está al aire si es del mismo tipo que la pestaña (Biblia en la pestaña Biblia; letras en Letras).
@@ -100,6 +108,11 @@ export function ThemesColumn({ embedded = false }: { embedded?: boolean }) {
         <div className="theme add" onClick={openNewTheme} title={tr('Criar um tema novo e editá-lo', 'Crear un tema nuevo y editarlo')}>
           <div className="theme-name">+ {tr('Novo tema', 'Tema nuevo')}</div>
         </div>
+        {missingPresets > 0 && (
+          <div className="theme add" onClick={addReady} title={tr('Adoração, Celebração, Palavra por palavra, Santa Ceia, Jovens, Clássico, Manuscrito e Pôster. Destaque uma palavra na letra com *asteriscos*.', 'Adoración, Celebración, Palabra por palabra, Santa Cena, Jóvenes, Clásico, Manuscrito y Póster. Destaca una palabra en la letra con *asteriscos*.')}>
+            <div className="theme-name">+ {tr('Temas prontos', 'Temas listos')} ({missingPresets})</div>
+          </div>
+        )}
       </div>
     </div>
   );

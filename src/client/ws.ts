@@ -5,6 +5,7 @@ import { parseAudioLevel } from '../shared/audioReactive';
 import { setAudioSender, setRemoteLevel } from './backgrounds/audioLevel';
 import { rememberServer, searchServer } from './lanFinder';
 import type { ObsCmd, ObsInfo } from '../shared/obsBridge';
+import type { TvCmd, TvInfo } from '../shared/tv';
 import { makeObsRequester, type ObsResult } from './obsRequester';
 
 export { makeObsRequester };
@@ -32,6 +33,18 @@ export const getObs = () => obsNow;
 /** Estado de OBS para un componente: se redibuja solo cuando OBS cambia. */
 export function useObs(): ObsInfo { return useSyncExternalStore(subscribeObs, getObs, getObs); }
 
+/** Televisores con INJ TV (src/shared/tv.ts): conectado, qué muestran, volumen. Solo los recibe el Operador. */
+let tvNow: TvInfo[] = [];
+const tvSubs = new Set<() => void>();
+const getTv = () => tvNow;
+const subscribeTv = (f: () => void) => { tvSubs.add(f); return () => { tvSubs.delete(f); }; };
+export function useTvs(): TvInfo[] { return useSyncExternalStore(subscribeTv, getTv, getTv); }
+/** Mensaje a Avivo sobre un televisor: orden (tv.cmd), nombre (tv.rename) o quitar (tv.forget). false sin conexión. */
+export function sendTv(type: 'tv.cmd' | 'tv.rename' | 'tv.forget', id: string, data: TvCmd | { name: string } = {}): boolean {
+  for (const ws of sockets) if (ws.readyState === 1) { ws.send(JSON.stringify({ type, id, ...data })); return true; }
+  return false;
+}
+
 export type Role = 'operador' | 'proyector' | 'obs' | 'escenario' | 'remoto' | 'link';
 
 /** Diferencia con el reloj del servidor (otra PC en la red puede tener la hora corrida). */
@@ -44,6 +57,12 @@ const sockets = new Set<WebSocket>();
 setAudioSender(v => {
   for (const ws of sockets) if (ws.readyState === 1) { ws.send(JSON.stringify({ type: 'audioLevel', v })); return; }
 });
+
+/** Manda un mensaje al chat del culto por la conexión abierta de esta ventana. false si no hay conexión. */
+export function sendChat(text: string): boolean {
+  for (const ws of sockets) if (ws.readyState === 1) { ws.send(JSON.stringify({ type: 'chat.send', text })); return true; }
+  return false;
+}
 
 /** Estado en vivo compartido. Reconecta solo (máx 2 s entre intentos). */
 export function useLive(role: Role, pin?: string | null) {
@@ -73,6 +92,13 @@ export function useLive(role: Role, pin?: string | null) {
         if (m.type === 'audioLevel') { const v = parseAudioLevel(m); if (v !== null) setRemoteLevel(v); return; }
         if (m.type === 'obs.result') { reqRef.current!.onResult(m); return; }
         if (m.type === 'obs') { if (m.obs) setObsInfo(m.obs); return; }
+        if (m.type === 'tv') { if (Array.isArray(m.tvs)) { tvNow = m.tvs; for (const f of tvSubs) f(); } return; }
+        // Asistencia: quien cuenta entró, cambió o terminó (src/server/attendance.ts).
+        if (m.type === 'att') { window.dispatchEvent(new CustomEvent('avivo-att', { detail: m })); return; }
+        // Celulares (src/server/server.ts): uno pide acceso, se conecta o cambian sus permisos.
+        if (m.type === 'devices') { window.dispatchEvent(new CustomEvent('avivo-devices', { detail: m })); return; }
+        // Chat del culto (src/server/chat.ts): lo muestra la caja de chat del Operador.
+        if (m.type === 'chat.history' || m.type === 'chat.msg') { window.dispatchEvent(new CustomEvent('avivo-chat', { detail: m })); return; }
         if (m.type !== 'state') return;
         if (typeof m.now === 'number') skew = m.now - Date.now();
         setState(m.state);
